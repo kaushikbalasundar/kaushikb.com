@@ -16,13 +16,13 @@ export const PROFILE = {
 };
 
 export const AFFILIATIONS = [
-  "Google (Intrinsic)",
-  "Noah Medical",
-  "Smith+Nephew Robotics",
-  "Google X (Everyday Robots)",
-  "Carnegie Mellon University",
-  "Dubai Future Labs",
-  "IISc Bengaluru"
+  { name: "Google (Intrinsic)", logo: "assets/images/logos/google_g.png", url: "https://www.intrinsic.ai/" },
+  { name: "Noah Medical", logo: "assets/images/logos/noah_medical.png", url: "https://www.noahmed.com/" },
+  { name: "Smith+Nephew Robotics", logo: "assets/images/logos/smith_nephew.png", url: "https://www.smith-nephew.com/" },
+  { name: "Google X (Everyday Robots)", logo: "assets/images/logos/google_x.png", url: "https://x.company/" },
+  { name: "Carnegie Mellon University", logo: "assets/images/logos/cmu.png", url: "https://www.ri.cmu.edu/" },
+  { name: "Dubai Future Labs", logo: "assets/images/logos/dubai_future.png", url: "https://www.dubaifuture.ae/dubai-future-labs/" },
+  { name: "IISc Bengaluru", logo: "assets/images/logos/iisc.png", url: "https://iisc.ac.in/" }
 ];
 
 /* Functional Interactive Systems Architecture Explorer */

@@ -46,7 +46,14 @@ async function copyText(text, successMsg) {
 function renderAffiliations() {
   const el = $("#affil-items");
   if (!el) return;
-  el.innerHTML = AFFILIATIONS.map((a) => `<span>${a}</span>`).join("");
+  el.innerHTML = AFFILIATIONS.map(
+    (a) => `
+      <a class="affil-pill" href="${a.url}" target="_blank" rel="noopener">
+        <span class="affil-logo-wrap"><img src="${a.logo}" alt="${a.name} logo" loading="lazy" /></span>
+        <span>${a.name}</span>
+      </a>
+    `
+  ).join("");
 }
 
 // --------------------------------------------------------------------------
