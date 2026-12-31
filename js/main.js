@@ -1,23 +1,18 @@
 /* ==========================================================================
-   kaushikb.com — Main Application Controller
+   kaushikb.com — Minimalist Interactive Controller
    ========================================================================== */
 
 import {
   PROFILE,
-  AIC_PINS,
-  AIC_PIPELINE,
-  CAPABILITIES,
-  CAREER,
+  AFFILIATIONS,
+  ARCHITECTURE_STAGES,
+  CORE_PILLARS,
   PROJECTS,
   TALK_TOPICS,
   PRESS_FEATURES,
-  MEDIA_TALKS,
-  HONORS,
-  FIELD_NOTES
+  MEDIA_VIDEOS
 } from "./data.js";
-import { initAdmittanceBench } from "./admittance-sim.js";
 
-// Helpers
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
@@ -27,7 +22,7 @@ function showToast(msg) {
   el.textContent = msg;
   el.classList.add("show");
   clearTimeout(showToast._t);
-  showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
+  showToast._t = setTimeout(() => el.classList.remove("show"), 2400);
 }
 
 async function copyText(text, successMsg) {
@@ -46,178 +41,125 @@ async function copyText(text, successMsg) {
 }
 
 // --------------------------------------------------------------------------
-// 1. AIC Section: Interactive Workcell Pins & 5-Stage Pipeline Explorer
+// 1. Affiliations Strip
 // --------------------------------------------------------------------------
-function renderAicSection() {
-  const pinContainer = $("#aic-pins");
-  const pinCaption = $("#aic-pin-caption");
-  let activePin = AIC_PINS[2]; // default to deformable SC cable
-
-  function updatePinCaption(pin) {
-    activePin = pin;
-    $$(".aic-pin", pinContainer).forEach((b) => b.classList.toggle("active", b.dataset.pin === pin.id));
-    pinCaption.innerHTML = `
-      <div>
-        <strong>${pin.title}</strong>
-        <span>${pin.detail}</span>
-      </div>
-      <span class="mono" style="font-size:0.68rem;color:var(--ink-on-dark-muted);white-space:nowrap;">CLICK PINS 1–5</span>
-    `;
-  }
-
-  pinContainer.innerHTML = AIC_PINS.map(
-    (p, idx) => `
-      <button type="button" class="aic-pin ${p.id === activePin.id ? "active" : ""}"
-        data-pin="${p.id}"
-        style="left:${p.x}%;top:${p.y}%;"
-        aria-label="${p.title}">
-        ${idx + 1}
-      </button>
-    `
-  ).join("");
-
-  $$(".aic-pin", pinContainer).forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const found = AIC_PINS.find((p) => p.id === btn.dataset.pin);
-      if (found) updatePinCaption(found);
-    });
-  });
-  updatePinCaption(activePin);
-
-  // Pipeline Tabs
-  const tabsEl = $("#aic-pipeline-tabs");
-  const bodyEl = $("#aic-pipeline-body");
-
-  function renderStage(stage) {
-    $$(".pipe-tab", tabsEl).forEach((t) => t.classList.toggle("active", t.dataset.stage === stage.id));
-    const formattedCode = stage.code
-      .map((line) => {
-        if (line.startsWith("#")) return `<span class="cmd-comment">${line}</span>`;
-        if (line.startsWith("$")) return `<span class="cmd-prompt">$</span>${line.slice(1)}`;
-        return line;
-      })
-      .join("\n");
-
-    bodyEl.innerHTML = `
-      <div>
-        <h3 class="pipe-detail-title">${stage.title}</h3>
-        <p class="pipe-detail-desc">${stage.desc}</p>
-        <div class="pr-pill-row">
-          ${stage.prs
-            .map(
-              (pr) => `
-            <a class="pr-pill" href="${pr.url}" target="_blank" rel="noopener">
-              <span>↗</span> ${pr.label}
-            </a>
-          `
-            )
-            .join("")}
-        </div>
-      </div>
-      <div class="pipe-code-block">
-        <div class="pipe-code-head">${stage.codeHeader}</div>
-        <pre style="margin:0;white-space:pre-wrap;">${formattedCode}</pre>
-      </div>
-    `;
-  }
-
-  tabsEl.innerHTML = AIC_PIPELINE.map(
-    (s, i) => `
-      <button type="button" class="pipe-tab ${i === 0 ? "active" : ""}" data-stage="${s.id}">
-        <span class="pipe-num">${s.num}</span>
-        <span class="pipe-name">${s.name}</span>
-      </button>
-    `
-  ).join("");
-
-  $$(".pipe-tab", tabsEl).forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const stage = AIC_PIPELINE.find((s) => s.id === btn.dataset.stage);
-      if (stage) renderStage(stage);
-    });
-  });
-
-  renderStage(AIC_PIPELINE[0]);
+function renderAffiliations() {
+  const el = $("#affil-items");
+  if (!el) return;
+  el.innerHTML = AFFILIATIONS.map((a) => `<span>${a}</span>`).join("");
 }
 
 // --------------------------------------------------------------------------
-// 2. Capabilities & Interactive Career Trajectory
+// 2. Functional Interactive Systems Architecture Explorer
 // --------------------------------------------------------------------------
-function renderCapabilitiesAndCareer() {
-  const capEl = $("#capability-grid");
-  capEl.innerHTML = CAPABILITIES.map(
-    (c) => `
-      <article class="cap-module ${c.color}">
-        <div class="cap-head">
-          <span class="cap-index">${c.index}</span>
-          <span class="mono" style="font-size:0.68rem;color:var(--ink-muted);">MODULE</span>
+function renderArchitectureExplorer() {
+  const stepper = $("#arch-stepper");
+  const body = $("#arch-body");
+  if (!stepper || !body) return;
+
+  function selectStage(stage) {
+    $$(".arch-step", stepper).forEach((b) => b.classList.toggle("active", b.dataset.stage === stage.id));
+    body.innerHTML = `
+      <div>
+        <h3 class="arch-heading">${stage.heading}</h3>
+        <p class="arch-desc">${stage.desc}</p>
+        <ul class="arch-principles">
+          ${stage.principles.map((p) => `<li>${p}</li>`).join("")}
+        </ul>
+      </div>
+      <div class="arch-mapping">
+        ${stage.mappings
+          .map(
+            (m) => `
+          <div class="arch-map-card">
+            <div class="arch-map-domain">${m.domain}</div>
+            <div class="arch-map-title">${m.title}</div>
+            <p class="arch-map-text">${m.text}</p>
+          </div>
+        `
+          )
+          .join("")}
+      </div>
+    `;
+  }
+
+  stepper.innerHTML = ARCHITECTURE_STAGES.map(
+    (s, i) => `
+      <button type="button" class="arch-step ${i === 0 ? "active" : ""}" data-stage="${s.id}">
+        <span class="arch-step-num">${s.num}</span>
+        <span class="arch-step-name">${s.name}</span>
+      </button>
+    `
+  ).join("");
+
+  $$(".arch-step", stepper).forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const found = ARCHITECTURE_STAGES.find((s) => s.id === btn.dataset.stage);
+      if (found) selectStage(found);
+    });
+  });
+
+  selectStage(ARCHITECTURE_STAGES[0]);
+}
+
+// --------------------------------------------------------------------------
+// 3. Balanced Core Pillars
+// --------------------------------------------------------------------------
+function renderCorePillars() {
+  const grid = $("#pillars-grid");
+  if (!grid) return;
+
+  grid.innerHTML = CORE_PILLARS.map(
+    (p) => `
+      <article class="pillar-card ${p.highlight ? "primary-highlight" : ""}">
+        <div class="pillar-kicker">${p.kicker}</div>
+        <h3 class="pillar-title">${p.title}</h3>
+        <div class="pillar-media" data-lightbox="${p.image}" data-caption="${p.imageCaption}">
+          <img src="${p.image}" alt="${p.title}" loading="lazy" />
         </div>
-        <h3 class="cap-title">${c.title}</h3>
-        <p class="cap-desc">${c.desc}</p>
-        <div class="cap-tags">
-          ${c.tags.map((t) => `<span class="tag-chip">${t}</span>`).join("")}
+        <p class="pillar-copy">${p.copy}</p>
+        <div class="pillar-foot">
+          <span>${p.meta}</span>
+          ${
+            p.externalUrl
+              ? `<a href="${p.externalUrl}" target="_blank" rel="noopener">${p.linkLabel}</a>`
+              : `<a href="#projects" data-jump-filter="${p.linkAction}">${p.linkLabel}</a>`
+          }
         </div>
       </article>
     `
   ).join("");
 
-  const listEl = $("#timeline-list");
-  const detailEl = $("#timeline-detail");
-
-  function renderRole(role) {
-    $$(".timeline-item", listEl).forEach((b) => b.classList.toggle("active", b.dataset.role === role.id));
-    detailEl.innerHTML = `
-      <div class="tl-detail-top">
-        <div>
-          <div class="tl-detail-org">${role.org}</div>
-          <h3 class="tl-detail-title">${role.role}</h3>
-        </div>
-        <div style="text-align:right;">
-          <div class="mono" style="font-size:0.78rem;font-weight:700;">${role.period}</div>
-          <div class="tl-detail-loc">${role.location}</div>
-        </div>
-      </div>
-      <div class="tl-impact-badges">
-        ${role.impacts.map((imp) => `<span class="impact-pill">${imp}</span>`).join("")}
-      </div>
-      <ul class="tl-bullets">
-        ${role.bullets.map((b) => `<li>${b}</li>`).join("")}
-      </ul>
-      <div class="cap-tags">
-        ${role.skills.map((s) => `<span class="tag-chip">${s}</span>`).join("")}
-      </div>
-    `;
-  }
-
-  listEl.innerHTML = CAREER.map(
-    (r, idx) => `
-      <button type="button" class="timeline-item ${idx === 0 ? "active" : ""}" data-role="${r.id}">
-        <span class="tl-org">${r.org}</span>
-        <span class="tl-period">${r.period}</span>
-        <span class="tl-role">${r.role}</span>
-      </button>
-    `
-  ).join("");
-
-  $$(".timeline-item", listEl).forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const found = CAREER.find((r) => r.id === btn.dataset.role);
-      if (found) renderRole(found);
+  $$("[data-jump-filter]", grid).forEach((link) => {
+    link.addEventListener("click", () => {
+      const f = link.dataset.jumpFilter;
+      setProjectFilter(f, false);
     });
   });
-
-  renderRole(CAREER[0]);
 }
 
 // --------------------------------------------------------------------------
-// 3. Projects & Overleaf Papers Lab (Filterable + Spec Drawer Modal)
+// 4. Projects & Exported Papers Gallery
 // --------------------------------------------------------------------------
 let currentCategory = "all";
 let pdfOnly = false;
 
+function setProjectFilter(cat, onlyPdf) {
+  currentCategory = cat;
+  pdfOnly = onlyPdf;
+  $$(".filter-pill").forEach((b) => b.classList.toggle("active", b.dataset.filter === cat));
+  const toggle = $("#pdf-only-toggle");
+  if (toggle) {
+    toggle.classList.toggle("active", pdfOnly);
+    toggle.setAttribute("aria-pressed", String(pdfOnly));
+  }
+  renderProjects();
+}
+
 function renderProjects() {
   const grid = $("#projects-grid");
   const countEl = $("#project-count");
+  if (!grid) return;
 
   const filtered = PROJECTS.filter((p) => {
     if (pdfOnly && !p.hasPdf) return false;
@@ -226,37 +168,38 @@ function renderProjects() {
   });
 
   if (countEl) {
-    countEl.textContent = `Showing ${filtered.length} of ${PROJECTS.length} works · 9 exported Overleaf PDFs`;
+    countEl.textContent = `${filtered.length} shown · 9 exported Overleaf PDFs`;
   }
 
   grid.innerHTML = filtered
     .map(
       (p) => `
-      <article class="project-card ${p.featured && currentCategory === "all" && !pdfOnly ? "featured" : ""}">
+      <article class="project-card">
         <div class="project-thumb ${p.containThumb ? "contain" : ""}" data-open-project="${p.id}">
           <img src="${p.image}" alt="${p.title}" loading="lazy" />
-          <div class="project-badges">
-            <span class="venue-badge">${p.venue} · ${p.year}</span>
-            <span class="metric-badge">${p.metric}</span>
-          </div>
+          ${p.youtubeId ? `<span class="thumb-play" aria-hidden="true">▶</span>` : ""}
         </div>
         <div class="project-body">
+          <div class="project-meta">
+            <span>${p.venue}</span>
+            <span>${p.year}</span>
+          </div>
           <h3 class="project-title">${p.title}</h3>
           <p class="project-summary">${p.summary}</p>
-          <div class="project-actions">
-            <div class="card-link-group">
+          <div class="project-foot">
+            <div class="link-row">
               ${
                 p.hasPdf
-                  ? `<a class="mini-btn pdf" href="${p.pdfUrl}" target="_blank" rel="noopener">📄 PDF</a>`
+                  ? `<a class="chip-btn accent" href="${p.pdfUrl}" target="_blank" rel="noopener">PDF</a>`
                   : ""
               }
               ${
                 p.youtubeId
-                  ? `<button type="button" class="mini-btn video" data-open-video="${p.youtubeId}" data-video-title="${p.title}">▶ Demo</button>`
+                  ? `<button type="button" class="chip-btn" data-open-video="${p.youtubeId}" data-video-title="${p.title}">▶ Video</button>`
                   : ""
               }
             </div>
-            <button type="button" class="mini-btn" data-open-project="${p.id}">Inspect Spec →</button>
+            <button type="button" class="chip-btn" data-open-project="${p.id}">Details →</button>
           </div>
         </div>
       </article>
@@ -278,21 +221,12 @@ function renderProjects() {
 
 function initProjectFilters() {
   $$(".filter-pill").forEach((pill) => {
-    pill.addEventListener("click", () => {
-      currentCategory = pill.dataset.filter;
-      $$(".filter-pill").forEach((b) => b.classList.toggle("active", b === pill));
-      renderProjects();
-    });
+    pill.addEventListener("click", () => setProjectFilter(pill.dataset.filter, pdfOnly));
   });
 
   const pdfToggle = $("#pdf-only-toggle");
   if (pdfToggle) {
-    pdfToggle.addEventListener("click", () => {
-      pdfOnly = !pdfOnly;
-      pdfToggle.classList.toggle("active", pdfOnly);
-      pdfToggle.setAttribute("aria-pressed", String(pdfOnly));
-      renderProjects();
-    });
+    pdfToggle.addEventListener("click", () => setProjectFilter(currentCategory, !pdfOnly));
   }
 
   renderProjects();
@@ -302,19 +236,14 @@ function openProjectModal(id) {
   const proj = PROJECTS.find((p) => p.id === id);
   if (!proj) return;
   const dlg = $("#spec-modal");
-  const titleEl = $("#spec-modal-title");
-  const subEl = $("#spec-modal-sub");
-  const bodyEl = $("#spec-modal-body");
-
-  titleEl.textContent = proj.title;
-  subEl.textContent = `${proj.venue} · ${proj.year} · ${proj.metric}`;
+  $("#spec-modal-sub").textContent = `${proj.venue} · ${proj.year}`;
+  $("#spec-modal-title").textContent = proj.title;
 
   const allImgs = [proj.image, ...(proj.extraImages || [])];
 
-  bodyEl.innerHTML = `
-    <div class="mono" style="font-size:0.75rem;color:var(--ink-muted);margin-bottom:14px;">
-      <strong>Authors / Team:</strong> ${proj.authors}<br/>
-      <strong>Role:</strong> ${proj.role}
+  $("#spec-modal-body").innerHTML = `
+    <div class="mono" style="font-size:0.74rem;color:var(--ink-muted);margin-bottom:14px;">
+      ${proj.authors} · ${proj.role}
     </div>
 
     ${
@@ -325,29 +254,33 @@ function openProjectModal(id) {
         : ""
     }
 
-    <div class="spec-media-row">
-      ${allImgs
-        .map(
-          (src) => `<img src="${src}" alt="${proj.title} figure" data-lightbox="${src}" data-caption="${proj.title}" />`
-        )
-        .join("")}
-    </div>
+    ${
+      allImgs.length > 0 && !proj.image.includes("img.youtube.com")
+        ? `<div class="spec-media-row">
+            ${allImgs
+              .map(
+                (src) => `<img src="${src}" alt="${proj.title} figure" data-lightbox="${src}" data-caption="${proj.title}" />`
+              )
+              .join("")}
+          </div>`
+        : ""
+    }
 
-    <p style="font-size:0.96rem;color:var(--ink-secondary);margin:0 0 14px;">${proj.summary}</p>
+    <p style="font-size:0.95rem;color:var(--ink-secondary);margin:0 0 14px;">${proj.summary}</p>
 
-    <ul class="tl-bullets" style="margin-bottom:18px;">
+    <ul class="modal-bullets">
       ${proj.highlights.map((h) => `<li>${h}</li>`).join("")}
     </ul>
 
-    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
       ${
         proj.hasPdf
-          ? `<a class="btn btn-primary btn-sm" href="${proj.pdfUrl}" target="_blank" rel="noopener">📄 Open / Download ${proj.pdfLabel || "PDF"}</a>`
+          ? `<a class="btn btn-primary btn-sm" href="${proj.pdfUrl}" target="_blank" rel="noopener">Open ${proj.pdfLabel || "PDF"}</a>`
           : ""
       }
       ${(proj.links || [])
         .map(
-          (l) => `<a class="btn btn-outline btn-sm" href="${l.url}" target="_blank" rel="noopener">↗ ${l.label}</a>`
+          (l) => `<a class="btn btn-outline btn-sm" href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`
         )
         .join("")}
       ${
@@ -360,188 +293,162 @@ function openProjectModal(id) {
     ${proj.bibtex ? `<pre class="bibtex-box">${proj.bibtex}</pre>` : ""}
   `;
 
-  const copyBib = $("#copy-bib-btn", bodyEl);
+  const copyBib = $("#copy-bib-btn", $("#spec-modal-body"));
   if (copyBib && proj.bibtex) {
-    copyBib.addEventListener("click", () => copyText(proj.bibtex, "BibTeX copied to clipboard"));
+    copyBib.addEventListener("click", () => copyText(proj.bibtex, "BibTeX copied"));
   }
 
-  bindLightboxTriggers(bodyEl);
+  bindLightboxTriggers($("#spec-modal-body"));
   dlg.showModal();
 }
 
 // --------------------------------------------------------------------------
-// 4. Speaking, Talks, Invite Composer & Speaker Kit
+// 5. Talks & Subtle Conversation Starter
 // --------------------------------------------------------------------------
-function renderSpeakingSection() {
-  const tabsEl = $("#talk-tabs");
-  const detailEl = $("#talk-detail-panel");
-  const topicSelect = $("#invite-topic");
-  const eventSelect = $("#invite-event");
-  const orgInput = $("#invite-org");
-  const draftArea = $("#invite-draft");
-  const mailtoBtn = $("#invite-mailto");
-  const copyBtn = $("#invite-copy");
-
-  let activeTalk = TALK_TOPICS[0];
+function renderTalksSection() {
+  const listEl = $("#talk-list");
+  const detailEl = $("#talk-detail");
+  const topicSelect = $("#contact-topic");
+  const formatSelect = $("#contact-format");
+  const noteArea = $("#contact-note");
+  const mailtoBtn = $("#contact-mailto");
+  const copyBtn = $("#contact-copy");
 
   function updateDraft() {
-    const eventType = eventSelect.value;
-    const topicTitle = topicSelect.value;
-    const org = orgInput.value.trim() || "[Event / Organization Name]";
-    const subject = `Speaking Invitation (${eventType}): ${topicTitle}`;
-    const body = `Hi Kaushik,\n\nWe'd love to invite you for a ${eventType.toLowerCase()} with ${org} on:\n"${topicTitle}"\n\nTarget date / format: [Date & Virtual/In-person]\nAudience: [Robotics engineers / Researchers / Students]\n\nWould you be available to connect briefly on details?\n\nBest,\n[Your Name]`;
-
-    draftArea.value = body;
+    const format = formatSelect.value;
+    const topic = topicSelect.value;
+    const subject = `${format}: ${topic}`;
+    const body = `Hi Kaushik,\n\nI'd love to connect regarding a ${format.toLowerCase()} on "${topic}".\n\nDetails / timing: [Add details]\n\nBest,\n[Your Name]`;
+    noteArea.value = body;
     mailtoBtn.href = `mailto:${PROFILE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
 
-  function renderTalkDetail(talk) {
-    activeTalk = talk;
-    $$(".talk-tab", tabsEl).forEach((t) => t.classList.toggle("active", t.dataset.talk === talk.id));
+  function renderTalk(talk) {
+    $$(".talk-item", listEl).forEach((b) => b.classList.toggle("active", b.dataset.talk === talk.id));
     detailEl.innerHTML = `
-      <h4>${talk.title}</h4>
+      <h3>${talk.title}</h3>
       <p>${talk.abstract}</p>
-      <div class="mono" style="font-size:0.7rem;color:var(--teal);font-weight:700;margin-bottom:6px;">KEY TAKEAWAYS</div>
-      <ul class="talk-takeaways">
+      <ul class="talk-points">
         ${talk.takeaways.map((tk) => `<li>${tk}</li>`).join("")}
       </ul>
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
-        <span class="mono" style="font-size:0.71rem;color:var(--ink-muted);">Best for: ${talk.audience}</span>
-        <button type="button" class="btn btn-primary btn-sm" id="select-this-talk">Select for Invite →</button>
+        <span class="mono" style="font-size:0.7rem;color:var(--ink-muted);">${talk.audience}</span>
+        <button type="button" class="chip-btn accent" id="use-talk-topic">Discuss this topic →</button>
       </div>
     `;
-    $("#select-this-talk", detailEl).addEventListener("click", () => {
+    $("#use-talk-topic", detailEl).addEventListener("click", () => {
       topicSelect.value = talk.title;
       updateDraft();
-      orgInput.focus();
-      showToast("Talk loaded into invite composer");
+      noteArea.focus();
+      showToast("Topic selected");
     });
   }
 
-  tabsEl.innerHTML = TALK_TOPICS.map(
+  listEl.innerHTML = TALK_TOPICS.map(
     (t, i) => `
-      <button type="button" class="talk-tab ${i === 0 ? "active" : ""}" data-talk="${t.id}">
+      <button type="button" class="talk-item ${i === 0 ? "active" : ""}" data-talk="${t.id}">
         <div>
-          <span class="talk-tab-title">${t.title}</span>
-          <span class="talk-tab-meta">${t.meta}</span>
+          <span class="talk-item-title">${t.title}</span>
+          <span class="talk-item-meta">${t.meta}</span>
         </div>
-        <span class="mono" style="font-size:0.75rem;">0${i + 1}</span>
+        <span class="mono" style="font-size:0.72rem;opacity:0.65;">0${i + 1}</span>
       </button>
     `
   ).join("");
 
-  $$(".talk-tab", tabsEl).forEach((btn) => {
+  $$(".talk-item", listEl).forEach((btn) => {
     btn.addEventListener("click", () => {
       const found = TALK_TOPICS.find((t) => t.id === btn.dataset.talk);
-      if (found) renderTalkDetail(found);
+      if (found) renderTalk(found);
     });
   });
 
   topicSelect.innerHTML =
     TALK_TOPICS.map((t) => `<option value="${t.title}">${t.title}</option>`).join("") +
-    `<option value="Custom Robotics / Physical AI Topic">Custom Robotics / Physical AI Topic</option>`;
+    `<option value="General robotics conversation / collaboration">General robotics conversation / collaboration</option>`;
 
-  [eventSelect, topicSelect, orgInput].forEach((el) => el.addEventListener("input", updateDraft));
+  [formatSelect, topicSelect].forEach((el) => el.addEventListener("change", updateDraft));
+  copyBtn.addEventListener("click", () => copyText(noteArea.value, "Message copied"));
 
-  copyBtn.addEventListener("click", () => copyText(draftArea.value, "Invite draft copied to clipboard"));
+  $("#copy-short-bio").addEventListener("click", () => copyText(PROFILE.shortBio, "Short bio copied"));
+  $("#copy-full-bio").addEventListener("click", () => copyText(PROFILE.fullBio, "Full bio copied"));
 
-  // Speaker Kit buttons
-  $("#copy-short-bio").addEventListener("click", () => copyText(PROFILE.shortBio, "Short speaker bio (65 words) copied"));
-  $("#copy-full-bio").addEventListener("click", () => copyText(PROFILE.fullBio, "Full speaker bio (155 words) copied"));
-
-  renderTalkDetail(activeTalk);
+  renderTalk(TALK_TOPICS[0]);
   updateDraft();
-
-  // Press & Featured Articles Grid
-  const pressGrid = $("#press-grid");
-  if (pressGrid) {
-    pressGrid.innerHTML = PRESS_FEATURES.map(
-      (p) => `
-        <a class="press-card" href="${p.url}" target="_blank" rel="noopener">
-          <div class="press-top">
-            <span class="press-outlet">${p.outlet}</span>
-            <span class="press-year">${p.year}</span>
-          </div>
-          <div class="press-kind">${p.kind} · ${p.project}</div>
-          <h4 class="press-title">${p.title}</h4>
-          <p class="press-summary">${p.summary}</p>
-          <span class="press-link">Read Feature ↗</span>
-        </a>
-      `
-    ).join("");
-  }
-
-  // Past Talks & Media Grid
-  const mediaGrid = $("#media-grid");
-  mediaGrid.innerHTML = MEDIA_TALKS.map(
-    (m) => `
-      <article class="media-card">
-        <button type="button" class="media-thumb" data-open-video="${m.youtubeId}" data-video-title="${m.title}" aria-label="Play ${m.title}">
-          <img src="https://img.youtube.com/vi/${m.youtubeId}/hqdefault.jpg" alt="${m.title}" loading="lazy" />
-          <span class="play-btn" aria-hidden="true">▶</span>
-        </button>
-        <div class="media-body">
-          <div class="media-venue">${m.venue}</div>
-          <h4>${m.title}</h4>
-          <p>${m.desc}</p>
-        </div>
-      </article>
-    `
-  ).join("");
-
-  $$("[data-open-video]", mediaGrid).forEach((btn) => {
-    btn.addEventListener("click", () => openVideoModal(btn.dataset.openVideo, btn.dataset.videoTitle));
-  });
-
-  // Honors Grid
-  const honorsGrid = $("#honors-grid");
-  honorsGrid.innerHTML = HONORS.map(
-    (h) => `
-      <div class="honor-card">
-        <div class="honor-year">${h.year}</div>
-        <div class="honor-title">${h.title}</div>
-        <div class="honor-org">${h.org}</div>
-      </div>
-    `
-  ).join("");
-
-  // Field Notes
-  const notesGrid = $("#notes-grid");
-  notesGrid.innerHTML = FIELD_NOTES.map(
-    (n, idx) => `
-      <button type="button" class="note-card" data-note-idx="${idx}">
-        <span class="note-tag">${n.tag}</span>
-        <span class="note-title">${n.title}</span>
-        <span class="note-meta">${n.date} · Read note →</span>
-      </button>
-    `
-  ).join("");
-
-  $$(".note-card", notesGrid).forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const note = FIELD_NOTES[Number(btn.dataset.noteIdx)];
-      if (!note) return;
-      const dlg = $("#spec-modal");
-      $("#spec-modal-title").textContent = note.title;
-      $("#spec-modal-sub").textContent = `${note.tag} · ${note.date}`;
-      $("#spec-modal-body").innerHTML = `
-        <p style="font-size:1rem;color:var(--ink-secondary);line-height:1.7;margin:0 0 18px;">${note.summary}</p>
-        <p class="mono" style="font-size:0.78rem;color:var(--ink-muted);">
-          Want to discuss this topic in a talk, workshop, or reading group? Reach out at
-          <a href="mailto:${PROFILE.email}" style="color:var(--signal);text-decoration:underline;">${PROFILE.email}</a>.
-        </p>
-      `;
-      dlg.showModal();
-    });
-  });
 }
 
 // --------------------------------------------------------------------------
-// 5. Video Modal & Image Lightbox
+// 6. Media: Press Features, Hosted Talks (@MrApplefreaker) & Guest Features
+// --------------------------------------------------------------------------
+let activeMediaTab = "all";
+
+function renderMediaSection() {
+  const pressWrap = $("#press-wrap");
+  const hostedWrap = $("#hosted-wrap");
+  const featuredWrap = $("#featured-wrap");
+
+  $("#press-grid").innerHTML = PRESS_FEATURES.map(
+    (p) => `
+      <a class="press-card" href="${p.url}" target="_blank" rel="noopener">
+        <div class="press-top">
+          <span class="press-outlet">${p.outlet}</span>
+          <span>${p.kind} · ${p.year}</span>
+        </div>
+        <h4 class="press-title">${p.title}</h4>
+        <p class="press-desc">${p.summary}</p>
+        <span class="mono" style="font-size:0.7rem;color:var(--ink-muted);">Read feature ↗</span>
+      </a>
+    `
+  ).join("");
+
+  function renderVideoCards(list, targetId) {
+    const el = $(targetId);
+    el.innerHTML = list
+      .map(
+        (v) => `
+        <article class="video-card">
+          <button type="button" class="video-thumb" data-open-video="${v.youtubeId}" data-video-title="${v.title}" aria-label="Watch ${v.title}">
+            <img src="https://img.youtube.com/vi/${v.youtubeId}/hqdefault.jpg" alt="${v.title}" loading="lazy" />
+            <span class="play-circle" aria-hidden="true">▶</span>
+          </button>
+          <div class="video-body">
+            <span class="video-tag">${v.tag}</span>
+            <h4>${v.title}</h4>
+            <p>${v.desc}</p>
+          </div>
+        </article>
+      `
+      )
+      .join("");
+
+    $$("[data-open-video]", el).forEach((btn) => {
+      btn.addEventListener("click", () => openVideoModal(btn.dataset.openVideo, btn.dataset.videoTitle));
+    });
+  }
+
+  renderVideoCards(MEDIA_VIDEOS.filter((v) => v.group === "hosted"), "#hosted-grid");
+  renderVideoCards(MEDIA_VIDEOS.filter((v) => v.group === "featured"), "#featured-grid");
+
+  function applyMediaTab(tab) {
+    activeMediaTab = tab;
+    $$("[data-media-tab]").forEach((b) => b.classList.toggle("active", b.dataset.mediaTab === tab));
+    pressWrap.style.display = tab === "all" || tab === "press" ? "block" : "none";
+    hostedWrap.style.display = tab === "all" || tab === "hosted" ? "block" : "none";
+    featuredWrap.style.display = tab === "all" || tab === "featured" ? "block" : "none";
+  }
+
+  $$("[data-media-tab]").forEach((btn) => {
+    btn.addEventListener("click", () => applyMediaTab(btn.dataset.mediaTab));
+  });
+  applyMediaTab(activeMediaTab);
+}
+
+// --------------------------------------------------------------------------
+// 7. Modals, Lightbox & Scroll Chrome
 // --------------------------------------------------------------------------
 function openVideoModal(ytId, title) {
   const dlg = $("#video-modal");
-  $("#video-modal-title").textContent = title || "Video Playback";
+  $("#video-modal-title").textContent = title || "Video";
   $("#video-modal-frame").innerHTML = `
     <div class="video-embed-box" style="margin-bottom:0;">
       <iframe src="https://www.youtube.com/embed/${ytId}?autoplay=1" title="${title}" allow="autoplay; encrypted-media" allowfullscreen></iframe>
@@ -568,164 +475,34 @@ function initModals() {
     dlg.addEventListener("click", (e) => {
       if (e.target === dlg) dlg.close();
     });
-    $$("[data-close-modal]", dlg).forEach((btn) => {
-      btn.addEventListener("click", () => dlg.close());
-    });
+    $$("[data-close-modal]", dlg).forEach((btn) => btn.addEventListener("click", () => dlg.close()));
   });
 
-  // Stop YouTube audio when video modal closes
-  const videoDlg = $("#video-modal");
-  if (videoDlg) {
-    videoDlg.addEventListener("close", () => {
-      $("#video-modal-frame").innerHTML = "";
-    });
-  }
-}
-
-// --------------------------------------------------------------------------
-// 6. ROS 2 Command Palette (Cmd/Ctrl + K)
-// --------------------------------------------------------------------------
-function initCommandPalette(simApi) {
-  const dlg = $("#cmd-modal");
-  const input = $("#cmd-input");
-  const list = $("#cmd-list");
-
-  const actions = [
-    { label: "Jump to /aic_workcell (AI for Industry Challenge)", hint: "SECTION", run: () => location.hash = "#aic" },
-    { label: "Jump to /speaking (Invite to Speak & Speaker Kit)", hint: "SECTION", run: () => location.hash = "#speaking" },
-    { label: "Jump to /projects (CMU Course Reports & Papers)", hint: "SECTION", run: () => location.hash = "#projects" },
-    { label: "Jump to /trajectory (Career Log)", hint: "SECTION", run: () => location.hash = "#trajectory" },
-    {
-      label: "Filter: Show all 9 exported Overleaf PDFs",
-      hint: "ACTION",
-      run: () => {
-        pdfOnly = true;
-        currentCategory = "all";
-        $("#pdf-only-toggle").classList.add("active");
-        $$(".filter-pill").forEach((b) => b.classList.toggle("active", b.dataset.filter === "all"));
-        renderProjects();
-        location.hash = "#projects";
-      }
-    },
-    {
-      label: "Filter: Show all CMU Final Course Projects",
-      hint: "ACTION",
-      run: () => {
-        pdfOnly = false;
-        currentCategory = "course";
-        $("#pdf-only-toggle").classList.remove("active");
-        $$(".filter-pill").forEach((b) => b.classList.toggle("active", b.dataset.filter === "course"));
-        renderProjects();
-        location.hash = "#projects";
-      }
-    },
-    {
-      label: "Run Auto-Insert Demo on Control Bench",
-      hint: "SIM",
-      run: () => {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        simApi && simApi.triggerAutoInsert();
-      }
-    },
-    {
-      label: "Copy Speaker Short Bio (65 words)",
-      hint: "CLIPBOARD",
-      run: () => copyText(PROFILE.shortBio, "Short speaker bio copied")
-    },
-    ...PROJECTS.filter((p) => p.hasPdf).map((p) => ({
-      label: `Open PDF: ${p.title}`,
-      hint: p.venue,
-      run: () => window.open(p.pdfUrl, "_blank", "noopener")
-    }))
-  ];
-
-  function renderList(q = "") {
-    const query = q.trim().toLowerCase();
-    const matches = actions.filter((a) => a.label.toLowerCase().includes(query) || a.hint.toLowerCase().includes(query));
-    list.innerHTML = matches
-      .map(
-        (m, idx) => `
-        <li>
-          <button type="button" class="cmd-item ${idx === 0 ? "selected" : ""}" data-cmd-idx="${idx}">
-            <span>${m.label}</span>
-            <small>${m.hint}</small>
-          </button>
-        </li>
-      `
-      )
-      .join("");
-
-    $$(".cmd-item", list).forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const act = matches[Number(btn.dataset.cmdIdx)];
-        dlg.close();
-        act && act.run();
-      });
-    });
-  }
-
-  function openCmd() {
-    input.value = "";
-    renderList("");
-    dlg.showModal();
-    input.focus();
-  }
-
-  $("#open-cmd-btn")?.addEventListener("click", openCmd);
-  $("#footer-cmd-btn")?.addEventListener("click", openCmd);
-  input.addEventListener("input", () => renderList(input.value));
-  input.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") {
-      const first = $(".cmd-item", list);
-      if (first) first.click();
-    }
-  });
-
-  document.addEventListener("keydown", (e) => {
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-      e.preventDefault();
-      if (dlg.open) dlg.close();
-      else openCmd();
-    }
+  $("#video-modal")?.addEventListener("close", () => {
+    $("#video-modal-frame").innerHTML = "";
   });
 }
 
-// --------------------------------------------------------------------------
-// 7. Scroll Progress, Live TF Frame Tracker, Mobile Drawer & Reveal
-// --------------------------------------------------------------------------
 function initChrome() {
   const progress = $("#scroll-progress");
-  const frameLabel = $("#tf-frame-label");
-  const sections = [
-    { id: "top", frame: "/base_link" },
-    { id: "aic", frame: "/aic_workcell" },
-    { id: "trajectory", frame: "/trajectory" },
-    { id: "projects", frame: "/papers_lab" },
-    { id: "speaking", frame: "/speaking" },
-    { id: "media", frame: "/media_press" },
-    { id: "notes", frame: "/field_notes" }
-  ];
+  const navLinks = $$(".nav-links a");
+  const ids = ["focus", "projects", "talks", "media"];
 
   function onScroll() {
     const h = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = h > 0 ? Math.min(1, Math.max(0, window.scrollY / h)) : 0;
-    if (progress) progress.style.transform = `scaleX(${pct})`;
+    if (progress) progress.style.transform = `scaleX(${h > 0 ? Math.min(1, Math.max(0, window.scrollY / h)) : 0})`;
 
-    let active = sections[0];
-    for (const s of sections) {
-      const el = document.getElementById(s.id);
-      if (el && el.getBoundingClientRect().top <= 160) active = s;
+    let active = "";
+    for (const id of ids) {
+      const el = document.getElementById(id);
+      if (el && el.getBoundingClientRect().top <= 160) active = id;
     }
-    if (frameLabel) frameLabel.textContent = `TF: ${active.frame}`;
-    $$(".nav-links a").forEach((a) => {
-      a.classList.toggle("active", a.getAttribute("href") === `#${active.id}`);
-    });
+    navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#${active}`));
   }
 
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  // Mobile menu
   const menuBtn = $("#mobile-menu-btn");
   const drawer = $("#mobile-drawer");
   if (menuBtn && drawer) {
@@ -736,7 +513,6 @@ function initChrome() {
     $$("a", drawer).forEach((a) => a.addEventListener("click", () => drawer.classList.remove("open")));
   }
 
-  // Reveal observer
   const io = new IntersectionObserver(
     (entries) => {
       entries.forEach((e) => {
@@ -746,20 +522,19 @@ function initChrome() {
         }
       });
     },
-    { threshold: 0.08 }
+    { threshold: 0.06 }
   );
   $$(".reveal").forEach((el) => io.observe(el));
 }
 
-// Boot
 document.addEventListener("DOMContentLoaded", () => {
-  const simApi = initAdmittanceBench();
-  renderAicSection();
-  renderCapabilitiesAndCareer();
+  renderAffiliations();
+  renderArchitectureExplorer();
+  renderCorePillars();
   initProjectFilters();
-  renderSpeakingSection();
+  renderTalksSection();
+  renderMediaSection();
   bindLightboxTriggers(document);
   initModals();
-  initCommandPalette(simApi);
   initChrome();
 });
