@@ -12,7 +12,7 @@ import {
   PRESS_FEATURES,
   MEDIA_VIDEOS
 } from "./data.js";
-import { initGuitarStrings } from "./guitar-strings.js";
+import { initFretboardExplorer } from "./guitar-strings.js";
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -170,8 +170,9 @@ function renderCorePillars() {
 // --------------------------------------------------------------------------
 let currentCategory = "all";
 let pdfOnly = false;
+let fretboardApi = null;
 
-function setProjectFilter(cat, onlyPdf) {
+function setProjectFilter(cat, onlyPdf, fromFretboard = false) {
   currentCategory = cat;
   pdfOnly = onlyPdf;
   $$(".filter-pill[data-filter]").forEach((b) => b.classList.toggle("active", b.dataset.filter === cat));
@@ -179,6 +180,9 @@ function setProjectFilter(cat, onlyPdf) {
   if (toggle) {
     toggle.classList.toggle("active", pdfOnly);
     toggle.setAttribute("aria-pressed", String(pdfOnly));
+  }
+  if (!fromFretboard && fretboardApi) {
+    fretboardApi.syncFilter(cat, onlyPdf);
   }
   renderProjects();
 }
@@ -661,7 +665,14 @@ document.addEventListener("DOMContentLoaded", () => {
   initProjectFilters();
   renderTalksSection();
   renderMediaSection();
-  initGuitarStrings();
+  fretboardApi = initFretboardExplorer({
+    projects: PROJECTS,
+    onOpenProject: (id) => openProjectModal(id),
+    onFilterSelect: (key) => {
+      if (key === "pdf") setProjectFilter("all", true, true);
+      else setProjectFilter(key, false, true);
+    }
+  });
   initCommandPalette();
   bindLightboxTriggers(document);
   initModals();
