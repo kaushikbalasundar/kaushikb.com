@@ -1814,6 +1814,98 @@ input[type="range"]::-webkit-slider-thumb {
   margin-top: 8px;
 }
 
+/* Press & Featured Articles Grid */
+.press-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.press-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-paper);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.22s var(--ease-out), box-shadow 0.22s, border-color 0.22s;
+  position: relative;
+}
+
+.press-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 20px;
+  right: 20px;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: var(--signal);
+}
+
+.press-card:nth-child(even)::before {
+  background: var(--teal);
+}
+
+.press-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lift);
+  border-color: var(--ink);
+}
+
+.press-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.press-outlet {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+}
+
+.press-year {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+}
+
+.press-kind {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--signal);
+  font-weight: 600;
+}
+
+.press-title {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+.press-summary {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--ink-secondary);
+  flex: 1;
+}
+
+.press-link {
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--teal);
+}
+
 /* Past Talks & Media Videos */
 .media-grid {
   display: grid;
@@ -2279,7 +2371,8 @@ dialog.cmd-dialog {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .projects-grid {
+  .projects-grid,
+  .press-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -2315,6 +2408,7 @@ dialog.cmd-dialog {
   .aic-stats-strip,
   .capability-grid,
   .projects-grid,
+  .press-grid,
   .media-grid,
   .honors-grid,
   .notes-grid,

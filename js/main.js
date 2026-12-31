@@ -10,6 +10,7 @@ import {
   CAREER,
   PROJECTS,
   TALK_TOPICS,
+  PRESS_FEATURES,
   MEDIA_TALKS,
   HONORS,
   FIELD_NOTES
@@ -451,6 +452,25 @@ function renderSpeakingSection() {
   renderTalkDetail(activeTalk);
   updateDraft();
 
+  // Press & Featured Articles Grid
+  const pressGrid = $("#press-grid");
+  if (pressGrid) {
+    pressGrid.innerHTML = PRESS_FEATURES.map(
+      (p) => `
+        <a class="press-card" href="${p.url}" target="_blank" rel="noopener">
+          <div class="press-top">
+            <span class="press-outlet">${p.outlet}</span>
+            <span class="press-year">${p.year}</span>
+          </div>
+          <div class="press-kind">${p.kind} · ${p.project}</div>
+          <h4 class="press-title">${p.title}</h4>
+          <p class="press-summary">${p.summary}</p>
+          <span class="press-link">Read Feature ↗</span>
+        </a>
+      `
+    ).join("");
+  }
+
   // Past Talks & Media Grid
   const mediaGrid = $("#media-grid");
   mediaGrid.innerHTML = MEDIA_TALKS.map(
@@ -682,6 +702,7 @@ function initChrome() {
     { id: "trajectory", frame: "/trajectory" },
     { id: "projects", frame: "/papers_lab" },
     { id: "speaking", frame: "/speaking" },
+    { id: "media", frame: "/media_press" },
     { id: "notes", frame: "/field_notes" }
   ];
 

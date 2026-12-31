@@ -736,24 +736,95 @@ export const TALK_TOPICS = [
   }
 ];
 
+export const PRESS_FEATURES = [
+  {
+    outlet: "Kinova Robotics",
+    kind: "Official Case Study",
+    year: "2022",
+    project: "ARTHuR · CMU MRSD",
+    title: "Revolutionizing Total Hip Arthroplasty with Automation",
+    summary:
+      "Kinova spotlighted Kaushik Balasundar (Perception & Sensing Lead) and CMU's Team 'The Hipsters' building ARTHuR with the Kinova Gen3 arm and Smith+Nephew to automate acetabular reaming.",
+    url: "https://www.kinovarobotics.com/resource/revolutionizing-total-hip-arthroplasty-with-automation"
+  },
+  {
+    outlet: "Surgical Robotics Technology",
+    kind: "Industry Press Feature",
+    year: "2022",
+    project: "ARTHuR · Medical Robotics",
+    title: "Revolutionizing Total Hip Arthroplasty with Automation",
+    summary:
+      "Coverage of ARTHuR as the first academic autonomous acetabular reaming system combining Kinova Gen3 manipulation, Atracsys optical tracking, and patient-specific CT registration.",
+    url: "https://www.surgicalroboticstechnology.com/articles/revolutionizing-total-hip-arthroplasty-with-automation/"
+  },
+  {
+    outlet: "Intrinsic (Google)",
+    kind: "Official Engineering Blog",
+    year: "2026",
+    project: "AI for Industry Challenge",
+    title: "Robotics is hard — it's much easier when 5,000 developers get involved",
+    summary:
+      "Highlights the global AI for Industry Challenge (5,000 developers, 160 teams, 115 countries) powered by the open-source MuJoCo/Gazebo simulation and Flowstate toolkit Kaushik core-contributed to.",
+    url: "https://www.intrinsic.ai/blog/posts/ai-for-industry-challenge"
+  },
+  {
+    outlet: "Open Robotics Discourse",
+    kind: "Global Community Hub",
+    year: "2026",
+    project: "AIC · ROS 2 & Gazebo",
+    title: "AI for Industry Challenge — Official Competition Forum & Toolkit",
+    summary:
+      "Co-hosted by Intrinsic and Open Robotics for thousands of ROS 2 and simulation developers training contact-rich industrial cable insertion policies.",
+    url: "https://discourse.openrobotics.org/c/competitions/ai-for-industry-challenge/129"
+  },
+  {
+    outlet: "BMSIT&M Bengaluru",
+    kind: "Institutional Feature",
+    year: "2020",
+    project: "HyAN & e-Yantra Fish",
+    title: "Department of Mechanical Engineering — Robotics Innovation Showcase",
+    summary:
+      "Features Kaushik's leadership on the Smart India Hackathon Hardware Finalist humanoid nurse (HyAN) and e-Yantra national-finalist Biomimetic Robotic Fish.",
+    url: "https://bmsit.ac.in/img/dep/activities/mech/robotics%20club.pdf"
+  }
+];
+
 export const MEDIA_TALKS = [
+  {
+    venue: "Intrinsic · Official Feature",
+    title: "The AI for Industry Challenge: Solving Intractable Manufacturing Problems",
+    desc: "Official showcase of the global cable-manipulation physical AI competition and physical workcell built by the Intrinsic team.",
+    youtubeId: "-2MTZ1DpZmI"
+  },
   {
     venue: "Ready to Work Podcast · Guest",
     title: "How to Excel in College by Forming a Community",
-    desc: "Invited conversation with Brij Sethi on building peer robotics communities, shipping real hardware projects, and charting a path into robotics research.",
+    desc: "Invited podcast interview with Brij Sethi on building peer robotics communities, shipping real hardware projects, and breaking into robotics research.",
     youtubeId: "9qZechJNyfc"
   },
   {
-    venue: "Alphabot Robotics Community · Co-Founder",
-    title: "Fireside Chat Ep. 03 — Landing Robotics Internships",
-    desc: "Live Q&A and portfolio breakdown hosted for the Alphabot Discord robotics community covering research outreach, ROS skills, and project storytelling.",
-    youtubeId: "Zj4Uz19dGfw"
+    venue: "Cisco ThingQbator · MOOC Instructor",
+    title: "ROS Part 1 — Architecture & Communication Tools",
+    desc: "Published national MOOC lecture created via Li2 Innovations & NASSCOM Foundation's Cisco ThingQbator program, reaching thousands of student roboticists.",
+    youtubeId: "OQx2QaNU5bI"
   },
   {
-    venue: "ROS Charity Workshop Series · Instructor",
-    title: "Hands-On ROS Workshop Basics: Day 1",
-    desc: "Part of multi-day live ROS workshops raising funds for COVID-19 relief—building on 10,000+ students trained via Li2 Innovations & Cisco ThingQbator MOOCs.",
-    youtubeId: "qa8lxw8ibdM"
+    venue: "CMU MRSD 2022 · Capstone Feature",
+    title: "ARTHuR (Team C — Hipster): Autonomous Hip Replacement Reaming",
+    desc: "Carnegie Mellon Robotics Institute demonstration of autonomous surgical acetabular reaming with live pelvis tracking and force-position control.",
+    youtubeId: "LRdVuEbDkSQ"
+  },
+  {
+    venue: "BMSIT Media · Hardware Showcase",
+    title: "Hydraulically Actuated Autonomous Nurse (HyAN) — SIH Finalist",
+    desc: "Official institutional video feature highlighting HyAN's 175 kg hydraulic patient-lifting architecture for Smart India Hackathon Hardware Edition.",
+    youtubeId: "pqWX-DJ06Ls"
+  },
+  {
+    venue: "Alphabot Robotics Community · Co-Founder",
+    title: "Fireside Chat Ep. 03 — Landing Robotics Internships & ROS Workshops",
+    desc: "Live mentorship session hosted for the Alphabot Discord community (alongside multi-day ROS charity workshops).",
+    youtubeId: "Zj4Uz19dGfw"
   }
 ];
 
