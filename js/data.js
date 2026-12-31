@@ -10,9 +10,9 @@ export const PROFILE = {
   linkedin: "https://www.linkedin.com/in/kaushik-balasundar/",
   twitter: "https://twitter.com/kaushik_5498",
   shortBio:
-    "Kaushik Balasundar is a robotics systems architect at Google (Intrinsic) focused on building systems that scale for safety-critical and physical AI applications. Previously, he built surgical robotics software at Noah Medical and Smith+Nephew, earned his M.S. in Robotic Systems Development from Carnegie Mellon University, and worked on fleet-scale modeling at Google X (Everyday Robots).",
+    "Kaushik Balasundar is a robotics systems architect at Google (Intrinsic) focused on building systems that scale for safety-critical and physical AI applications. Previously, he built surgical robotics software at Noah Medical and Smith+Nephew, earned his M.S. in Robotic Systems Development from Carnegie Mellon University, and worked on actuator modeling across a mobile manipulator fleet at Google X (Everyday Robots).",
   fullBio:
-    "Kaushik Balasundar is a robotics systems architect working at the intersection of safety-critical systems, control, simulation, and physical AI. At Google (Intrinsic), he builds industrial robotics software, digital twins, and simulation workflows, and was a core contributor to the global AI for Industry Challenge. Previously, he focused on safety-critical surgical robotics at Noah Medical and Smith+Nephew (leading a surgical autonomy team and co-inventing a US patent-pending bone-implant impingement visualization algorithm). Earlier, he earned his M.S. in Robotic Systems Development at Carnegie Mellon University, scaled dynamic torque modeling across a mobile manipulator fleet at Google X (Everyday Robots), and conducted robotics research at Dubai Future Labs and IISc Bengaluru. He also co-founded the Alphabot Robotics Community, hosting founder conversations and workshops for aspiring roboticists."
+    "Kaushik Balasundar is a robotics systems architect working at the intersection of safety-critical systems, control, simulation, and physical AI. At Google (Intrinsic), he builds industrial robotics software, digital twins, and simulation workflows, and was a core contributor to the global AI for Industry Challenge. Previously, he focused on safety-critical surgical robotics at Noah Medical and Smith+Nephew (leading a surgical autonomy team and co-inventing a US patent-pending bone-implant impingement visualization algorithm). Earlier, he earned his M.S. in Robotic Systems Development at Carnegie Mellon University, scaled dynamic actuator modeling across a mobile manipulator fleet at Google X (Everyday Robots), and conducted robotics research at Dubai Future Labs and IISc Bengaluru. He also co-founded the Alphabot Robotics Community, hosting founder conversations and workshops for aspiring roboticists."
 };
 
 export const AFFILIATIONS = [
@@ -150,8 +150,8 @@ export const ARCHITECTURE_STAGES = [
       {
         tag: "fleets",
         domain: "Fleet Scale · Google X (Everyday Robots) · 2022",
-        title: "Fleet-Wide Dynamic Torque Modeling",
-        text: "Scaled dynamic torque modeling and automated calibration across a large mobile manipulator fleet to improve accuracy and cut calibration overhead."
+        title: "Fleet-Wide Dynamic Actuator Modeling",
+        text: "Scaled dynamic actuator modeling and automated calibration across a mobile manipulator fleet to improve accuracy and cut calibration overhead."
       }
     ]
   }
@@ -185,7 +185,7 @@ export const CORE_PILLARS = [
     kicker: "Control & Scale · 2019-22",
     highlight: false,
     title: "Control Systems & Multi-Robot Autonomy",
-    copy: "Building practical control and autonomy layers that scale cleanly across real hardware, from dynamic torque identification and fleet health monitoring across mobile manipulators at Google X (Everyday Robots) to model-free control, visual SLAM, and multi-agent planning across Dubai Future Labs and IISc.",
+    copy: "Building practical control and autonomy layers that scale cleanly across real hardware, from dynamic actuator modeling and fleet health monitoring across mobile manipulators at Google X (Everyday Robots) to model-free control, visual SLAM, and multi-agent planning across Dubai Future Labs and IISc.",
     image: "assets/images/papers/dynaorb.webp",
     imageCaption: "DynaORB-SLAM3 dynamic scene segmentation and keypoint filtering on TUM RGB-D.",
     meta: "Google X (Everyday Robots) · DFL · IISc",
