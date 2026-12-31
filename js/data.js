@@ -106,8 +106,8 @@ export const ARCHITECTURE_STAGES = [
       {
         tag: "aic",
         domain: "Industrial Physical AI · Google (Intrinsic) · 2026",
-        title: "MuJoCo ↔ Gazebo Parity & Flowstate Twins",
-        text: "Built automated digital twin workflows aligning MuJoCo and Gazebo physics for contact-rich cable manipulation policies."
+        title: "MuJoCo, Gazebo & Flowstate Simulation Twins",
+        text: "Built automated digital twin workflows across MuJoCo and Gazebo for contact-rich cable manipulation policies."
       },
       {
         tag: "surgical",
@@ -163,7 +163,7 @@ export const CORE_PILLARS = [
     kicker: "Physical AI & Simulation · 2026",
     highlight: false,
     title: "AI for Industry Challenge",
-    copy: "At Google (Intrinsic), I work on industrial physical AI, physics simulation, and developer workflows, including serving as a core contributor to the global AI for Industry Challenge. My focus spans MuJoCo and Gazebo simulation parity, compliant cable manipulation, and Flowstate digital twins.",
+    copy: "At Google (Intrinsic), I work on industrial physical AI, physics simulation, and developer workflows, including serving as a core contributor to the global AI for Industry Challenge. My focus spans MuJoCo and Gazebo simulation, compliant cable manipulation, and Flowstate digital twins.",
     image: "assets/images/aic/aic_banner.webp",
     imageCaption: "AI for Industry Challenge physical workcell for contact-rich fiber-optic cable assembly.",
     meta: "Google (Intrinsic) · Open Robotics",
@@ -561,9 +561,9 @@ export const TALK_TOPICS = [
     meta: "Technical Talk / Workshop · ROSCon, Simulation & Physical AI Events",
     audience: "Physical AI researchers, simulation engineers, and ROS 2 builders",
     abstract:
-      "Lessons from building simulation workflows, digital twins, and compliant manipulation stacks for the global AI for Industry Challenge, focusing on cross-simulator parity (MuJoCo and Gazebo), reproducible evaluation, and running external learned policies safely on real industrial workcells.",
+      "Lessons from building simulation workflows, digital twins, and compliant manipulation stacks for the global AI for Industry Challenge, focusing on multi-simulator workflows (MuJoCo and Gazebo), reproducible evaluation, and running external learned policies safely on real industrial workcells.",
     takeaways: [
-      "Why sim-to-sim parity accelerates contact-rich manipulation policy development.",
+      "How consistent multi-simulator workflows accelerate contact-rich manipulation policy development.",
       "Structuring ROS 2 skills and digital twins for repeatable real-world deployment.",
       "Practical trade-offs between classical compliant control and end-to-end learned policies."
     ]
