@@ -143,7 +143,7 @@ textarea {
 
 .led-dot.signal {
   background: var(--signal-bright);
-  box-shadow: 0 0 0 3px rgba(255, 91, 46, 0.22);
+  box-shadow: 0 0 0 3px rgba(38, 194, 142, 0.24);
 }
 
 .nav-links {
@@ -232,11 +232,11 @@ textarea {
 .btn-primary {
   background: var(--signal);
   color: #fff;
-  box-shadow: 0 2px 0 rgba(122, 31, 8, 0.42), 0 8px 18px -8px rgba(232, 76, 34, 0.55);
+  box-shadow: 0 2px 0 rgba(7, 56, 41, 0.45), 0 8px 18px -8px rgba(14, 107, 78, 0.52);
 }
 
 .btn-primary:hover {
-  background: var(--signal-bright);
+  background: #12805e;
 }
 
 .btn-dark {
@@ -294,8 +294,8 @@ textarea {
   background: var(--bg-console);
   color: var(--ink-on-dark);
   background-image:
-    radial-gradient(circle at 12% 14%, rgba(232, 76, 34, 0.13), transparent 42%),
-    radial-gradient(circle at 88% 85%, rgba(0, 155, 141, 0.11), transparent 44%),
+    radial-gradient(circle at 12% 14%, rgba(38, 194, 142, 0.13), transparent 44%),
+    radial-gradient(circle at 88% 85%, rgba(96, 165, 250, 0.11), transparent 44%),
     linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
   background-size: auto, auto, 32px 32px, 32px 32px;
@@ -321,7 +321,7 @@ textarea {
   padding: 4px 10px;
   border-radius: var(--radius-pill);
   background: var(--signal-soft);
-  border: 1px solid rgba(232, 76, 34, 0.25);
+  border: 1px solid rgba(14, 107, 78, 0.25);
   white-space: nowrap;
 }
 
@@ -330,8 +330,8 @@ textarea {
 }
 
 .section-dark .eyebrow-badge {
-  background: rgba(255, 91, 46, 0.14);
-  border-color: rgba(255, 91, 46, 0.3);
+  background: rgba(38, 194, 142, 0.14);
+  border-color: rgba(38, 194, 142, 0.32);
 }
 
 .section-header {
@@ -653,8 +653,8 @@ textarea {
 }
 
 .arch-node.active rect {
-  fill: rgba(232, 76, 34, 0.16);
-  stroke: #ff5b2e;
+  fill: rgba(38, 194, 142, 0.15);
+  stroke: #26c28e;
   stroke-width: 2;
 }
 
@@ -666,7 +666,7 @@ textarea {
 }
 
 .arch-node.active .node-num {
-  fill: #ff7a52;
+  fill: #5eead4;
 }
 
 .arch-node .node-label {
@@ -689,7 +689,7 @@ textarea {
 }
 
 .arch-flow-pulse {
-  stroke: #22d3be;
+  stroke: #60a5fa;
   stroke-width: 2;
   stroke-dasharray: 6 10;
   fill: none;
@@ -697,7 +697,7 @@ textarea {
 }
 
 .arch-feedback-line {
-  stroke: rgba(255, 91, 46, 0.45);
+  stroke: rgba(38, 194, 142, 0.48);
   stroke-width: 1.5;
   stroke-dasharray: 5 6;
   fill: none;
@@ -770,8 +770,8 @@ textarea {
 }
 
 .arch-map-card.highlighted {
-  border-color: rgba(34, 211, 190, 0.45);
-  background: rgba(34, 211, 190, 0.07);
+  border-color: rgba(96, 165, 250, 0.45);
+  background: rgba(96, 165, 250, 0.08);
 }
 
 .arch-map-domain {
@@ -822,8 +822,8 @@ textarea {
 }
 
 .pillar-card.primary-highlight {
-  border-color: rgba(255, 91, 46, 0.42);
-  background: linear-gradient(180deg, rgba(232, 76, 34, 0.08), var(--bg-console-elev) 40%);
+  border-color: rgba(38, 194, 142, 0.42);
+  background: linear-gradient(180deg, rgba(38, 194, 142, 0.09), var(--bg-console-elev) 42%);
 }
 
 .pillar-kicker {
@@ -1096,8 +1096,8 @@ textarea {
 
 .mini-btn.pdf {
   background: var(--signal-soft);
-  border-color: rgba(232, 76, 34, 0.3);
-  color: #b83310;
+  border-color: rgba(14, 107, 78, 0.3);
+  color: #0b573f;
 }
 
 .mini-btn.pdf:hover {
@@ -1107,8 +1107,8 @@ textarea {
 
 .mini-btn.video {
   background: var(--teal-soft);
-  border-color: rgba(0, 155, 141, 0.3);
-  color: #006b61;
+  border-color: rgba(36, 86, 212, 0.3);
+  color: #1d44a8;
 }
 
 .mini-btn.video:hover {
@@ -1701,7 +1701,7 @@ dialog.cmd-dialog {
 
 .cmd-item:hover,
 .cmd-item.selected {
-  background: rgba(232, 76, 34, 0.18);
+  background: rgba(38, 194, 142, 0.18);
 }
 
 .cmd-item small {
@@ -1719,7 +1719,7 @@ dialog.cmd-dialog {
   border-radius: var(--radius-md);
   background: var(--bg-console);
   color: #fff;
-  border: 1px solid rgba(34, 211, 190, 0.45);
+  border: 1px solid rgba(38, 194, 142, 0.45);
   box-shadow: var(--shadow-lift);
   font-family: var(--font-mono);
   font-size: 0.76rem;

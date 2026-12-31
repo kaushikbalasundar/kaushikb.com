@@ -26,16 +26,16 @@
   --border-dark: rgba(255, 255, 255, 0.11);
   --border-dark-strong: rgba(255, 255, 255, 0.22);
 
-  /* Signal Robotics Palette */
-  --signal: #e84c22;
-  --signal-bright: #ff5b2e;
-  --signal-soft: rgba(232, 76, 34, 0.11);
-  --teal: #009b8d;
-  --teal-bright: #22d3be;
-  --teal-soft: rgba(0, 155, 141, 0.11);
-  --cobalt: #2255e8;
-  --cobalt-soft: rgba(34, 85, 232, 0.1);
-  --amber-bright: #f5a623;
+  /* Precision Emerald & Steel Cobalt Palette */
+  --signal: #0e6b4e;
+  --signal-bright: #26c28e;
+  --signal-soft: rgba(14, 107, 78, 0.1);
+  --teal: #2456d4;
+  --teal-bright: #60a5fa;
+  --teal-soft: rgba(36, 86, 212, 0.1);
+  --cobalt: #2456d4;
+  --cobalt-soft: rgba(36, 86, 212, 0.1);
+  --amber-bright: #34d399;
   --led-green: #22c55e;
 
   /* Typography */
