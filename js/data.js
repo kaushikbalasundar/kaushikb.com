@@ -10,16 +10,16 @@ export const PROFILE = {
   linkedin: "https://www.linkedin.com/in/kaushik-balasundar/",
   twitter: "https://twitter.com/kaushik_5498",
   shortBio:
-    "Kaushik Balasundar is a robotics systems architect at Google (Intrinsic) focused on building systems that scale for safety-critical and physical AI applications. Previously, he worked on surgical robotics at Smith+Nephew and Noah Medical, fleet-scale modeling at Everyday Robots (X), and earned his M.S. in Robotic Systems Development from Carnegie Mellon University.",
+    "Kaushik Balasundar is a robotics systems architect at Google (Intrinsic) focused on building systems that scale for safety-critical and physical AI applications. Previously, he worked on surgical robotics at Smith+Nephew and Noah Medical, fleet-scale modeling at Google X (Everyday Robots), and earned his M.S. in Robotic Systems Development from Carnegie Mellon University.",
   fullBio:
-    "Kaushik Balasundar is a robotics systems architect working at the intersection of safety-critical systems, control, simulation, and physical AI. At Google (Intrinsic), he builds industrial robotics software, digital twins, and simulation workflows—and was a core contributor to the global AI for Industry Challenge. Previously, he worked on safety-critical surgical robotics at Noah Medical and Smith+Nephew (leading a surgical autonomy team and co-inventing a US patent-pending bone-implant impingement visualization algorithm). Earlier, he scaled dynamic torque modeling across a mobile manipulator fleet at Everyday Robots (X) and completed his M.S. in Robotic Systems Development at Carnegie Mellon University. He also co-founded the Alphabot Robotics Community, hosting founder conversations and workshops for aspiring roboticists."
+    "Kaushik Balasundar is a robotics systems architect working at the intersection of safety-critical systems, control, simulation, and physical AI. At Google (Intrinsic), he builds industrial robotics software, digital twins, and simulation workflows—and was a core contributor to the global AI for Industry Challenge. Previously, he worked on safety-critical surgical robotics at Noah Medical and Smith+Nephew (leading a surgical autonomy team and co-inventing a US patent-pending bone-implant impingement visualization algorithm). Earlier, he scaled dynamic torque modeling across a mobile manipulator fleet at Google X (Everyday Robots) and completed his M.S. in Robotic Systems Development at Carnegie Mellon University. He also co-founded the Alphabot Robotics Community, hosting founder conversations and workshops for aspiring roboticists."
 };
 
 export const AFFILIATIONS = [
   "Google (Intrinsic)",
   "Noah Medical",
   "Smith+Nephew Robotics",
-  "Everyday Robots (X)",
+  "Google X (Everyday Robots)",
   "Carnegie Mellon University",
   "Dubai Future Labs",
   "IISc Bengaluru"
@@ -40,16 +40,19 @@ export const ARCHITECTURE_STAGES = [
     ],
     mappings: [
       {
+        tag: "surgical",
         domain: "Surgical Robotics · Smith+Nephew & Noah Medical",
         title: "Clinical Safety Envelopes & Surgeon Ergonomics",
         text: "Defined subsystem requirements, intraoperative visualization (US patent pending), and ergonomic surgical teleoperation workflows."
       },
       {
+        tag: "surgical",
         domain: "Medical Capstone · CMU ARTHuR",
         title: "Sub-3 mm Autonomous Surgical Accuracy",
         text: "Translated orthopedic safe-zone criteria into verifiable sensing, CT registration, and force-position tolerances."
       },
       {
+        tag: "aic",
         domain: "Industrial Physical AI · Google (Intrinsic)",
         title: "Reproducible Evaluation & Safety Scoring",
         text: "Shaped physical safety boundaries and deterministic scoring contracts for the global AI for Industry Challenge."
@@ -69,16 +72,19 @@ export const ARCHITECTURE_STAGES = [
     ],
     mappings: [
       {
+        tag: "surgical",
         domain: "Surgical Autonomy · Smith+Nephew",
         title: "C++ Surgical Autonomy Stack",
         text: "Led a 6-engineer team architecting a core hip replacement surgical subsystem spanning state machines, CT registration, and surgeon UI."
       },
       {
+        tag: "surgical",
         domain: "Continuum & Multi-DoF Arms · Noah Medical",
         title: "Teleoperation & Workspace Kinematics",
         text: "Redesigned continuum instrument teleoperation and expanded safe admittance envelopes for a 7-DoF surgical arm."
       },
       {
+        tag: "aic",
         domain: "Physical AI · Google (Intrinsic) & DFL",
         title: "Admittance & Model-Free Control",
         text: "Built compliant admittance control for deformable cable assembly and co-authored continuous Kinematic-Model-Free velocity control."
@@ -98,16 +104,19 @@ export const ARCHITECTURE_STAGES = [
     ],
     mappings: [
       {
+        tag: "aic",
         domain: "Industrial Physical AI · Google (Intrinsic)",
         title: "MuJoCo ↔ Gazebo Parity & Flowstate Twins",
         text: "Built automated digital twin workflows aligning MuJoCo and Gazebo physics for contact-rich cable manipulation policies."
       },
       {
+        tag: "surgical",
         domain: "Surgical Workspace · Noah Medical",
         title: "7-DoF Surgical Simulation Tooling",
         text: "Developed PyBullet kinematic simulation environments to validate safe operating envelopes prior to clinical evaluation."
       },
       {
+        tag: "fleets",
         domain: "Graduate Research · CMU",
         title: "Perception, SLAM & Multi-Agent Verification",
         text: "Validated dynamic visual SLAM, neural 3D reconstruction, temporal MAPF, and Ackermann coverage across standard benchmarks."
@@ -127,16 +136,19 @@ export const ARCHITECTURE_STAGES = [
     ],
     mappings: [
       {
-        domain: "Fleet Scale · Everyday Robots (X)",
+        tag: "fleets",
+        domain: "Fleet Scale · Google X (Everyday Robots)",
         title: "Fleet-Wide Dynamic Torque Modeling",
         text: "Scaled dynamic torque modeling and automated calibration across a large mobile manipulator fleet to improve accuracy and cut calibration overhead."
       },
       {
+        tag: "aic",
         domain: "Real-World Challenge · Google (Intrinsic)",
         title: "External AI Policies on Physical Workcells",
         text: "Enabled finalist teams worldwide to deploy policies developed in simulation directly onto physical industrial hardware."
       },
       {
+        tag: "surgical",
         domain: "Clinical & Hospital Builds",
         title: "From Operating Rooms to COVID-19 Wards",
         text: "Shipped production surgical software and earlier built and deployed MedBot in a live hospital ward."
@@ -173,10 +185,10 @@ export const CORE_PILLARS = [
     kicker: "Control & Scale",
     highlight: false,
     title: "Control Systems & Multi-Robot Autonomy",
-    copy: "Building practical control and autonomy layers that scale cleanly across real hardware—from dynamic torque identification and fleet health monitoring across mobile manipulators at Everyday Robots (X) to model-free control, visual SLAM, and multi-agent planning.",
+    copy: "Building practical control and autonomy layers that scale cleanly across real hardware—from dynamic torque identification and fleet health monitoring across mobile manipulators at Google X (Everyday Robots) to model-free control, visual SLAM, and multi-agent planning.",
     image: "assets/images/papers/dynaorb.webp",
     imageCaption: "DynaORB-SLAM3 dynamic scene segmentation and keypoint filtering on TUM RGB-D.",
-    meta: "Everyday Robots (X) · DFL · IISc",
+    meta: "Google X (Everyday Robots) · DFL · IISc",
     linkLabel: "Explore papers & projects →",
     linkAction: "papers"
   }

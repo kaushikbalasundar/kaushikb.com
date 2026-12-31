@@ -1,52 +1,64 @@
 /* ==========================================================================
-   kaushikb.com — Minimalist Architectural Design Tokens
+   kaushikb.com — Warm Precision Drafting & Anodized Instrument Tokens
    ========================================================================== */
 
 :root {
-  /* Surfaces */
-  --bg: #fafaf9;
-  --surface: #ffffff;
-  --surface-subtle: #f3f3f0;
-  --surface-tint: #eef2f8;
+  /* Warm Drafting & Paper Surfaces */
+  --bg-bench: #f4f1ea;
+  --bg-paper: #fbf9f4;
+  --bg-paper-alt: #ece7dc;
+
+  /* Dark Anodized Instrument Surfaces */
+  --bg-console: #11151b;
+  --bg-console-elev: #181e27;
+  --bg-console-panel: #1e2530;
 
   /* Ink */
-  --ink: #111318;
-  --ink-secondary: #4b5260;
-  --ink-muted: #767e8c;
+  --ink: #12151a;
+  --ink-secondary: #434b56;
+  --ink-muted: #6c7582;
+  --ink-on-dark: #f2f4f7;
+  --ink-on-dark-muted: #98a3b3;
 
-  /* Hairlines */
-  --border: rgba(17, 19, 24, 0.09);
-  --border-strong: rgba(17, 19, 24, 0.18);
+  /* Borders */
+  --border-light: rgba(18, 21, 26, 0.12);
+  --border-strong: rgba(18, 21, 26, 0.24);
+  --border-dark: rgba(255, 255, 255, 0.11);
+  --border-dark-strong: rgba(255, 255, 255, 0.22);
 
-  /* Single Disciplined Accent (Engineering Cobalt) */
-  --accent: #1d4ed8;
-  --accent-hover: #1e40af;
-  --accent-soft: rgba(29, 78, 216, 0.08);
-  --accent-border: rgba(29, 78, 216, 0.22);
-
-  /* Subtle Semantic Support */
-  --sage: #0f766e;
-  --sage-soft: rgba(15, 118, 110, 0.08);
+  /* Signal Robotics Palette */
+  --signal: #e84c22;
+  --signal-bright: #ff5b2e;
+  --signal-soft: rgba(232, 76, 34, 0.11);
+  --teal: #009b8d;
+  --teal-bright: #22d3be;
+  --teal-soft: rgba(0, 155, 141, 0.11);
+  --cobalt: #2255e8;
+  --cobalt-soft: rgba(34, 85, 232, 0.1);
+  --amber-bright: #f5a623;
+  --led-green: #22c55e;
 
   /* Typography */
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-serif: "Instrument Serif", Georgia, serif;
+  --font-body: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Radii */
-  --radius-xs: 6px;
-  --radius-sm: 10px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
   --radius-pill: 999px;
 
-  /* Elevation */
-  --shadow-sm: 0 1px 2px rgba(17, 19, 24, 0.04);
-  --shadow-md: 0 8px 30px -12px rgba(17, 19, 24, 0.1);
-  --shadow-lg: 0 24px 60px -20px rgba(17, 19, 24, 0.18);
+  /* Shadows */
+  --shadow-card: 0 1px 2px rgba(18, 21, 26, 0.05), 0 8px 24px -12px rgba(18, 21, 26, 0.12);
+  --shadow-lift: 0 4px 12px rgba(18, 21, 26, 0.08), 0 20px 40px -16px rgba(18, 21, 26, 0.18);
+  --shadow-console: 0 24px 64px -20px rgba(8, 12, 18, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 
   /* Layout */
-  --container: 1120px;
-  --nav-h: 64px;
-  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --container-max: 1180px;
+  --nav-height: 66px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }

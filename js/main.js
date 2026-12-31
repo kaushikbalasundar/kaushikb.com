@@ -1,5 +1,5 @@
 /* ==========================================================================
-   kaushikb.com — Minimalist Interactive Controller
+   kaushikb.com — Interactive Controller (Warm Precision Theme)
    ========================================================================== */
 
 import {
@@ -50,28 +50,45 @@ function renderAffiliations() {
 }
 
 // --------------------------------------------------------------------------
-// 2. Functional Interactive Systems Architecture Explorer
+// 2. Interactive Systems Architecture Console (Clickable SVG Graph + Domain Filter)
 // --------------------------------------------------------------------------
-function renderArchitectureExplorer() {
-  const stepper = $("#arch-stepper");
-  const body = $("#arch-body");
-  if (!stepper || !body) return;
+function renderArchitectureConsole() {
+  const body = $("#arch-console-body");
+  const svgNodes = $$(".arch-node");
+  const domainBtns = $$("[data-arch-domain]");
+  if (!body) return;
 
-  function selectStage(stage) {
-    $$(".arch-step", stepper).forEach((b) => b.classList.toggle("active", b.dataset.stage === stage.id));
+  let activeStageId = ARCHITECTURE_STAGES[0].id;
+  let activeDomain = "all";
+
+  function updateConsole() {
+    const stage = ARCHITECTURE_STAGES.find((s) => s.id === activeStageId) || ARCHITECTURE_STAGES[0];
+    svgNodes.forEach((n) => n.classList.toggle("active", n.dataset.stage === activeStageId));
+    domainBtns.forEach((b) => b.classList.toggle("active", b.dataset.archDomain === activeDomain));
+
+    const visibleMappings =
+      activeDomain === "all"
+        ? stage.mappings
+        : stage.mappings.filter((m) => m.tag === activeDomain);
+
+    const mappingsToShow = visibleMappings.length > 0 ? visibleMappings : stage.mappings;
+
     body.innerHTML = `
       <div>
-        <h3 class="arch-heading">${stage.heading}</h3>
-        <p class="arch-desc">${stage.desc}</p>
+        <div class="mono" style="font-size:0.7rem;color:var(--signal-bright);margin-bottom:6px;">
+          STAGE ${stage.num} // ${stage.name.toUpperCase()}
+        </div>
+        <h3 class="arch-stage-heading">${stage.heading}</h3>
+        <p class="arch-stage-desc">${stage.desc}</p>
         <ul class="arch-principles">
           ${stage.principles.map((p) => `<li>${p}</li>`).join("")}
         </ul>
       </div>
       <div class="arch-mapping">
-        ${stage.mappings
+        ${mappingsToShow
           .map(
             (m) => `
-          <div class="arch-map-card">
+          <div class="arch-map-card ${activeDomain !== "all" && m.tag === activeDomain ? "highlighted" : ""}">
             <div class="arch-map-domain">${m.domain}</div>
             <div class="arch-map-title">${m.title}</div>
             <p class="arch-map-text">${m.text}</p>
@@ -83,23 +100,28 @@ function renderArchitectureExplorer() {
     `;
   }
 
-  stepper.innerHTML = ARCHITECTURE_STAGES.map(
-    (s, i) => `
-      <button type="button" class="arch-step ${i === 0 ? "active" : ""}" data-stage="${s.id}">
-        <span class="arch-step-num">${s.num}</span>
-        <span class="arch-step-name">${s.name}</span>
-      </button>
-    `
-  ).join("");
-
-  $$(".arch-step", stepper).forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const found = ARCHITECTURE_STAGES.find((s) => s.id === btn.dataset.stage);
-      if (found) selectStage(found);
+  svgNodes.forEach((node) => {
+    node.addEventListener("click", () => {
+      activeStageId = node.dataset.stage;
+      updateConsole();
+    });
+    node.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        activeStageId = node.dataset.stage;
+        updateConsole();
+      }
     });
   });
 
-  selectStage(ARCHITECTURE_STAGES[0]);
+  domainBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeDomain = btn.dataset.archDomain;
+      updateConsole();
+    });
+  });
+
+  updateConsole();
 }
 
 // --------------------------------------------------------------------------
@@ -131,15 +153,12 @@ function renderCorePillars() {
   ).join("");
 
   $$("[data-jump-filter]", grid).forEach((link) => {
-    link.addEventListener("click", () => {
-      const f = link.dataset.jumpFilter;
-      setProjectFilter(f, false);
-    });
+    link.addEventListener("click", () => setProjectFilter(link.dataset.jumpFilter, false));
   });
 }
 
 // --------------------------------------------------------------------------
-// 4. Projects & Exported Papers Gallery
+// 4. Projects & Exported Overleaf Papers
 // --------------------------------------------------------------------------
 let currentCategory = "all";
 let pdfOnly = false;
@@ -147,7 +166,7 @@ let pdfOnly = false;
 function setProjectFilter(cat, onlyPdf) {
   currentCategory = cat;
   pdfOnly = onlyPdf;
-  $$(".filter-pill").forEach((b) => b.classList.toggle("active", b.dataset.filter === cat));
+  $$(".filter-pill[data-filter]").forEach((b) => b.classList.toggle("active", b.dataset.filter === cat));
   const toggle = $("#pdf-only-toggle");
   if (toggle) {
     toggle.classList.toggle("active", pdfOnly);
@@ -168,7 +187,7 @@ function renderProjects() {
   });
 
   if (countEl) {
-    countEl.textContent = `${filtered.length} shown · 9 exported Overleaf PDFs`;
+    countEl.textContent = `Showing ${filtered.length} of ${PROJECTS.length} works · 9 exported Overleaf PDFs`;
   }
 
   grid.innerHTML = filtered
@@ -177,29 +196,26 @@ function renderProjects() {
       <article class="project-card">
         <div class="project-thumb ${p.containThumb ? "contain" : ""}" data-open-project="${p.id}">
           <img src="${p.image}" alt="${p.title}" loading="lazy" />
+          <span class="venue-pill">${p.venue} · ${p.year}</span>
           ${p.youtubeId ? `<span class="thumb-play" aria-hidden="true">▶</span>` : ""}
         </div>
         <div class="project-body">
-          <div class="project-meta">
-            <span>${p.venue}</span>
-            <span>${p.year}</span>
-          </div>
           <h3 class="project-title">${p.title}</h3>
           <p class="project-summary">${p.summary}</p>
           <div class="project-foot">
             <div class="link-row">
               ${
                 p.hasPdf
-                  ? `<a class="chip-btn accent" href="${p.pdfUrl}" target="_blank" rel="noopener">PDF</a>`
+                  ? `<a class="mini-btn pdf" href="${p.pdfUrl}" target="_blank" rel="noopener">📄 PDF</a>`
                   : ""
               }
               ${
                 p.youtubeId
-                  ? `<button type="button" class="chip-btn" data-open-video="${p.youtubeId}" data-video-title="${p.title}">▶ Video</button>`
+                  ? `<button type="button" class="mini-btn video" data-open-video="${p.youtubeId}" data-video-title="${p.title}">▶ Video</button>`
                   : ""
               }
             </div>
-            <button type="button" class="chip-btn" data-open-project="${p.id}">Details →</button>
+            <button type="button" class="mini-btn" data-open-project="${p.id}">Inspect →</button>
           </div>
         </div>
       </article>
@@ -220,15 +236,11 @@ function renderProjects() {
 }
 
 function initProjectFilters() {
-  $$(".filter-pill").forEach((pill) => {
+  $$(".filter-pill[data-filter]").forEach((pill) => {
     pill.addEventListener("click", () => setProjectFilter(pill.dataset.filter, pdfOnly));
   });
 
-  const pdfToggle = $("#pdf-only-toggle");
-  if (pdfToggle) {
-    pdfToggle.addEventListener("click", () => setProjectFilter(currentCategory, !pdfOnly));
-  }
-
+  $("#pdf-only-toggle")?.addEventListener("click", () => setProjectFilter(currentCategory, !pdfOnly));
   renderProjects();
 }
 
@@ -275,12 +287,12 @@ function openProjectModal(id) {
     <div style="display:flex;flex-wrap:wrap;gap:8px;">
       ${
         proj.hasPdf
-          ? `<a class="btn btn-primary btn-sm" href="${proj.pdfUrl}" target="_blank" rel="noopener">Open ${proj.pdfLabel || "PDF"}</a>`
+          ? `<a class="btn btn-primary btn-sm" href="${proj.pdfUrl}" target="_blank" rel="noopener">📄 Open ${proj.pdfLabel || "PDF"}</a>`
           : ""
       }
       ${(proj.links || [])
         .map(
-          (l) => `<a class="btn btn-outline btn-sm" href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`
+          (l) => `<a class="btn btn-outline btn-sm" href="${l.url}" target="_blank" rel="noopener">↗ ${l.label}</a>`
         )
         .join("")}
       ${
@@ -303,7 +315,7 @@ function openProjectModal(id) {
 }
 
 // --------------------------------------------------------------------------
-// 5. Talks & Subtle Conversation Starter
+// 5. Talks & Subtle Conversation Starter (No Headshot Download)
 // --------------------------------------------------------------------------
 function renderTalksSection() {
   const listEl = $("#talk-list");
@@ -333,7 +345,7 @@ function renderTalksSection() {
       </ul>
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
         <span class="mono" style="font-size:0.7rem;color:var(--ink-muted);">${talk.audience}</span>
-        <button type="button" class="chip-btn accent" id="use-talk-topic">Discuss this topic →</button>
+        <button type="button" class="mini-btn pdf" id="use-talk-topic">Discuss this topic →</button>
       </div>
     `;
     $("#use-talk-topic", detailEl).addEventListener("click", () => {
@@ -351,7 +363,7 @@ function renderTalksSection() {
           <span class="talk-item-title">${t.title}</span>
           <span class="talk-item-meta">${t.meta}</span>
         </div>
-        <span class="mono" style="font-size:0.72rem;opacity:0.65;">0${i + 1}</span>
+        <span class="mono" style="font-size:0.72rem;opacity:0.7;">0${i + 1}</span>
       </button>
     `
   ).join("");
@@ -378,10 +390,8 @@ function renderTalksSection() {
 }
 
 // --------------------------------------------------------------------------
-// 6. Media: Press Features, Hosted Talks (@MrApplefreaker) & Guest Features
+// 6. Media: Press Features, Hosted Talks (@MrApplefreaker) & Guest Appearances
 // --------------------------------------------------------------------------
-let activeMediaTab = "all";
-
 function renderMediaSection() {
   const pressWrap = $("#press-wrap");
   const hostedWrap = $("#hosted-wrap");
@@ -396,7 +406,7 @@ function renderMediaSection() {
         </div>
         <h4 class="press-title">${p.title}</h4>
         <p class="press-desc">${p.summary}</p>
-        <span class="mono" style="font-size:0.7rem;color:var(--ink-muted);">Read feature ↗</span>
+        <span class="mono" style="font-size:0.71rem;font-weight:700;color:var(--teal);">Read feature ↗</span>
       </a>
     `
   ).join("");
@@ -430,7 +440,6 @@ function renderMediaSection() {
   renderVideoCards(MEDIA_VIDEOS.filter((v) => v.group === "featured"), "#featured-grid");
 
   function applyMediaTab(tab) {
-    activeMediaTab = tab;
     $$("[data-media-tab]").forEach((b) => b.classList.toggle("active", b.dataset.mediaTab === tab));
     pressWrap.style.display = tab === "all" || tab === "press" ? "block" : "none";
     hostedWrap.style.display = tab === "all" || tab === "hosted" ? "block" : "none";
@@ -440,11 +449,114 @@ function renderMediaSection() {
   $$("[data-media-tab]").forEach((btn) => {
     btn.addEventListener("click", () => applyMediaTab(btn.dataset.mediaTab));
   });
-  applyMediaTab(activeMediaTab);
+  applyMediaTab("all");
 }
 
 // --------------------------------------------------------------------------
-// 7. Modals, Lightbox & Scroll Chrome
+// 7. Quick Navigator Command Palette (Cmd/Ctrl + K)
+// --------------------------------------------------------------------------
+function initCommandPalette() {
+  const dlg = $("#cmd-modal");
+  const input = $("#cmd-input");
+  const list = $("#cmd-list");
+  if (!dlg || !input || !list) return;
+
+  const actions = [
+    { label: "Jump to Architecture & Focus", hint: "SECTION", run: () => (location.hash = "#focus") },
+    { label: "Jump to Projects & Overleaf Papers", hint: "SECTION", run: () => (location.hash = "#projects") },
+    { label: "Jump to Talks & Conversations", hint: "SECTION", run: () => (location.hash = "#talks") },
+    { label: "Jump to Media & Hosted Talks", hint: "SECTION", run: () => (location.hash = "#media") },
+    {
+      label: "Filter: Safety-Critical & Surgical Projects",
+      hint: "FILTER",
+      run: () => {
+        setProjectFilter("surgical", false);
+        location.hash = "#projects";
+      }
+    },
+    {
+      label: "Filter: CMU Final Course Projects (6)",
+      hint: "FILTER",
+      run: () => {
+        setProjectFilter("course", false);
+        location.hash = "#projects";
+      }
+    },
+    {
+      label: "Filter: Exported Overleaf PDFs Only (9)",
+      hint: "FILTER",
+      run: () => {
+        setProjectFilter("all", true);
+        location.hash = "#projects";
+      }
+    },
+    {
+      label: "Copy Short Bio",
+      hint: "CLIPBOARD",
+      run: () => copyText(PROFILE.shortBio, "Short bio copied")
+    },
+    ...PROJECTS.filter((p) => p.hasPdf).map((p) => ({
+      label: `Open PDF: ${p.title}`,
+      hint: p.venue,
+      run: () => window.open(p.pdfUrl, "_blank", "noopener")
+    }))
+  ];
+
+  function renderList(q = "") {
+    const query = q.trim().toLowerCase();
+    const matches = actions.filter(
+      (a) => a.label.toLowerCase().includes(query) || a.hint.toLowerCase().includes(query)
+    );
+    list.innerHTML = matches
+      .map(
+        (m, idx) => `
+        <li>
+          <button type="button" class="cmd-item ${idx === 0 ? "selected" : ""}" data-cmd-idx="${idx}">
+            <span>${m.label}</span>
+            <small>${m.hint}</small>
+          </button>
+        </li>
+      `
+      )
+      .join("");
+
+    $$(".cmd-item", list).forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const act = matches[Number(btn.dataset.cmdIdx)];
+        dlg.close();
+        act && act.run();
+      });
+    });
+  }
+
+  function openCmd() {
+    input.value = "";
+    renderList("");
+    dlg.showModal();
+    input.focus();
+  }
+
+  $("#open-cmd-btn")?.addEventListener("click", openCmd);
+  $("#footer-cmd-btn")?.addEventListener("click", openCmd);
+  input.addEventListener("input", () => renderList(input.value));
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      const first = $(".cmd-item", list);
+      if (first) first.click();
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      if (dlg.open) dlg.close();
+      else openCmd();
+    }
+  });
+}
+
+// --------------------------------------------------------------------------
+// 8. Modals, Lightbox & Scroll Chrome
 // --------------------------------------------------------------------------
 function openVideoModal(ytId, title) {
   const dlg = $("#video-modal");
@@ -485,19 +597,26 @@ function initModals() {
 
 function initChrome() {
   const progress = $("#scroll-progress");
-  const navLinks = $$(".nav-links a");
-  const ids = ["focus", "projects", "talks", "media"];
+  const frameLabel = $("#frame-label");
+  const sections = [
+    { id: "top", frame: "/overview" },
+    { id: "focus", frame: "/architecture" },
+    { id: "projects", frame: "/projects" },
+    { id: "talks", frame: "/talks" },
+    { id: "media", frame: "/media" }
+  ];
 
   function onScroll() {
     const h = document.documentElement.scrollHeight - window.innerHeight;
     if (progress) progress.style.transform = `scaleX(${h > 0 ? Math.min(1, Math.max(0, window.scrollY / h)) : 0})`;
 
-    let active = "";
-    for (const id of ids) {
-      const el = document.getElementById(id);
-      if (el && el.getBoundingClientRect().top <= 160) active = id;
+    let active = sections[0];
+    for (const s of sections) {
+      const el = document.getElementById(s.id);
+      if (el && el.getBoundingClientRect().top <= 160) active = s;
     }
-    navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#${active}`));
+    if (frameLabel) frameLabel.textContent = active.frame;
+    $$(".nav-links a").forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#${active.id}`));
   }
 
   window.addEventListener("scroll", onScroll, { passive: true });
@@ -529,11 +648,12 @@ function initChrome() {
 
 document.addEventListener("DOMContentLoaded", () => {
   renderAffiliations();
-  renderArchitectureExplorer();
+  renderArchitectureConsole();
   renderCorePillars();
   initProjectFilters();
   renderTalksSection();
   renderMediaSection();
+  initCommandPalette();
   bindLightboxTriggers(document);
   initModals();
   initChrome();

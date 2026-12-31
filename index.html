@@ -17,12 +17,12 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://kaushikb.com" />
   <meta property="og:image" content="https://kaushikb.com/assets/images/profile/cmu_portrait.webp" />
-  <meta name="theme-color" content="#fafaf9" />
+  <meta name="theme-color" content="#11151b" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
 
@@ -31,20 +31,30 @@
 </head>
 <body>
   <!-- ======================================================================
-       Minimalist Sticky Header
+       Instrument Header Bar
        ====================================================================== -->
   <header class="topbar">
     <div class="container topbar-inner">
-      <a class="wordmark" href="#top">Kaushik Balasundar</a>
+      <a class="brand" href="#top" aria-label="Kaushik Balasundar home">
+        <span class="brand-mark">KB</span>
+        <span class="brand-frame">
+          <span class="led-dot" aria-hidden="true"></span>
+          <span id="frame-label">/overview</span>
+        </span>
+      </a>
 
       <nav class="nav-links" aria-label="Primary">
-        <a href="#focus">Focus</a>
+        <a href="#focus">Architecture</a>
         <a href="#projects">Projects &amp; Papers</a>
         <a href="#talks">Talks</a>
         <a href="#media">Media</a>
       </nav>
 
-      <div class="nav-right">
+      <div class="nav-actions">
+        <button type="button" class="cmd-btn" id="open-cmd-btn" aria-label="Open quick navigator">
+          <span>jump</span>
+          <kbd>⌘K</kbd>
+        </button>
         <a class="btn btn-outline btn-sm" href="#talks">Get in touch</a>
         <button
           type="button"
@@ -61,10 +71,10 @@
   </header>
 
   <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
-    <a href="#focus">Focus &amp; Architecture</a>
+    <a href="#focus">Architecture &amp; Focus</a>
     <a href="#projects">Projects &amp; Papers</a>
     <a href="#talks">Talks &amp; Conversations</a>
-    <a href="#media">Media &amp; Press</a>
+    <a href="#media">Media &amp; Hosted Talks</a>
   </nav>
 
   <main id="top">
@@ -75,7 +85,11 @@
       <div class="container">
         <div class="hero-grid">
           <div>
-            <div class="hero-meta">Google (Intrinsic) · San Francisco Bay Area · CMU MRSD</div>
+            <div class="hero-status">
+              <span class="led-dot signal" aria-hidden="true"></span>
+              <span>Google (Intrinsic) · San Francisco Bay Area · CMU MRSD</span>
+            </div>
+
             <h1 class="hero-name">Kaushik Balasundar</h1>
 
             <p class="hero-opening">
@@ -84,19 +98,20 @@
             </p>
 
             <p class="hero-sub">
-              My work spans safety-critical surgical robotics, industrial physical AI, simulation, and control systems—focused on turning messy physical-world constraints into reliable, deployed architectures.
+              My work spans safety-critical surgical robotics, industrial physical AI, simulation, and control systems—turning messy real-world constraints into verifiable, deployed architectures.
             </p>
 
-            <div class="hero-actions">
-              <a class="btn btn-primary" href="#projects">Explore Projects &amp; Papers</a>
+            <div class="hero-cta-row">
+              <a class="btn btn-primary" href="#focus">Explore Architecture →</a>
+              <a class="btn btn-dark" href="#projects">Projects &amp; Papers</a>
               <a class="btn btn-outline" href="#talks">Talks &amp; Media</a>
             </div>
 
-            <div class="hero-links">
-              <a href="https://github.com/kaushikbalasundar" target="_blank" rel="noopener">GitHub ↗</a>
-              <a href="https://www.linkedin.com/in/kaushik-balasundar/" target="_blank" rel="noopener">LinkedIn ↗</a>
-              <a href="https://twitter.com/kaushik_5498" target="_blank" rel="noopener">X / Twitter ↗</a>
-              <a href="mailto:kaushik5498@gmail.com">kaushik5498@gmail.com</a>
+            <div class="hero-socials">
+              <a class="social-pill" href="https://github.com/kaushikbalasundar" target="_blank" rel="noopener">↗ GitHub</a>
+              <a class="social-pill" href="https://www.linkedin.com/in/kaushik-balasundar/" target="_blank" rel="noopener">↗ LinkedIn</a>
+              <a class="social-pill" href="https://twitter.com/kaushik_5498" target="_blank" rel="noopener">↗ X / Twitter</a>
+              <a class="social-pill" href="mailto:kaushik5498@gmail.com">✉ kaushik5498@gmail.com</a>
             </div>
           </div>
 
@@ -108,10 +123,8 @@
               />
             </div>
             <figcaption class="portrait-caption">
+              <span>Robotics Systems Architect</span>
               <span>Safety-Critical Systems · Physical AI</span>
-              <a href="assets/images/profile/kaushik-headshot.jpg" download="Kaushik_Balasundar_Headshot.jpg">
-                Headshot ↓
-              </a>
             </figcaption>
           </figure>
         </div>
@@ -124,24 +137,85 @@
     </section>
 
     <!-- ====================================================================
-         Section 1: Focus & Functional Systems Architecture Explorer
+         Section 1: Dark Precision Deck — Interactive Systems Architecture Graph + Core Pillars
          ==================================================================== -->
-    <section id="focus" class="section section-subtle">
+    <section id="focus" class="section section-dark">
       <div class="container">
         <div class="section-header reveal">
           <div>
-            <div class="section-kicker">How I Build</div>
-            <h2 class="section-title">From requirements to <span class="serif-italic">real-world deployment.</span></h2>
+            <div class="eyebrow">
+              <span class="eyebrow-badge">SYSTEMS ARCHITECTURE</span>
+              <span>SAFETY-CRITICAL · PHYSICAL AI · CONTROL</span>
+            </div>
+            <h2 class="section-title">From requirements to <span class="serif-italic" style="color:var(--signal-bright);">real-world deployment.</span></h2>
             <p class="section-lead">
-              Control systems are one piece of a larger systems architecture. Explore how I connect requirements, software architecture, simulation, and field reliability across surgical and industrial domains.
+              Control systems are one layer of a larger architecture. Click any node in the systems graph below or filter by domain to inspect how requirements, control, simulation, and field deployment connect across my work.
             </p>
           </div>
         </div>
 
-        <!-- Functional Interactive Systems Architecture Explorer -->
-        <div class="arch-explorer reveal">
-          <div class="arch-stepper" id="arch-stepper" role="tablist" aria-label="Systems architecture stages"></div>
-          <div class="arch-body" id="arch-body" aria-live="polite"></div>
+        <!-- Functional Interactive Systems Architecture Console -->
+        <div class="arch-console reveal">
+          <div class="arch-console-top">
+            <div class="console-title">
+              <span class="led-dot" aria-hidden="true"></span>
+              <span>SYSTEMS ARCHITECTURE FLOW // CLICK NODES 01–04</span>
+            </div>
+            <div class="domain-toggle-group" role="group" aria-label="Filter architecture examples by domain">
+              <button type="button" class="domain-btn active" data-arch-domain="all">All Domains</button>
+              <button type="button" class="domain-btn" data-arch-domain="surgical">Surgical</button>
+              <button type="button" class="domain-btn" data-arch-domain="aic">Physical AI / AIC</button>
+              <button type="button" class="domain-btn" data-arch-domain="fleets">Fleets &amp; Research</button>
+            </div>
+          </div>
+
+          <div class="arch-graph-stage">
+            <svg class="arch-svg" viewBox="0 0 960 156" role="img" aria-label="Interactive 4-stage robotics systems architecture diagram">
+              <!-- Forward signal paths -->
+              <path class="arch-flow-line" d="M 218 62 L 266 62 M 462 62 L 510 62 M 706 62 L 754 62" />
+              <path class="arch-flow-pulse" d="M 218 62 L 266 62 M 462 62 L 510 62 M 706 62 L 754 62" />
+
+              <!-- Closed-loop field feedback return path -->
+              <path class="arch-feedback-line" d="M 852 100 L 852 134 L 120 134 L 120 100" />
+              <text x="486" y="149" text-anchor="middle" fill="#98a3b3" font-family="JetBrains Mono, monospace" font-size="10">
+                CLOSED-LOOP TELEMETRY &amp; HAZARD FEEDBACK
+              </text>
+
+              <!-- Node 01 -->
+              <g class="arch-node active" data-stage="requirements" tabindex="0" role="button" aria-label="Stage 01 Requirements and Safety">
+                <rect x="22" y="24" width="196" height="76" rx="12" />
+                <text class="node-num" x="38" y="45">01 // SAFETY</text>
+                <text class="node-label" x="38" y="67">Requirements</text>
+                <text class="node-sub" x="38" y="85">Hazards · Safe Zones</text>
+              </g>
+
+              <!-- Node 02 -->
+              <g class="arch-node" data-stage="architecture" tabindex="0" role="button" aria-label="Stage 02 Systems and Control">
+                <rect x="266" y="24" width="196" height="76" rx="12" />
+                <text class="node-num" x="282" y="45">02 // DESIGN</text>
+                <text class="node-label" x="282" y="67">Systems &amp; Control</text>
+                <text class="node-sub" x="282" y="85">State Machines · Force</text>
+              </g>
+
+              <!-- Node 03 -->
+              <g class="arch-node" data-stage="simulation" tabindex="0" role="button" aria-label="Stage 03 Simulation and Verification">
+                <rect x="510" y="24" width="196" height="76" rx="12" />
+                <text class="node-num" x="526" y="45">03 // VERIFY</text>
+                <text class="node-label" x="526" y="67">Simulation Twins</text>
+                <text class="node-sub" x="526" y="85">MuJoCo · Gazebo · V&amp;V</text>
+              </g>
+
+              <!-- Node 04 -->
+              <g class="arch-node" data-stage="deployment" tabindex="0" role="button" aria-label="Stage 04 Field and Fleet Scale">
+                <rect x="754" y="24" width="196" height="76" rx="12" />
+                <text class="node-num" x="770" y="45">04 // SCALE</text>
+                <text class="node-label" x="770" y="67">Field Deployment</text>
+                <text class="node-sub" x="770" y="85">ORs · Workcells · Fleets</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="arch-console-body" id="arch-console-body" aria-live="polite"></div>
         </div>
 
         <!-- Balanced Core Focus Pillars -->
@@ -156,18 +230,21 @@
       <div class="container">
         <div class="section-header reveal">
           <div>
-            <div class="section-kicker">Selected Work &amp; Papers</div>
-            <h2 class="section-title">Projects &amp; <span class="serif-italic">Research Archive</span></h2>
+            <div class="eyebrow">
+              <span class="eyebrow-badge">LAB ARCHIVE</span>
+              <span>CMU FINAL COURSE PROJECTS · RESEARCH PAPERS · HARDWARE</span>
+            </div>
+            <h2 class="section-title">Projects &amp; <span class="serif-italic">Exported Papers</span></h2>
             <p class="section-lead">
-              Graduate final course projects, capstone engineering reports, and research manuscripts exported from Overleaf alongside hardware builds. Select any card for figures, demos, PDFs, and BibTeX.
+              Graduate final course projects, capstone engineering reports, and research manuscripts exported from Overleaf alongside real-world hardware builds. Click any card for figures, demos, PDFs, and BibTeX.
             </p>
           </div>
-          <div class="mono" id="project-count" style="font-size:0.75rem;color:var(--ink-muted);"></div>
+          <div class="mono" id="project-count" style="font-size:0.76rem;color:var(--ink-muted);"></div>
         </div>
 
-        <div class="filter-bar reveal">
+        <div class="filter-toolbar reveal">
           <div class="filter-pills" role="group" aria-label="Filter projects">
-            <button type="button" class="filter-pill active" data-filter="all">All</button>
+            <button type="button" class="filter-pill active" data-filter="all">All Works</button>
             <button type="button" class="filter-pill" data-filter="surgical">Safety-Critical &amp; Surgical</button>
             <button type="button" class="filter-pill" data-filter="course">CMU Final Course Projects (6)</button>
             <button type="button" class="filter-pill" data-filter="papers">Papers &amp; Reports (9)</button>
@@ -176,7 +253,7 @@
           </div>
 
           <button type="button" class="pdf-toggle" id="pdf-only-toggle" aria-pressed="false">
-            PDFs only (9)
+            📄 PDFs Only (9)
           </button>
         </div>
 
@@ -187,29 +264,32 @@
     <!-- ====================================================================
          Section 3: Talks & Conversations (Subtle, Collegial)
          ==================================================================== -->
-    <section id="talks" class="section section-subtle">
+    <section id="talks" class="section talks-band">
       <div class="container">
         <div class="section-header reveal">
           <div>
-            <div class="section-kicker">Speaking &amp; Community</div>
+            <div class="eyebrow">
+              <span class="eyebrow-badge">SPEAKING &amp; COMMUNITY</span>
+              <span>CONFERENCES · WORKSHOPS · PODCASTS</span>
+            </div>
             <h2 class="section-title">Talks &amp; <span class="serif-italic">Conversations</span></h2>
             <p class="section-lead">
-              I enjoy trading notes with the robotics community—whether giving technical talks on safety-critical surgical systems and physical AI simulation, joining podcasts, or mentoring builders.
+              I enjoy trading notes with the robotics community—whether discussing safety-critical surgical systems, physical AI simulation, control at fleet scale, or mentoring builders entering the field.
             </p>
           </div>
         </div>
 
-        <div class="talks-layout reveal">
-          <div>
+        <div class="talks-grid reveal">
+          <div class="talk-menu-card">
             <div class="sub-heading">Topics I Enjoy Speaking On</div>
             <div class="talk-list" id="talk-list"></div>
             <div class="talk-detail" id="talk-detail"></div>
           </div>
 
           <div class="contact-card">
-            <h3>Start a conversation</h3>
-            <p class="lead">
-              For conference talks, workshops, podcasts, or robotics collaborations, send a quick note directly.
+            <div class="sub-heading" style="color:var(--teal);">Start a Conversation</div>
+            <p style="margin:0 0 16px;font-size:0.89rem;color:var(--ink-secondary);">
+              For technical talks, workshops, podcasts, or robotics collaborations, feel free to reach out directly.
             </p>
 
             <form class="form-stack" onsubmit="return false;">
@@ -229,23 +309,21 @@
               </div>
 
               <div>
-                <label class="field-label" for="contact-note">Draft note</label>
+                <label class="field-label" for="contact-note">Draft Note</label>
                 <textarea class="field-textarea" id="contact-note"></textarea>
               </div>
 
               <div style="display:flex;flex-wrap:wrap;gap:8px;">
-                <a class="btn btn-primary btn-sm" id="contact-mailto" href="mailto:kaushik5498@gmail.com">Open email</a>
-                <button type="button" class="btn btn-outline btn-sm" id="contact-copy">Copy text</button>
+                <a class="btn btn-primary btn-sm" id="contact-mailto" href="mailto:kaushik5498@gmail.com">✉ Open Email</a>
+                <button type="button" class="btn btn-outline btn-sm" id="contact-copy">Copy Draft</button>
               </div>
             </form>
 
-            <div class="organizer-pack">
-              <div class="sub-heading" style="margin-bottom:8px;">Speaker Bio &amp; Photos</div>
+            <div class="bio-copy-box">
+              <div class="sub-heading" style="margin-bottom:8px;">Speaker Bio</div>
               <div class="link-row">
-                <button type="button" class="chip-btn" id="copy-short-bio">Copy short bio</button>
-                <button type="button" class="chip-btn" id="copy-full-bio">Copy full bio</button>
-                <a class="chip-btn" href="assets/images/profile/kaushik-headshot.jpg" download="Kaushik_Balasundar_Headshot.jpg">Headshot ↓</a>
-                <a class="chip-btn" href="assets/images/profile/cmu_portrait.webp" download="Kaushik_Balasundar_Portrait.webp">Portrait ↓</a>
+                <button type="button" class="mini-btn" id="copy-short-bio">Copy Short Bio</button>
+                <button type="button" class="mini-btn" id="copy-full-bio">Copy Full Bio</button>
               </div>
             </div>
           </div>
@@ -260,7 +338,10 @@
       <div class="container">
         <div class="section-header reveal">
           <div>
-            <div class="section-kicker">Media &amp; Press</div>
+            <div class="eyebrow">
+              <span class="eyebrow-badge">MEDIA &amp; PRESS</span>
+              <span>FEATURED ARTICLES · HOSTED TALKS · PODCASTS</span>
+            </div>
             <h2 class="section-title">Featured Work &amp; <span class="serif-italic">Hosted Talks</span></h2>
             <p class="section-lead">
               Articles and case studies featuring my projects, founder conversations I hosted for the Alphabot Robotics Community, and guest podcast appearances.
@@ -294,42 +375,42 @@
   </main>
 
   <!-- ======================================================================
-       Minimalist Footer
+       Footer
        ====================================================================== -->
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-row">
+      <div class="footer-top">
         <div>
-          <strong style="font-size:1rem;">Kaushik Balasundar</strong>
-          <div style="font-size:0.86rem;color:var(--ink-secondary);margin-top:3px;">
-            Robotics Systems Architect · Google (Intrinsic) · San Francisco Bay Area
-          </div>
+          <h2 class="footer-heading">Always happy to talk <span class="serif-italic" style="color:var(--signal-bright);">robotics.</span></h2>
+          <p class="footer-sub">
+            Safety-critical systems, surgical robotics, physical AI simulation, or open robotics communities—feel free to say hello.
+          </p>
         </div>
 
         <div class="footer-links">
-          <a href="mailto:kaushik5498@gmail.com">Email</a>
-          <a href="https://github.com/kaushikbalasundar" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://www.linkedin.com/in/kaushik-balasundar/" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://twitter.com/kaushik_5498" target="_blank" rel="noopener">X</a>
+          <a class="btn btn-primary btn-sm" href="mailto:kaushik5498@gmail.com">✉ kaushik5498@gmail.com</a>
+          <a class="btn btn-ghost-dark btn-sm" href="https://github.com/kaushikbalasundar" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-ghost-dark btn-sm" href="https://www.linkedin.com/in/kaushik-balasundar/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn btn-ghost-dark btn-sm" href="https://twitter.com/kaushik_5498" target="_blank" rel="noopener">X</a>
         </div>
       </div>
 
-      <div class="footer-copy">
-        <span>© 2026 Kaushik Balasundar</span>
-        <span>Safety-Critical Robotics · Physical AI · Simulation &amp; Control</span>
+      <div class="footer-bottom">
+        <span>© 2026 Kaushik Balasundar · Robotics Systems Architect · Google (Intrinsic)</span>
+        <button type="button" class="btn btn-ghost-dark btn-sm" id="footer-cmd-btn">Quick Navigator (⌘K)</button>
       </div>
     </div>
   </footer>
 
   <!-- ======================================================================
-       Modals: Project Detail, Video Player, Image Lightbox
+       Modals: Project Detail, Video Player, Image Lightbox, Quick Navigator
        ====================================================================== -->
   <dialog class="modal-dialog" id="spec-modal" aria-labelledby="spec-modal-title">
     <div class="modal-card">
       <div class="modal-head">
         <div>
-          <div class="mono" id="spec-modal-sub" style="font-size:0.72rem;color:var(--accent);font-weight:500;"></div>
-          <h3 id="spec-modal-title" style="margin:4px 0 0;font-size:1.2rem;line-height:1.28;"></h3>
+          <div class="mono" id="spec-modal-sub" style="font-size:0.72rem;color:var(--signal);font-weight:700;"></div>
+          <h3 id="spec-modal-title" style="margin:4px 0 0;font-size:1.22rem;line-height:1.25;"></h3>
         </div>
         <button type="button" class="modal-close" data-close-modal aria-label="Close">×</button>
       </div>
@@ -338,7 +419,7 @@
   </dialog>
 
   <dialog class="modal-dialog" id="video-modal" aria-labelledby="video-modal-title">
-    <div class="modal-card">
+    <div class="modal-card dark">
       <div class="modal-head">
         <h3 id="video-modal-title" style="margin:0;font-size:1rem;">Video</h3>
         <button type="button" class="modal-close" data-close-modal aria-label="Close">×</button>
@@ -347,15 +428,26 @@
     </div>
   </dialog>
 
-  <dialog class="modal-dialog" id="lightbox-modal" aria-label="Image preview">
-    <div class="modal-card">
+  <dialog class="modal-dialog" id="lightbox-modal" aria-label="Image viewer">
+    <div class="modal-card dark">
       <div class="modal-head">
-        <span class="mono" id="lightbox-caption" style="font-size:0.74rem;color:var(--ink-secondary);"></span>
+        <span class="mono" id="lightbox-caption" style="font-size:0.74rem;color:var(--ink-on-dark-muted);"></span>
         <button type="button" class="modal-close" data-close-modal aria-label="Close">×</button>
       </div>
-      <div class="modal-body" style="padding:14px;background:var(--surface-subtle);text-align:center;">
+      <div class="modal-body" style="padding:14px;background:#090c10;text-align:center;">
         <img id="lightbox-img" src="" alt="" style="max-height:74vh;margin:0 auto;border-radius:8px;" />
       </div>
+    </div>
+  </dialog>
+
+  <dialog class="modal-dialog cmd-dialog" id="cmd-modal" aria-label="Quick Navigator">
+    <div class="modal-card dark">
+      <div class="cmd-input-wrap">
+        <span>›</span>
+        <input type="text" class="cmd-input" id="cmd-input" placeholder="Jump to projects, papers, talks, or filters..." autocomplete="off" />
+        <button type="button" class="modal-close" data-close-modal aria-label="Close" style="width:28px;height:28px;font-size:0.95rem;">×</button>
+      </div>
+      <ul class="cmd-list" id="cmd-list"></ul>
     </div>
   </dialog>
 
