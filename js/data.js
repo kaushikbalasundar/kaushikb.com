@@ -25,138 +25,6 @@ export const AFFILIATIONS = [
   { name: "IISc Bengaluru", period: "2019-21", logo: "assets/images/logos/iisc.png", url: "https://iisc.ac.in/" }
 ];
 
-/* Functional Interactive Systems Architecture Explorer (Most Recent First) */
-export const ARCHITECTURE_STAGES = [
-  {
-    id: "requirements",
-    num: "01",
-    name: "Requirements & Safety",
-    heading: "Start from hazards, clinical workflows, and operational constraints.",
-    desc: "Scaling real-world robotics begins long before writing a control loop, starting with clear system requirements, fault boundaries, and human-in-the-loop safety envelopes that hold up under real uncertainty.",
-    principles: [
-      "Derive measurable safety margins and failure recovery criteria from clinical or factory workflows.",
-      "Design transparent human-robot interaction so operators retain trust and low cognitive load.",
-      "Treat hardware limits, calibration drift, and sensing noise as first-class architectural inputs."
-    ],
-    mappings: [
-      {
-        tag: "aic",
-        domain: "Industrial Physical AI · Google (Intrinsic) · 2026",
-        title: "Reproducible Evaluation & Safety Scoring",
-        text: "Shaped physical safety boundaries and deterministic scoring contracts for the global AI for Industry Challenge."
-      },
-      {
-        tag: "surgical",
-        domain: "Surgical Robotics · Noah Medical & Smith+Nephew · 2023-26",
-        title: "Clinical Safety Envelopes & Surgeon Ergonomics",
-        text: "Defined subsystem requirements, intraoperative visualization (US patent pending), and ergonomic surgical teleoperation workflows."
-      },
-      {
-        tag: "surgical",
-        domain: "Medical Capstone · CMU ARTHuR · 2021-22",
-        title: "Sub-3 mm Autonomous Surgical Accuracy",
-        text: "Translated orthopedic safe-zone criteria into verifiable sensing, CT registration, and force-position tolerances."
-      }
-    ]
-  },
-  {
-    id: "architecture",
-    num: "02",
-    name: "Systems & Control",
-    heading: "Architect deterministic software around compliant physical interaction.",
-    desc: "Control systems are one piece of a larger whole: state machines, kinematic planning, force/admittance regulation, and clean middleware interfaces working reliably together.",
-    principles: [
-      "Pair deterministic C++ state machines with compliant force/admittance controllers for contact-rich tasks.",
-      "Build modular ROS 2 and skill interfaces so perception, planning, and learned policies compose cleanly.",
-      "Keep kinematics, workspace envelopes, and fault handling verifiable across hardware revisions."
-    ],
-    mappings: [
-      {
-        tag: "aic",
-        domain: "Physical AI · Google (Intrinsic) · 2026",
-        title: "Compliant Admittance Control",
-        text: "Built compliant admittance control stacks for contact-rich, deformable industrial cable assembly."
-      },
-      {
-        tag: "surgical",
-        domain: "Continuum & Multi-DoF Arms · Noah Medical · 2025-26",
-        title: "Teleoperation & Workspace Kinematics",
-        text: "Redesigned continuum instrument teleoperation and expanded safe admittance envelopes for a 7-DoF surgical arm."
-      },
-      {
-        tag: "surgical",
-        domain: "Surgical Autonomy · Smith+Nephew · 2023-25",
-        title: "C++ Surgical Autonomy Stack",
-        text: "Led a 6-engineer team architecting a core hip replacement surgical subsystem spanning state machines, CT registration, and surgeon UI."
-      }
-    ]
-  },
-  {
-    id: "simulation",
-    num: "03",
-    name: "Simulation & Verification",
-    heading: "Validate physics, failure modes, and policies before touching hardware.",
-    desc: "High-fidelity digital twins and cross-simulator verification shrink iteration cycles while surfacing edge cases that are too costly or unsafe to discover on physical hardware.",
-    principles: [
-      "Align physics, contact geometry, and sensor frames across simulators to avoid brittle sim-to-real gaps.",
-      "Automate asset pipelines and deterministic builds so teams iterate on identical environments.",
-      "Use simulation to stress-test workspace boundaries, perception robustness, and recovery behaviors."
-    ],
-    mappings: [
-      {
-        tag: "aic",
-        domain: "Industrial Physical AI · Google (Intrinsic) · 2026",
-        title: "MuJoCo, Gazebo & Flowstate Simulation Twins",
-        text: "Built automated digital twin workflows across MuJoCo and Gazebo for contact-rich cable manipulation policies."
-      },
-      {
-        tag: "surgical",
-        domain: "Surgical Workspace · Noah Medical · 2025-26",
-        title: "7-DoF Surgical Simulation Tooling",
-        text: "Developed PyBullet kinematic simulation environments to validate safe operating envelopes prior to clinical evaluation."
-      },
-      {
-        tag: "fleets",
-        domain: "Graduate Research · CMU · 2021-23",
-        title: "Perception, SLAM & Multi-Agent Verification",
-        text: "Validated dynamic visual SLAM, neural 3D reconstruction, temporal MAPF, and Ackermann coverage across standard benchmarks."
-      }
-    ]
-  },
-  {
-    id: "deployment",
-    num: "04",
-    name: "Field & Fleet Scale",
-    heading: "Close the loop across real operating rooms, factories, and fleets.",
-    desc: "A robotics architecture only proves itself when it scales beyond a single lab bench, maintaining accuracy, health diagnostics, and repeatability across real users and fleets.",
-    principles: [
-      "Automate calibration and fleet health monitoring to catch hardware drift before performance degrades.",
-      "Bridge simulation workflows smoothly onto physical workcells with minimal operator friction.",
-      "Share open-source tooling and lessons with the wider robotics community."
-    ],
-    mappings: [
-      {
-        tag: "aic",
-        domain: "Real-World Challenge · Google (Intrinsic) · 2026",
-        title: "External AI Policies on Physical Workcells",
-        text: "Enabled finalist teams worldwide to deploy policies developed in simulation directly onto physical industrial hardware."
-      },
-      {
-        tag: "surgical",
-        domain: "Clinical Robotics · Noah Medical & Smith+Nephew · 2023-26",
-        title: "Production Surgical Operating Rooms",
-        text: "Shipped production surgical software and supported clinical reliability across continuum and orthopedic surgical systems."
-      },
-      {
-        tag: "fleets",
-        domain: "Fleet Scale · Google X (Everyday Robots) · 2022",
-        title: "Fleet-Wide Dynamic Actuator Modeling",
-        text: "Scaled dynamic actuator modeling and automated calibration across a mobile manipulator fleet to improve accuracy and cut calibration overhead."
-      }
-    ]
-  }
-];
-
 /* Balanced Core Pillars: Most Recent First with Safety-Critical Highlight */
 export const CORE_PILLARS = [
   {
@@ -175,8 +43,8 @@ export const CORE_PILLARS = [
     highlight: true,
     title: "Safety-Critical Surgical Robotics",
     copy: "Designing and shipping robotics software where clinical safety and reliability come first. Across Noah Medical, Smith+Nephew, and Carnegie Mellon's ARTHuR capstone, I have architected surgical autonomy subsystems, deterministic state machines, intraoperative registration workflows, ergonomic continuum teleoperation, and a US patent-pending impingement visualization algorithm.",
-    image: "assets/images/papers/arthur_scene.webp",
-    imageCaption: "ARTHuR: Autonomous acetabular reaming surgical robotics architecture (CMU MRSD).",
+    image: "assets/images/papers/arthur_surgical_ui.webp",
+    imageCaption: "3D CT pelvis registration and intraoperative acetabular trajectory planning UI (ARTHuR).",
     meta: "Noah Medical · Smith+Nephew · CMU",
     linkLabel: "View surgical projects →",
     linkAction: "surgical"
@@ -291,7 +159,7 @@ export const PROJECTS = [
     pdfUrl: "assets/papers/arthur-mrsd-final-report.pdf",
     pdfLabel: "Final Report PDF",
     image: "assets/images/papers/arthur.webp",
-    extraImages: ["assets/images/papers/arthur_scene.webp", "assets/images/papers/arthur_arch.webp"],
+    extraImages: ["assets/images/papers/arthur_surgical_ui.webp", "assets/images/papers/arthur_hardware.webp", "assets/images/papers/arthur_arch.webp"],
     youtubeId: "LRdVuEbDkSQ",
     summary:
       "Autonomous orthopedic reaming platform combining optical tracking, CT-to-robot registration, and dual-loop force-position control with live pelvis motion compensation (<3 mm position, <1.5° orientation error).",

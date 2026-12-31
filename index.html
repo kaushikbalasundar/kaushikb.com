@@ -44,7 +44,7 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary">
-        <a href="#focus">Architecture</a>
+        <a href="#focus">Focus</a>
         <a href="#projects">Projects &amp; Papers</a>
         <a href="#talks">Talks</a>
         <a href="#media">Media</a>
@@ -71,7 +71,7 @@
   </header>
 
   <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
-    <a href="#focus">Architecture &amp; Focus</a>
+    <a href="#focus">Focus</a>
     <a href="#projects">Projects &amp; Papers</a>
     <a href="#talks">Talks &amp; Conversations</a>
     <a href="#media">Media &amp; Hosted Talks</a>
@@ -102,8 +102,8 @@
             </p>
 
             <div class="hero-cta-row">
-              <a class="btn btn-primary" href="#focus">Explore Architecture →</a>
-              <a class="btn btn-dark" href="#projects">Projects &amp; Papers</a>
+              <a class="btn btn-primary" href="#projects">Projects &amp; Papers →</a>
+              <a class="btn btn-dark" href="#focus">Core Focus</a>
               <a class="btn btn-outline" href="#talks">Talks &amp; Media</a>
             </div>
 
@@ -137,85 +137,21 @@
     </section>
 
     <!-- ====================================================================
-         Section 1: Dark Precision Deck (Interactive Systems Architecture Graph + Core Pillars)
+         Section 1: Dark Precision Deck (Core Focus Areas)
          ==================================================================== -->
     <section id="focus" class="section section-dark">
       <div class="container">
         <div class="section-header reveal">
           <div>
             <div class="eyebrow">
-              <span class="eyebrow-badge">SYSTEMS ARCHITECTURE</span>
-              <span>SAFETY-CRITICAL · PHYSICAL AI · CONTROL</span>
+              <span class="eyebrow-badge">FOCUS AREAS</span>
+              <span>PHYSICAL AI · SURGICAL ROBOTICS · AUTONOMY</span>
             </div>
-            <h2 class="section-title">From requirements to <span class="serif-italic" style="color:var(--signal-bright);">real-world deployment.</span></h2>
+            <h2 class="section-title">What I <span class="serif-italic" style="color:var(--signal-bright);">build.</span></h2>
             <p class="section-lead">
-              Control systems are one layer of a larger architecture. Click any node in the systems graph below or filter by domain to inspect how requirements, control, simulation, and field deployment connect across my work.
+              Production robotics systems across industrial physical AI, safety-critical surgical platforms, and multi-robot autonomy.
             </p>
           </div>
-        </div>
-
-        <!-- Functional Interactive Systems Architecture Console -->
-        <div class="arch-console reveal">
-          <div class="arch-console-top">
-            <div class="console-title">
-              <span class="led-dot" aria-hidden="true"></span>
-              <span>SYSTEMS ARCHITECTURE FLOW // CLICK NODES 01–04</span>
-            </div>
-            <div class="domain-toggle-group" role="group" aria-label="Filter architecture examples by domain">
-              <button type="button" class="domain-btn active" data-arch-domain="all">All Domains</button>
-              <button type="button" class="domain-btn" data-arch-domain="surgical">Surgical</button>
-              <button type="button" class="domain-btn" data-arch-domain="aic">Physical AI / AIC</button>
-              <button type="button" class="domain-btn" data-arch-domain="fleets">Fleets &amp; Research</button>
-            </div>
-          </div>
-
-          <div class="arch-graph-stage">
-            <svg class="arch-svg" viewBox="0 0 960 156" role="img" aria-label="Interactive 4-stage robotics systems architecture diagram">
-              <!-- Forward signal paths -->
-              <path class="arch-flow-line" d="M 218 62 L 266 62 M 462 62 L 510 62 M 706 62 L 754 62" />
-              <path class="arch-flow-pulse" d="M 218 62 L 266 62 M 462 62 L 510 62 M 706 62 L 754 62" />
-
-              <!-- Closed-loop field feedback return path -->
-              <path class="arch-feedback-line" d="M 852 100 L 852 134 L 120 134 L 120 100" />
-              <text x="486" y="149" text-anchor="middle" fill="#98a3b3" font-family="JetBrains Mono, monospace" font-size="10">
-                CLOSED-LOOP TELEMETRY &amp; HAZARD FEEDBACK
-              </text>
-
-              <!-- Node 01 -->
-              <g class="arch-node active" data-stage="requirements" tabindex="0" role="button" aria-label="Stage 01 Requirements and Safety">
-                <rect x="22" y="24" width="196" height="76" rx="12" />
-                <text class="node-num" x="38" y="45">01 // SAFETY</text>
-                <text class="node-label" x="38" y="67">Requirements</text>
-                <text class="node-sub" x="38" y="85">Hazards · Safe Zones</text>
-              </g>
-
-              <!-- Node 02 -->
-              <g class="arch-node" data-stage="architecture" tabindex="0" role="button" aria-label="Stage 02 Systems and Control">
-                <rect x="266" y="24" width="196" height="76" rx="12" />
-                <text class="node-num" x="282" y="45">02 // DESIGN</text>
-                <text class="node-label" x="282" y="67">Systems &amp; Control</text>
-                <text class="node-sub" x="282" y="85">State Machines · Force</text>
-              </g>
-
-              <!-- Node 03 -->
-              <g class="arch-node" data-stage="simulation" tabindex="0" role="button" aria-label="Stage 03 Simulation and Verification">
-                <rect x="510" y="24" width="196" height="76" rx="12" />
-                <text class="node-num" x="526" y="45">03 // VERIFY</text>
-                <text class="node-label" x="526" y="67">Simulation Twins</text>
-                <text class="node-sub" x="526" y="85">MuJoCo · Gazebo · V&amp;V</text>
-              </g>
-
-              <!-- Node 04 -->
-              <g class="arch-node" data-stage="deployment" tabindex="0" role="button" aria-label="Stage 04 Field and Fleet Scale">
-                <rect x="754" y="24" width="196" height="76" rx="12" />
-                <text class="node-num" x="770" y="45">04 // SCALE</text>
-                <text class="node-label" x="770" y="67">Field Deployment</text>
-                <text class="node-sub" x="770" y="85">ORs · Workcells · Fleets</text>
-              </g>
-            </svg>
-          </div>
-
-          <div class="arch-console-body" id="arch-console-body" aria-live="polite"></div>
         </div>
 
         <!-- Balanced Core Focus Pillars -->

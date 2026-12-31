@@ -5,7 +5,6 @@
 import {
   PROFILE,
   AFFILIATIONS,
-  ARCHITECTURE_STAGES,
   CORE_PILLARS,
   PROJECTS,
   TALK_TOPICS,
@@ -59,82 +58,7 @@ function renderAffiliations() {
 }
 
 // --------------------------------------------------------------------------
-// 2. Interactive Systems Architecture Console (Clickable SVG Graph + Domain Filter)
-// --------------------------------------------------------------------------
-function renderArchitectureConsole() {
-  const body = $("#arch-console-body");
-  const svgNodes = $$(".arch-node");
-  const domainBtns = $$("[data-arch-domain]");
-  if (!body) return;
-
-  let activeStageId = ARCHITECTURE_STAGES[0].id;
-  let activeDomain = "all";
-
-  function updateConsole() {
-    const stage = ARCHITECTURE_STAGES.find((s) => s.id === activeStageId) || ARCHITECTURE_STAGES[0];
-    svgNodes.forEach((n) => n.classList.toggle("active", n.dataset.stage === activeStageId));
-    domainBtns.forEach((b) => b.classList.toggle("active", b.dataset.archDomain === activeDomain));
-
-    const visibleMappings =
-      activeDomain === "all"
-        ? stage.mappings
-        : stage.mappings.filter((m) => m.tag === activeDomain);
-
-    const mappingsToShow = visibleMappings.length > 0 ? visibleMappings : stage.mappings;
-
-    body.innerHTML = `
-      <div>
-        <div class="mono" style="font-size:0.7rem;color:var(--signal-bright);margin-bottom:6px;">
-          STAGE ${stage.num} // ${stage.name.toUpperCase()}
-        </div>
-        <h3 class="arch-stage-heading">${stage.heading}</h3>
-        <p class="arch-stage-desc">${stage.desc}</p>
-        <ul class="arch-principles">
-          ${stage.principles.map((p) => `<li>${p}</li>`).join("")}
-        </ul>
-      </div>
-      <div class="arch-mapping">
-        ${mappingsToShow
-          .map(
-            (m) => `
-          <div class="arch-map-card ${activeDomain !== "all" && m.tag === activeDomain ? "highlighted" : ""}">
-            <div class="arch-map-domain">${m.domain}</div>
-            <div class="arch-map-title">${m.title}</div>
-            <p class="arch-map-text">${m.text}</p>
-          </div>
-        `
-          )
-          .join("")}
-      </div>
-    `;
-  }
-
-  svgNodes.forEach((node) => {
-    node.addEventListener("click", () => {
-      activeStageId = node.dataset.stage;
-      updateConsole();
-    });
-    node.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        activeStageId = node.dataset.stage;
-        updateConsole();
-      }
-    });
-  });
-
-  domainBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      activeDomain = btn.dataset.archDomain;
-      updateConsole();
-    });
-  });
-
-  updateConsole();
-}
-
-// --------------------------------------------------------------------------
-// 3. Balanced Core Pillars
+// 2. Balanced Core Pillars
 // --------------------------------------------------------------------------
 function renderCorePillars() {
   const grid = $("#pillars-grid");
@@ -475,7 +399,7 @@ function initCommandPalette() {
   if (!dlg || !input || !list) return;
 
   const actions = [
-    { label: "Jump to Architecture & Focus", hint: "SECTION", run: () => (location.hash = "#focus") },
+    { label: "Jump to Core Focus", hint: "SECTION", run: () => (location.hash = "#focus") },
     { label: "Jump to Projects & Overleaf Papers", hint: "SECTION", run: () => (location.hash = "#projects") },
     { label: "Jump to Talks & Conversations", hint: "SECTION", run: () => (location.hash = "#talks") },
     { label: "Jump to Media & Hosted Talks", hint: "SECTION", run: () => (location.hash = "#media") },
@@ -613,7 +537,7 @@ function initChrome() {
   const frameLabel = $("#frame-label");
   const sections = [
     { id: "top", frame: "/overview" },
-    { id: "focus", frame: "/architecture" },
+    { id: "focus", frame: "/focus" },
     { id: "projects", frame: "/projects" },
     { id: "talks", frame: "/talks" },
     { id: "media", frame: "/media" }
@@ -661,7 +585,6 @@ function initChrome() {
 
 document.addEventListener("DOMContentLoaded", () => {
   renderAffiliations();
-  renderArchitectureConsole();
   renderCorePillars();
   initProjectFilters();
   renderTalksSection();
