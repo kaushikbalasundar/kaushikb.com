@@ -197,6 +197,33 @@ export const CORE_PILLARS = [
 /* Complete Projects & Exported Overleaf Papers */
 export const PROJECTS = [
   {
+    id: "magicreach",
+    title: "MagicReach: 3D Robotic Workspace Analysis & Mount Optimizer",
+    venue: "Open Source · Pixi + ROS 2",
+    year: "2026",
+    categories: ["control", "surgical"],
+    hasPdf: false,
+    image: "assets/images/projects/magicreach_demo.gif",
+    extraImages: [
+      "assets/images/projects/magicreach_studio.png",
+      "assets/images/projects/magicreach_report.png"
+    ],
+    summary:
+      "Interactive 3D CAD workbench, Pixi + ROS 2 package, and agent-ready kinematic engine for evaluating useful robot workspaces—supporting 12 industrial, medical (KUKA LBR Med 7/14), and hobbyist/embodied-AI arms plus custom .URDF/.ZIP uploads.",
+    authors: "Kaushik Balasundar",
+    role: "Creator & Systems Architect",
+    highlights: [
+      "Maps useful 3D workspaces under real task constraints: target volume coverage, approach-angle cones, AABB obstacle clearance, static gravity/payload torque limits, and Yoshikawa manipulability ellipsoids.",
+      "Translates plain-English task descriptions into CAD constraints with clarifying questions, then auto-optimizes base placement, mounting archetypes (tabletop, pedestal, ceiling, wall, tilted, angled TCP), and cross-arm benchmarks.",
+      "Ships as a unified Pixi + ROS 2 workspace (magicreach_ros) with RViz2 MarkerArrays, live /magicreach/target_pose IK, headless CLI, AGENTS.md playbook, and 67 unit & integration tests."
+    ],
+    links: [
+      { label: "GitHub Repo", url: "https://github.com/kaushikbalasundar/magicreach" },
+      { label: "Documentation", url: "https://github.com/kaushikbalasundar/magicreach/blob/main/docs/README.md" },
+      { label: "Tutorials", url: "https://github.com/kaushikbalasundar/magicreach/blob/main/docs/tutorials/README.md" }
+    ]
+  },
+  {
     id: "arthur",
     title: "ARTHuR: Autonomous Reaming for Total Hip Replacement",
     venue: "CMU MRSD Capstone",
