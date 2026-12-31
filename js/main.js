@@ -399,6 +399,16 @@ function initCommandPalette() {
   if (!dlg || !input || !list) return;
 
   const actions = [
+    {
+      label: "Open Resume (1-Page / 2-Page & PDF Export)",
+      hint: "RESUME",
+      run: () => (location.href = "resume.html")
+    },
+    {
+      label: "Download 1-Page Resume PDF",
+      hint: "PDF",
+      run: () => window.open("assets/Kaushik_Balasundar_Resume.pdf", "_blank", "noopener")
+    },
     { label: "Jump to Core Focus", hint: "SECTION", run: () => (location.hash = "#focus") },
     { label: "Jump to Projects & Overleaf Papers", hint: "SECTION", run: () => (location.hash = "#projects") },
     { label: "Jump to Talks & Conversations", hint: "SECTION", run: () => (location.hash = "#talks") },

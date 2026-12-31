@@ -12,7 +12,7 @@ export const PROFILE = {
   shortBio:
     "Kaushik Balasundar is a robotics systems architect at Google (Intrinsic) focused on building systems that scale for safety-critical and physical AI applications. Previously, he built surgical robotics software at Noah Medical and Smith+Nephew, earned his M.S. in Robotic Systems Development from Carnegie Mellon University, and worked on actuator modeling across a mobile manipulator fleet at Google X (Everyday Robots).",
   fullBio:
-    "Kaushik Balasundar is a robotics systems architect working at the intersection of safety-critical systems, control, simulation, and physical AI. At Google (Intrinsic), he builds industrial robotics software, digital twins, and simulation workflows, and was a core contributor to the global AI for Industry Challenge. Previously, he focused on safety-critical surgical robotics at Noah Medical and Smith+Nephew (leading a surgical autonomy team and co-inventing a US patent-pending bone-implant impingement visualization algorithm). Earlier, he earned his M.S. in Robotic Systems Development at Carnegie Mellon University, scaled dynamic actuator modeling across a mobile manipulator fleet at Google X (Everyday Robots), and conducted robotics research at Dubai Future Labs and IISc Bengaluru. He also co-founded the Alphabot Robotics Community, hosting founder conversations and workshops for aspiring roboticists."
+    "Kaushik Balasundar is a robotics systems architect working at the intersection of safety-critical systems, control, simulation, and physical AI. At Google (Intrinsic), he builds industrial robotics software and simulation workflows, and was a core contributor to the global AI for Industry Challenge. Previously, he focused on safety-critical surgical robotics at Noah Medical and Smith+Nephew (leading a surgical autonomy team and co-inventing a US patent-pending bone-implant impingement visualization algorithm). Earlier, he earned his M.S. in Robotic Systems Development at Carnegie Mellon University, scaled dynamic actuator modeling across a mobile manipulator fleet at Google X (Everyday Robots), and conducted robotics research at Dubai Future Labs and IISc Bengaluru. He also co-founded the Alphabot Robotics Community, hosting founder conversations and workshops for aspiring roboticists."
 };
 
 export const AFFILIATIONS = [
@@ -28,13 +28,13 @@ export const AFFILIATIONS = [
 /* Balanced Core Pillars: Most Recent First with Safety-Critical Highlight */
 export const CORE_PILLARS = [
   {
-    kicker: "Physical AI & Simulation · 2026",
+    kicker: "Industrial Robotics & Community · 2026",
     highlight: false,
-    title: "AI for Industry Challenge",
-    copy: "At Google (Intrinsic), I work on industrial physical AI, physics simulation, and developer workflows, including serving as a core contributor to the global AI for Industry Challenge. My focus spans MuJoCo and Gazebo simulation, compliant cable manipulation, and Flowstate digital twins.",
+    title: "Physical AI & Community",
+    copy: "At Google (Intrinsic), I build industrial physical AI, physics simulation, and developer workflows, including serving as a core contributor to the global AI for Industry Challenge for contact-rich cable manipulation. Outside day-to-day engineering, I invest in open robotics communities through open-source tooling and co-founding the Alphabot Robotics Community.",
     image: "assets/images/aic/aic_banner.webp",
     imageCaption: "AI for Industry Challenge physical workcell for contact-rich fiber-optic cable assembly.",
-    meta: "Google (Intrinsic) · Open Robotics",
+    meta: "Google (Intrinsic) · Open Robotics · Alphabot",
     linkLabel: "AIC Toolkit ↗",
     externalUrl: "https://github.com/intrinsic-dev/aic"
   },
@@ -429,10 +429,10 @@ export const TALK_TOPICS = [
     meta: "Technical Talk / Workshop · ROSCon, Simulation & Physical AI Events",
     audience: "Physical AI researchers, simulation engineers, and ROS 2 builders",
     abstract:
-      "Lessons from building simulation workflows, digital twins, and compliant manipulation stacks for the global AI for Industry Challenge, focusing on multi-simulator workflows (MuJoCo and Gazebo), reproducible evaluation, and running external learned policies safely on real industrial workcells.",
+      "Lessons from building simulation workflows and compliant manipulation stacks for the global AI for Industry Challenge, focusing on multi-simulator workflows (MuJoCo and Gazebo), reproducible evaluation, and running external learned policies safely on real industrial workcells.",
     takeaways: [
       "How consistent multi-simulator workflows accelerate contact-rich manipulation policy development.",
-      "Structuring ROS 2 skills and digital twins for repeatable real-world deployment.",
+      "Structuring ROS 2 skills and simulation workflows for repeatable real-world deployment.",
       "Practical trade-offs between classical compliant control and end-to-end learned policies."
     ]
   },

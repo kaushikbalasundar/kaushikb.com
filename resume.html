@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kaushik Balasundar - Resume</title>
+  <meta
+    name="description"
+    content="Resume of Kaushik Balasundar, Robotics Systems Architect at Google (Intrinsic). Toggle between 1-page compact and 2-page detailed layouts and export directly to PDF."
+  />
+  <style id="print-page-rules">
+    @page {
+      size: letter;
+      margin: 0.28in 0.36in 0.26in 0.36in;
+    }
+  </style>
+  <style>
+    :root {
+      --paper-bg: #f4f1ea;
+      --ink: #111318;
+      --ink-sub: #2c3442;
+      --ink-muted: #525d70;
+      --rule: #cbd5e1;
+      --rule-soft: #e2e8f0;
+      --accent: #e84c22;
+      --link: #174ea6;
+      --console: #11151b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Liberation Sans", "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--paper-bg);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration: underline;
+    }
+
+    /* ======================================================================
+       Screen-Only Floating Toolbar
+       ====================================================================== */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(17, 21, 27, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      padding: 10px 18px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .toolbar-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tb-back {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 9px;
+      border-radius: 6px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .tb-back:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .mode-btn {
+      border: 0;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .mode-btn:hover {
+      color: #fff;
+    }
+
+    .mode-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .tb-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tb-btn {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.06);
+      color: #f8fafc;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .tb-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .tb-btn.primary {
+      background: #fff;
+      color: var(--console);
+      border-color: #fff;
+    }
+
+    .tb-btn.primary:hover {
+      background: #e2e8f0;
+    }
+
+    .print-tip {
+      max-width: 8.5in;
+      margin: 12px auto 0;
+      padding: 0 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    /* ======================================================================
+       Page Sheet Container (Screen Preview)
+       ====================================================================== */
+    .sheet {
+      width: 8.5in;
+      max-width: calc(100vw - 24px);
+      margin: 10px auto 36px;
+      background: #fff;
+      box-shadow: 0 12px 34px -16px rgba(17, 21, 27, 0.28), 0 1px 4px rgba(17, 21, 27, 0.08);
+      border: 1px solid rgba(17, 21, 27, 0.08);
+      border-radius: 4px;
+    }
+
+    body.mode-onepage .sheet {
+      padding: 0.28in 0.36in 0.26in 0.36in;
+    }
+
+    body.mode-twopage .sheet {
+      padding: 0.28in 0.42in 0.26in 0.42in;
+    }
+
+    /* Mode Visibility */
+    .only-onepage {
+      display: none;
+    }
+
+    .only-twopage {
+      display: none;
+    }
+
+    body.mode-onepage .only-onepage {
+      display: block;
+    }
+
+    body.mode-onepage li.only-onepage {
+      display: list-item;
+    }
+
+    body.mode-twopage .only-twopage {
+      display: block;
+    }
+
+    body.mode-twopage li.only-twopage {
+      display: list-item;
+    }
+
+    /* ======================================================================
+       Shared Resume Typography & Primitives
+       ====================================================================== */
+    .resume-header {
+      text-align: center;
+    }
+
+    .resume-header h1 {
+      margin: 0;
+      font-weight: 500;
+      letter-spacing: -0.012em;
+      color: #0b0e13;
+    }
+
+    .contact-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .contact-item.link {
+      color: var(--ink);
+      text-decoration: underline;
+    }
+
+    .icon {
+      width: 12px;
+      height: 12px;
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+
+    .summary-line {
+      margin: 4px 0 5px;
+      padding: 4.5px 9px;
+      background: #f8fafc;
+      border-left: 2.5px solid var(--accent);
+      font-size: 8.15pt;
+      line-height: 1.28;
+      color: var(--ink-sub);
+    }
+
+    .edu-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .edu-table th {
+      text-align: left;
+      font-weight: 700;
+      padding: 2px 4px 3px;
+      border-bottom: 0.8px solid var(--rule);
+      color: var(--ink);
+    }
+
+    .edu-table td {
+      padding: 3px 4px;
+      border-bottom: 0.6px solid var(--rule-soft);
+    }
+
+    .edu-table tr:last-child td {
+      border-bottom: 0.8px solid var(--rule);
+    }
+
+    .sec-title {
+      font-weight: 700;
+      letter-spacing: 0.035em;
+      text-transform: uppercase;
+      padding-bottom: 2px;
+      border-bottom: 0.8px solid var(--rule);
+      color: #0f172a;
+    }
+
+    .skills-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .skills-table td {
+      vertical-align: top;
+    }
+
+    .skills-table td:first-child {
+      font-weight: 700;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+
+    .entry {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .entry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .entry-org {
+      font-weight: 700;
+      color: #0b0e13;
+    }
+
+    .entry-loc {
+      color: var(--ink-sub);
+      white-space: nowrap;
+    }
+
+    .entry-sub {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 2px;
+    }
+
+    .entry-role {
+      font-style: italic;
+      color: var(--ink-sub);
+    }
+
+    .entry-date {
+      color: var(--ink-sub);
+      white-space: nowrap;
+    }
+
+    .entry-links {
+      white-space: nowrap;
+    }
+
+    .entry-links a {
+      margin-left: 4px;
+    }
+
+    ul.bullets {
+      margin: 2px 0 0;
+      padding-left: 14px;
+    }
+
+    ul.bullets li {
+      text-align: left;
+    }
+
+    ul.bullets li strong {
+      font-weight: 700;
+      color: #0b0e13;
+    }
+
+    /* ======================================================================
+       MODE 1: 1-Page Compact Two-Column Layout (Matches Foundation Style)
+       ====================================================================== */
+    body.mode-onepage {
+      font-size: 8.05pt;
+      line-height: 1.24;
+    }
+
+    body.mode-onepage .resume-header {
+      margin-bottom: 6px;
+    }
+
+    body.mode-onepage .resume-header h1 {
+      font-size: 18.5pt;
+      margin-bottom: 4px;
+    }
+
+    body.mode-onepage .contact-bar {
+      font-size: 8.2pt;
+      margin-bottom: 5px;
+    }
+
+    body.mode-onepage .edu-table {
+      font-size: 7.95pt;
+      margin-bottom: 6px;
+    }
+
+    body.mode-onepage .body-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      align-items: start;
+    }
+
+    body.mode-onepage .sec-title {
+      text-align: center;
+      font-size: 9.3pt;
+      margin: 3px 0 4px;
+    }
+
+    body.mode-onepage .skills-table {
+      font-size: 7.8pt;
+      margin-bottom: 5px;
+    }
+
+    body.mode-onepage .skills-table td {
+      padding: 1.4px 0;
+    }
+
+    body.mode-onepage .skills-table td:first-child {
+      width: 72px;
+      padding-right: 6px;
+    }
+
+    body.mode-onepage .entry {
+      margin-bottom: 5px;
+    }
+
+    body.mode-onepage .entry-org {
+      font-size: 8.35pt;
+    }
+
+    body.mode-onepage .entry-loc,
+    body.mode-onepage .entry-role {
+      font-size: 7.9pt;
+    }
+
+    body.mode-onepage .entry-date,
+    body.mode-onepage .entry-links {
+      font-size: 7.75pt;
+    }
+
+    body.mode-onepage ul.bullets li {
+      margin-bottom: 1.8px;
+    }
+
+    /* ======================================================================
+       MODE 2: 2-Page Detailed Single-Column Layout
+       ====================================================================== */
+    body.mode-twopage {
+      font-size: 8.15pt;
+      line-height: 1.23;
+    }
+
+    body.mode-twopage .resume-header {
+      margin-bottom: 4px;
+    }
+
+    body.mode-twopage .resume-header h1 {
+      font-size: 18.5pt;
+      margin-bottom: 3px;
+    }
+
+    body.mode-twopage .contact-bar {
+      font-size: 8.2pt;
+      margin-bottom: 2px;
+    }
+
+    body.mode-twopage .edu-table {
+      font-size: 8pt;
+      margin-bottom: 5px;
+    }
+
+    body.mode-twopage .edu-table th,
+    body.mode-twopage .edu-table td {
+      padding: 2px 4px;
+    }
+
+    body.mode-twopage .body-grid {
+      display: block;
+    }
+
+    body.mode-twopage .sec-title {
+      text-align: left;
+      font-size: 9.2pt;
+      margin: 5px 0 3.5px;
+      border-bottom: 1px solid #94a3b8;
+    }
+
+    body.mode-twopage .skills-table {
+      font-size: 7.95pt;
+      margin-bottom: 4px;
+    }
+
+    body.mode-twopage .skills-table td {
+      padding: 1.3px 0;
+    }
+
+    body.mode-twopage .skills-table td:first-child {
+      width: 108px;
+      padding-right: 10px;
+    }
+
+    body.mode-twopage .entry {
+      margin-bottom: 4.5px;
+    }
+
+    body.mode-twopage .entry-org {
+      font-size: 8.55pt;
+    }
+
+    body.mode-twopage .entry-loc,
+    body.mode-twopage .entry-role {
+      font-size: 8pt;
+    }
+
+    body.mode-twopage .entry-date,
+    body.mode-twopage .entry-links {
+      font-size: 7.9pt;
+    }
+
+    body.mode-twopage ul.bullets li {
+      margin-bottom: 1.4px;
+    }
+
+    /* Visual page break indicator on screen in 2-page mode */
+    .page-break-marker {
+      display: none;
+    }
+
+    body.mode-twopage .page-break-marker {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 18px 0 10px;
+      color: var(--ink-muted);
+      font-size: 10.5px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    body.mode-twopage .page-break-marker::before,
+    body.mode-twopage .page-break-marker::after {
+      content: "";
+      flex: 1;
+      border-top: 1px dashed #cbd5e1;
+    }
+
+    body.mode-twopage .page-two-start {
+      break-before: page;
+      page-break-before: always;
+    }
+
+    /* Responsive screen viewing on smaller viewports */
+    @media screen and (max-width: 760px) {
+      body.mode-onepage .body-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .sheet {
+        padding: 18px !important;
+      }
+
+      .print-tip {
+        display: none;
+      }
+    }
+
+    /* ======================================================================
+       Print / PDF Export Rules
+       ====================================================================== */
+    @media print {
+      html,
+      body {
+        background: #fff !important;
+      }
+
+      .toolbar,
+      .print-tip,
+      .page-break-marker {
+        display: none !important;
+      }
+
+      .sheet {
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+      }
+
+      body.mode-onepage .body-grid {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+      }
+
+      body.mode-twopage .page-two-start {
+        break-before: page !important;
+        page-break-before: always !important;
+      }
+
+      a {
+        color: #174ea6 !important;
+      }
+
+      .contact-item,
+      .contact-item.link {
+        color: #111318 !important;
+      }
+    }
+  </style>
+</head>
+<body class="mode-onepage">
+  <!-- Screen-Only Controls -->
+  <div class="toolbar">
+    <div class="toolbar-inner">
+      <a class="tb-back" href="./">← kaushikb.com</a>
+
+      <div class="mode-switch" role="group" aria-label="Resume layout density">
+        <button type="button" class="mode-btn active" id="btn-onepage" data-mode="onepage">
+          1-Page Compact
+        </button>
+        <button type="button" class="mode-btn" id="btn-twopage" data-mode="twopage">
+          2-Page Detailed
+        </button>
+      </div>
+
+      <div class="tb-actions">
+        <a class="tb-btn" href="assets/Kaushik_Balasundar_Resume.pdf" download>
+          ↓ 1-Page PDF
+        </a>
+        <button type="button" class="tb-btn primary" id="btn-export-pdf">
+          Export PDF (Print)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="print-tip">
+    <span id="mode-status">Viewing <strong>1-Page Compact</strong> layout (exports cleanly to 1 US Letter page).</span>
+    <span>Tip: In the Print dialog, pick <strong>Save as PDF</strong> and turn off browser headers/footers.</span>
+  </div>
+
+  <!-- Printable Resume Sheet -->
+  <main class="sheet">
+    <header class="resume-header">
+      <h1>Kaushik Balasundar</h1>
+      <div class="contact-bar">
+        <a class="contact-item" href="mailto:kaushik5498@gmail.com">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          kaushik5498@gmail.com
+        </a>
+        <a class="contact-item link" href="https://www.linkedin.com/in/kaushik-balasundar/" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24" fill="#0a66c2"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M8.34 17V10.67H6.24V17H8.34M7.29 9.81A1.22 1.22 0 1 0 7.29 7.37A1.22 1.22 0 0 0 7.29 9.81M17.76 17V13.52C17.76 11.66 16.77 10.5 15.18 10.5C13.99 10.5 13.46 11.15 13.16 11.62V10.67H11.06C11.09 11.27 11.06 17 11.06 17H13.16V13.46C13.16 13.27 13.18 13.08 13.24 12.95C13.4 12.57 13.76 12.18 14.36 12.18C15.14 12.18 15.66 12.77 15.66 13.64V17H17.76Z"/></svg>
+          LinkedIn
+        </a>
+        <a class="contact-item link" href="https://github.com/kaushikbalasundar" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24" fill="#111318"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          GitHub
+        </a>
+        <a class="contact-item link" href="https://kaushikb.com" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/></svg>
+          kaushikb.com
+        </a>
+        <span class="contact-item">San Francisco Bay Area, CA</span>
+      </div>
+    </header>
+
+    <div class="summary-line only-twopage">
+      <strong>Robotics Systems Architect</strong> developing requirements and architectures that scale for safety-critical applications in the real world. Experience spanning industrial physical AI at Google (Intrinsic), FDA-regulated surgical robotics at Noah Medical and Smith+Nephew, actuator modeling across mobile manipulators at Google X (Everyday Robots), and robotics research at CMU, Dubai Future Labs, and IISc.
+    </div>
+
+    <table class="edu-table">
+      <thead>
+        <tr>
+          <th style="width:36%;">Degree</th>
+          <th style="width:26%;">University</th>
+          <th style="width:14%;">Grade</th>
+          <th style="width:24%;">Year &amp; Location</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Master of Science in Robotic Systems Development</td>
+          <td>Carnegie Mellon University</td>
+          <td>QPA: 4.09/4.33</td>
+          <td>May 2023, Pittsburgh, PA</td>
+        </tr>
+        <tr>
+          <td>B.E., Mechanical Engineering</td>
+          <td>BMS Institute of Technology</td>
+          <td>CGPA: 8.85/10</td>
+          <td>Aug 2020, Bengaluru, India</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="body-grid">
+      <!-- COLUMN 1 (1-Page) / PAGE 1 MAIN (2-Page) -->
+      <div class="col-primary">
+        <div class="sec-title">Skills</div>
+        <table class="skills-table">
+          <tr>
+            <td>Languages</td>
+            <td>C++, Python, Rust, C, MATLAB, Octave</td>
+          </tr>
+          <tr>
+            <td>Robotics &amp; Sim</td>
+            <td>ROS 1 &amp; 2, MuJoCo, Gazebo (gz-physics), PyBullet, Intrinsic Flowstate, Zenoh, RTI DDS, Pixi, Eigen, Open3D, MoveIt</td>
+          </tr>
+          <tr>
+            <td>Systems &amp; ML</td>
+            <td>CMake, Bazel, Docker, PyTorch, OpenGL, NumPy, Systems Architecture, Safety-Critical State Machines, Force Control</td>
+          </tr>
+          <tr>
+            <td>Coursework</td>
+            <td>Visual Learning &amp; Recognition, Learning for 3D Vision, Robot Localization &amp; Mapping, Manipulation, Optimal Control, Multi-Agent Path Finding, Planning in Robotics</td>
+          </tr>
+        </table>
+
+        <div class="sec-title">Professional Experience</div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-org">Google (Intrinsic)</span>
+            <span class="entry-loc">Mountain View, CA</span>
+          </div>
+          <div class="entry-sub">
+            <span class="entry-role">Robotics Software Engineer</span>
+            <span class="entry-date">Feb 2026 - Present</span>
+          </div>
+          <ul class="bullets">
+            <li>Core contributor to the global <strong>AI for Industry Challenge</strong> (5,000+ developers, 160 teams), building the open-source simulation and evaluation toolkit for industrial cable manipulation.</li>
+            <li>Built the <strong>MuJoCo admittance control stack</strong> and automated Gazebo-to-MuJoCo simulation workflows for contact-rich policy training and transfer onto physical workcells.</li>
+            <li>Created robotic workcell simulation environments and <strong>ROS 2 skill workflows in Intrinsic Flowstate</strong> to run external AI policies on industrial hardware; contributed upstream fixes to <strong>Gazebo Physics</strong> and multi-workcell/AMR orchestration.</li>
+            <li class="only-twopage">Authored developer tooling and reproducible evaluation harnesses supporting external VLA and reinforcement-learning policy submissions over ROS 2 and Zenoh.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-org">Noah Medical</span>
+            <span class="entry-loc">San Carlos, CA</span>
+          </div>
+          <div class="entry-sub">
+            <span class="entry-role">Senior Robotics &amp; Controls Engineer</span>
+            <span class="entry-date">Jan 2025 - Feb 2026</span>
+          </div>
+          <ul class="bullets">
+            <li>Improved FDA-regulated <strong>safety-critical software</strong> for continuum surgical instrument teleoperation, kinematics, and state machines, cutting surgeon workload by 30% on NASA TLX evaluations.</li>
+            <li>Developed <strong>redundancy-resolution methods</strong> for analytical inverse kinematics on a 7-DoF KUKA LBR-Med surgical manipulator.</li>
+            <li>Built <strong>PyBullet simulation infrastructure</strong> to expand safe operative workspace and admittance control envelopes, and resolved critical clinical reliability issues.</li>
+            <li class="only-twopage">Collaborated across systems, clinical, and verification teams to translate surgeon ergonomics and safety requirements into verifiable real-time control specifications.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-org">Smith+Nephew Robotics</span>
+            <span class="entry-loc">Pittsburgh, PA</span>
+          </div>
+          <div class="entry-sub">
+            <span class="entry-role">Software Engineer (Robotics Applications), Tech Lead</span>
+            <span class="entry-date">Jul 2023 - Jan 2025</span>
+          </div>
+          <ul class="bullets">
+            <li><strong>Tech lead</strong> for a 6-engineer team shipping a C++ robotic hip replacement surgery autonomy stack.</li>
+            <li>Architected a core surgical subsystem from the ground up spanning system architecture, RTI-DDS integration, deterministic state machine, CT registration, and surgeon UI.</li>
+            <li>Developed a multithreaded <strong>point-to-surface CT registration library</strong> using ICP and Gaussian Mixture Models in C++/CMake.</li>
+            <li>Co-invented a real-time <strong>bounding-box tree bone-implant impingement visualization algorithm</strong> (<strong>US Patent pending</strong>).</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-org">Google X (Everyday Robots)</span>
+            <span class="entry-loc">Mountain View, CA</span>
+          </div>
+          <div class="entry-sub">
+            <span class="entry-role">Robotics &amp; Controls Intern</span>
+            <span class="entry-date">May 2022 - Aug 2022</span>
+          </div>
+          <ul class="bullets">
+            <li>Built a <strong>dynamic actuator model</strong> to estimate 7-DoF arm torques across a <strong>70+ robot fleet</strong> to scale end-to-end learning with research scientists.</li>
+            <li>Cut robot calibration time by <strong>33%</strong> and improved average model accuracy by <strong>42%</strong> via multi-sinusoidal trajectory optimization.</li>
+            <li>Shipped a Python motion primitives API for vision-action deployment and a C++ <strong>fleet health monitor</strong> detecting model drift early.</li>
+          </ul>
+        </div>
+
+        <!-- In 2-page mode, keep Dubai Future Labs & IISc directly under Experience on Page 1 -->
+        <div class="only-twopage">
+          <div class="entry">
+            <div class="entry-head">
+              <span class="entry-org">Dubai Future Labs (Dubai Future Foundation)</span>
+              <span class="entry-loc">Dubai, UAE</span>
+            </div>
+            <div class="entry-sub">
+              <span class="entry-role">Robotics Research &amp; Autonomy Intern</span>
+              <span class="entry-date">Feb 2021 - Jan 2022</span>
+            </div>
+            <ul class="bullets">
+              <li>Co-authored continuous <strong>Kinematic-Model-Free velocity control</strong> and gravity compensation for manipulators (with Imperial College London) and deployed a <strong>5-drone Crazyflie ROS swarm</strong> with Optitrack localization.</li>
+              <li>Built Gazebo simulation, C++ sensor plugins, 2D ROS EKF navigation, and real-time <strong>YOLOv3 person tracking</strong> for an indoor warehouse robot.</li>
+            </ul>
+          </div>
+
+          <div class="entry">
+            <div class="entry-head">
+              <span class="entry-org">Indian Institute of Science (IISc)</span>
+              <span class="entry-loc">Bengaluru, India</span>
+            </div>
+            <div class="entry-sub">
+              <span class="entry-role">Robotics Research Intern (OCRTOC &amp; Stochlab)</span>
+              <span class="entry-date">Sep 2019 - Jun 2021</span>
+            </div>
+            <ul class="bullets">
+              <li>Built a fault-tolerant 7-DoF pick-and-place pipeline (synthetic-trained segmentation, HAF grasping, MoveIt) placing <strong>Top 10% at IROS 2020 OCRTOC</strong> with sim-to-real transfer onto Yaskawa MotoMini.</li>
+              <li>Developed C/Python KONDO servo control libraries and gait testing utilities for the <strong>Stoch quadruped</strong> robot.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual Page Break Indicator (2-Page Screen Only) -->
+      <div class="page-break-marker" aria-hidden="true">Page 2</div>
+
+      <!-- COLUMN 2 (1-Page) / PAGE 2 (2-Page) -->
+      <div class="col-secondary page-two-start">
+        <!-- In 1-page mode, Dubai Future Labs & IISc sit at the top of the right column -->
+        <div class="only-onepage">
+          <div class="entry" style="margin-top:3px;">
+            <div class="entry-head">
+              <span class="entry-org">Dubai Future Labs (Dubai Future Foundation)</span>
+              <span class="entry-loc">Dubai, UAE</span>
+            </div>
+            <div class="entry-sub">
+              <span class="entry-role">Robotics Research &amp; Autonomy Intern</span>
+              <span class="entry-date">Feb 2021 - Jan 2022</span>
+            </div>
+            <ul class="bullets">
+              <li>Co-authored continuous <strong>Kinematic-Model-Free velocity control</strong> and gravity compensation for manipulators (with Imperial College London) and deployed a <strong>5-drone Crazyflie ROS swarm</strong> with Optitrack localization.</li>
+              <li>Built Gazebo simulation, C++ sensor plugins, 2D ROS EKF navigation, and real-time <strong>YOLOv3 person tracking</strong> for an indoor warehouse robot.</li>
+            </ul>
+          </div>
+
+          <div class="entry">
+            <div class="entry-head">
+              <span class="entry-org">Indian Institute of Science (IISc)</span>
+              <span class="entry-loc">Bengaluru, India</span>
+            </div>
+            <div class="entry-sub">
+              <span class="entry-role">Robotics Research Intern (OCRTOC &amp; Stochlab)</span>
+              <span class="entry-date">Sep 2019 - Jun 2021</span>
+            </div>
+            <ul class="bullets">
+              <li>Built a fault-tolerant 7-DoF pick-and-place pipeline (synthetic-trained segmentation, HAF grasping, MoveIt) placing <strong>Top 10% at IROS 2020 OCRTOC</strong> with sim-to-real transfer onto Yaskawa MotoMini.</li>
+              <li>Developed C/Python KONDO servo control libraries for the <strong>Stoch quadruped</strong> robot.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sec-title">Academic, Research &amp; Open-Source Projects</div>
+
+        <div class="entry only-twopage">
+          <div class="entry-head">
+            <span class="entry-org">magicreach: 3D Robotic Workspace Analysis Studio</span>
+            <span class="entry-date">2025 - 2026</span>
+          </div>
+          <div class="entry-sub">
+            <span class="entry-role">Open-Source Project · Pixi + ROS 2 Kinematic Reachability Toolkit</span>
+            <span class="entry-links"><a href="https://github.com/kaushikbalasundar/magicreach" target="_blank" rel="noopener">[GitHub]</a></span>
+          </div>
+          <ul class="bullets">
+            <li>Interactive 3D reachability, manipulability, and workspace visualization toolkit for URDF manipulators, packaged with Pixi and ROS 2 for zero-friction kinematic analysis.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-org">DynaORB-SLAM3: Visual SLAM in Dynamic Environments</span>
+            <span class="entry-date">Mar - May 2023</span>
+          </div>
+          <div class="entry-sub">
+            <span class="entry-role">Carnegie Mellon University, 16-833 Final Project</span>
+            <span class="entry-links"><a href="https://kaushikb.com/assets/papers/dynaorb-slam3-16833.pdf" target="_blank" rel="noopener">[Paper]</a></span>
+          </div>
+          <ul class="bullets">
+            <li>Rejected dynamic objects via <strong>optical flow, multi-view keypoint consistency, and Mask R-CNN</strong> segmentation, integrating OAK-D stereo support.</li>
+            <li>Reduced absolute translation RMSE by <strong>47.1%</strong> over ORB-SLAM3 on TUM RGB-D dynamic benchmarks and validated static mapping on KITTI.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-org">Normal &amp; Depth Priors for Implicit RGB-D Surface Reconstruction</span>
+            <span class="entry-date">Mar - May 2023</span>
+          </div>
+          <div class="entry-sub">
+            <span class="entry-role">Carnegie Mellon University, 16-825 Final Project</span>
+            <span class="entry-links"><a href="https://kaushikb.com/assets/papers/implicit-rgbd-neus-16825.pdf" target="_blank" rel="noopener">[Paper]</a></span>
+          </div>
+          <ul class="bullets">
+            <li>Augmented NeuS implicit neural reconstruction with depth supervision and adaptive surface-normal consistency for textureless scenes, improving <strong>PSNR by 17.84%</strong> and <strong>SSIM by 4.35%</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-org">Multi-Goal Task Assignment &amp; Path Finding (Temporal MG-TAPF)</span>
+            <span class="entry-date">Mar - May 2023</span>
+          </div>
+          <div class="entry-sub">
+            <span class="entry-role">Carnegie Mellon University, 16-891 Final Project</span>
+            <span class="entry-links"><a href="https://kaushikb.com/assets/papers/temporal-mg-tapf-16891.pdf" target="_blank" rel="noopener">[Paper]</a></span>
+          </div>
+          <ul class="bullets">
+            <li>Extended <strong>Conflict-Based Search (CBS)</strong> and <strong>Multi-Label A*</strong> with per-goal time windows and durations in C++17 (MISRA style), achieving <strong>100% success</strong> and <strong>28% makespan reduction</strong> up to 20 agents.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-org">ARTHuR: Autonomous Reaming for Total Hip Replacement</span>
+            <span class="entry-date">Aug 2021 - Dec 2022</span>
+          </div>
+          <div class="entry-sub">
+            <span class="entry-role">Carnegie Mellon University, MRSD Capstone</span>
+            <span class="entry-links">
+              <a href="https://kaushikb.com/assets/papers/arthur-mrsd-final-report.pdf" target="_blank" rel="noopener">[Report]</a>
+              <a href="https://www.kinovarobotics.com/resource/revolutionizing-total-hip-arthroplasty-with-automation" target="_blank" rel="noopener">[Press]</a>
+            </span>
+          </div>
+          <ul class="bullets">
+            <li>Built optical-tracker ICP/RANSAC CT registration, dual-loop <strong>force-position controller</strong>, and live pelvis motion compensation on a Kinova Gen-3 arm.</li>
+            <li>Achieved <strong>&lt;3 mm position</strong> and <strong>&lt;1.5° orientation error</strong>; featured by Kinova Robotics and Surgical Robotics Technology.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-org">Decomposition-Free Coverage Planning for Ackermann Robots</span>
+            <span class="entry-date">Oct - Dec 2022</span>
+          </div>
+          <div class="entry-sub">
+            <span class="entry-role">Carnegie Mellon University, 16-782 Final Project</span>
+            <span class="entry-links"><a href="https://kaushikb.com/assets/papers/ackermann-coverage-planning-16782.pdf" target="_blank" rel="noopener">[Paper]</a></span>
+          </div>
+          <ul class="bullets">
+            <li>Unified frontier search and Backtracking Spiral Algorithm (BSA) with Ackermann primitives in ROS, reducing coverage cost by <strong>10.17%</strong> and time to completion by <strong>4.76%</strong>.</li>
+          </ul>
+        </div>
+
+        <!-- Compact combined entry for 1-page mode -->
+        <div class="entry only-onepage">
+          <div class="entry-head">
+            <span class="entry-org">Target Pose-Aware SE(3) &amp; Deep-RL Clutter Grasping</span>
+            <span class="entry-date">Feb - Jun 2022</span>
+          </div>
+          <div class="entry-sub">
+            <span class="entry-role">Carnegie Mellon University, 16-824 &amp; 16-662 Projects</span>
+            <span class="entry-links">
+              <a href="https://kaushikb.com/assets/papers/pose-aware-grasping-16824.pdf" target="_blank" rel="noopener">[NDF]</a>
+              <a href="https://kaushikb.com/assets/papers/pushing-grasping-drl-16662.pdf" target="_blank" rel="noopener">[DRL]</a>
+            </span>
+          </div>
+          <ul class="bullets">
+            <li>Developed SE(3)-equivariant Neural Descriptor Field grasping (<strong>72.34%</strong> demo-free grasp success) and self-supervised dual DenseNet-121 pushing &amp; grasping on Franka Panda (<strong>73%</strong> grasp success).</li>
+          </ul>
+        </div>
+
+        <!-- Expanded individual entries for 2-page mode -->
+        <div class="only-twopage">
+          <div class="entry">
+            <div class="entry-head">
+              <span class="entry-org">Target Pose-Aware SE(3) Equivariant Deep Grasping (NDF)</span>
+              <span class="entry-date">Feb - May 2022</span>
+            </div>
+            <div class="entry-sub">
+              <span class="entry-role">Carnegie Mellon University, 16-824 Visual Learning &amp; Recognition</span>
+              <span class="entry-links"><a href="https://kaushikb.com/assets/papers/pose-aware-grasping-16824.pdf" target="_blank" rel="noopener">[Paper]</a></span>
+            </div>
+            <ul class="bullets">
+              <li>Conditioned SE(3)-equivariant Neural Descriptor Field grasping on downstream target placement poses and reachability in PyBullet, reaching <strong>72.34%</strong> demo-free grasp success on Franka Panda.</li>
+            </ul>
+          </div>
+
+          <div class="entry">
+            <div class="entry-head">
+              <span class="entry-org">Synergistic Pushing &amp; Grasping with Self-Supervised Deep RL</span>
+              <span class="entry-date">Mar - Jun 2022</span>
+            </div>
+            <div class="entry-sub">
+              <span class="entry-role">Carnegie Mellon University, 16-662 Robot Autonomy</span>
+              <span class="entry-links"><a href="https://kaushikb.com/assets/papers/pushing-grasping-drl-16662.pdf" target="_blank" rel="noopener">[Paper]</a></span>
+            </div>
+            <ul class="bullets">
+              <li>Jointly trained dual DenseNet-121 Q-learning networks with curriculum scaffolding across 16 grasp orientations on Franka Panda, achieving <strong>73%</strong> grasp success and <strong>65%</strong> push-then-grasp clutter clearance.</li>
+            </ul>
+          </div>
+
+          <div class="entry">
+            <div class="entry-head">
+              <span class="entry-org">Kinematic-Model-Free Velocity Control &amp; Unseen Object Segmentation</span>
+              <span class="entry-date">2020 - 2021</span>
+            </div>
+            <div class="entry-sub">
+              <span class="entry-role">Dubai Future Labs (with Imperial College London) &amp; IISc Bengaluru</span>
+              <span class="entry-links">
+                <a href="https://kaushikb.com/assets/papers/kmf-velocity-control-ieee-access.pdf" target="_blank" rel="noopener">[KMF Paper]</a>
+                <a href="https://kaushikb.com/assets/papers/ocrtoc-unseen-object-segmentation.pdf" target="_blank" rel="noopener">[OCRTOC Paper]</a>
+              </span>
+            </div>
+            <ul class="bullets">
+              <li>Co-authored continuous Kinematic-Model-Free velocity control for manipulators without analytical Jacobians, and trained synthetic-to-real unseen object instance segmentation for IROS 2020 OCRTOC (Top 10%).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sec-title only-onepage">Honors &amp; Community</div>
+        <ul class="bullets only-onepage">
+          <li><strong>US Patent Pending</strong> (Smith+Nephew impingement algorithm) · <strong>Smart India Hackathon Finalist</strong> (Top 0.6% / 250k+, HyAN) · <strong>e-Yantra 4th Place</strong> (Top 1% / 30k+, Robotic Fish) · <strong>Co-Founder, Alphabot Robotics Community</strong>.</li>
+        </ul>
+
+        <div class="sec-title only-twopage">Patents, Media, Talks &amp; Honors</div>
+        <ul class="bullets only-twopage">
+          <li><strong>US Patent Pending (Smith+Nephew):</strong> Real-time bounding-box tree bone-implant impingement visualization algorithm for robotic hip arthroplasty.</li>
+          <li><strong>Press &amp; Case Studies:</strong> Featured by <strong>Kinova Robotics</strong>, <strong>Surgical Robotics Technology</strong> (ARTHuR), and international robotics coverage of the <strong>Google (Intrinsic) AI for Industry Challenge</strong>.</li>
+          <li><strong>Community &amp; Talks:</strong> <strong>Co-Founder, Alphabot Robotics Community</strong>; hosted long-form technical and founder conversations with robotics leaders (including Open Robotics, Flexiv, and surgical/autonomy engineers) and guest lectures on robotics systems engineering.</li>
+          <li><strong>Competitions &amp; Honors:</strong> <strong>IROS 2020 OCRTOC Top 10%</strong> (IISc) · <strong>Smart India Hackathon Finalist</strong> (Top 0.6% of 250,000+ participants, HyAN autonomous surface vehicle) · <strong>e-Yantra 4th Place</strong> (Top 1% of 30,000+, Robotic Fish).</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const body = document.body;
+      const pageStyle = document.getElementById("print-page-rules");
+      const statusEl = document.getElementById("mode-status");
+      const buttons = document.querySelectorAll(".mode-btn");
+      const exportBtn = document.getElementById("btn-export-pdf");
+
+      const PAGE_RULES = {
+        onepage: "@page { size: letter; margin: 0.28in 0.36in 0.26in 0.36in; }",
+        twopage: "@page { size: letter; margin: 0.28in 0.42in 0.26in 0.42in; }"
+      };
+
+      const STATUS_COPY = {
+        onepage: "Viewing <strong>1-Page Compact</strong> layout (exports cleanly to 1 US Letter page).",
+        twopage: "Viewing <strong>2-Page Detailed</strong> layout (exports cleanly to 2 balanced US Letter pages)."
+      };
+
+      function applyMode(mode, updateUrl) {
+        const normalized = mode === "twopage" || mode === "2" ? "twopage" : "onepage";
+        body.classList.remove("mode-onepage", "mode-twopage");
+        body.classList.add("mode-" + normalized);
+
+        pageStyle.textContent = PAGE_RULES[normalized];
+        if (statusEl) statusEl.innerHTML = STATUS_COPY[normalized];
+
+        buttons.forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.mode === normalized);
+        });
+
+        if (updateUrl && window.history && window.history.replaceState) {
+          const url = new URL(window.location.href);
+          url.searchParams.set("mode", normalized === "twopage" ? "2" : "1");
+          window.history.replaceState({}, "", url.toString());
+        }
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      applyMode(params.get("mode") || "1", false);
+
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => applyMode(btn.dataset.mode, true));
+      });
+
+      exportBtn.addEventListener("click", () => window.print());
+    })();
+  </script>
+</body>
+</html>
