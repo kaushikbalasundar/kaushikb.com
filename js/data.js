@@ -41,19 +41,19 @@ export const ARCHITECTURE_STAGES = [
     mappings: [
       {
         tag: "surgical",
-        domain: "Surgical Robotics · Smith+Nephew & Noah Medical",
-        title: "Clinical Safety Envelopes & Surgeon Ergonomics",
-        text: "Defined subsystem requirements, intraoperative visualization (US patent pending), and ergonomic surgical teleoperation workflows."
-      },
-      {
-        tag: "surgical",
-        domain: "Medical Capstone · CMU ARTHuR",
+        domain: "Medical Capstone · CMU ARTHuR · 2021-22",
         title: "Sub-3 mm Autonomous Surgical Accuracy",
         text: "Translated orthopedic safe-zone criteria into verifiable sensing, CT registration, and force-position tolerances."
       },
       {
+        tag: "surgical",
+        domain: "Surgical Robotics · Smith+Nephew & Noah Medical · 2023-26",
+        title: "Clinical Safety Envelopes & Surgeon Ergonomics",
+        text: "Defined subsystem requirements, intraoperative visualization (US patent pending), and ergonomic surgical teleoperation workflows."
+      },
+      {
         tag: "aic",
-        domain: "Industrial Physical AI · Google (Intrinsic)",
+        domain: "Industrial Physical AI · Google (Intrinsic) · 2026",
         title: "Reproducible Evaluation & Safety Scoring",
         text: "Shaped physical safety boundaries and deterministic scoring contracts for the global AI for Industry Challenge."
       }
@@ -73,21 +73,21 @@ export const ARCHITECTURE_STAGES = [
     mappings: [
       {
         tag: "surgical",
-        domain: "Surgical Autonomy · Smith+Nephew",
+        domain: "Surgical Autonomy · Smith+Nephew · 2023-25",
         title: "C++ Surgical Autonomy Stack",
         text: "Led a 6-engineer team architecting a core hip replacement surgical subsystem spanning state machines, CT registration, and surgeon UI."
       },
       {
         tag: "surgical",
-        domain: "Continuum & Multi-DoF Arms · Noah Medical",
+        domain: "Continuum & Multi-DoF Arms · Noah Medical · 2025-26",
         title: "Teleoperation & Workspace Kinematics",
         text: "Redesigned continuum instrument teleoperation and expanded safe admittance envelopes for a 7-DoF surgical arm."
       },
       {
         tag: "aic",
-        domain: "Physical AI · Google (Intrinsic) & DFL",
-        title: "Admittance & Model-Free Control",
-        text: "Built compliant admittance control for deformable cable assembly and co-authored continuous Kinematic-Model-Free velocity control."
+        domain: "Physical AI · Google (Intrinsic) · 2026",
+        title: "Compliant Admittance Control",
+        text: "Built compliant admittance control stacks for contact-rich, deformable industrial cable assembly."
       }
     ]
   },
@@ -104,22 +104,22 @@ export const ARCHITECTURE_STAGES = [
     ],
     mappings: [
       {
-        tag: "aic",
-        domain: "Industrial Physical AI · Google (Intrinsic)",
-        title: "MuJoCo ↔ Gazebo Parity & Flowstate Twins",
-        text: "Built automated digital twin workflows aligning MuJoCo and Gazebo physics for contact-rich cable manipulation policies."
+        tag: "fleets",
+        domain: "Graduate Research · CMU · 2021-23",
+        title: "Perception, SLAM & Multi-Agent Verification",
+        text: "Validated dynamic visual SLAM, neural 3D reconstruction, temporal MAPF, and Ackermann coverage across standard benchmarks."
       },
       {
         tag: "surgical",
-        domain: "Surgical Workspace · Noah Medical",
+        domain: "Surgical Workspace · Noah Medical · 2025-26",
         title: "7-DoF Surgical Simulation Tooling",
         text: "Developed PyBullet kinematic simulation environments to validate safe operating envelopes prior to clinical evaluation."
       },
       {
-        tag: "fleets",
-        domain: "Graduate Research · CMU",
-        title: "Perception, SLAM & Multi-Agent Verification",
-        text: "Validated dynamic visual SLAM, neural 3D reconstruction, temporal MAPF, and Ackermann coverage across standard benchmarks."
+        tag: "aic",
+        domain: "Industrial Physical AI · Google (Intrinsic) · 2026",
+        title: "MuJoCo ↔ Gazebo Parity & Flowstate Twins",
+        text: "Built automated digital twin workflows aligning MuJoCo and Gazebo physics for contact-rich cable manipulation policies."
       }
     ]
   },
@@ -137,30 +137,41 @@ export const ARCHITECTURE_STAGES = [
     mappings: [
       {
         tag: "fleets",
-        domain: "Fleet Scale · Google X (Everyday Robots)",
+        domain: "Fleet Scale · Google X (Everyday Robots) · 2022",
         title: "Fleet-Wide Dynamic Torque Modeling",
         text: "Scaled dynamic torque modeling and automated calibration across a large mobile manipulator fleet to improve accuracy and cut calibration overhead."
       },
       {
-        tag: "aic",
-        domain: "Real-World Challenge · Google (Intrinsic)",
-        title: "External AI Policies on Physical Workcells",
-        text: "Enabled finalist teams worldwide to deploy policies developed in simulation directly onto physical industrial hardware."
+        tag: "surgical",
+        domain: "Clinical Robotics · Smith+Nephew & Noah Medical · 2023-26",
+        title: "Production Surgical Operating Rooms",
+        text: "Shipped production surgical software and supported clinical reliability across orthopedic and continuum surgical systems."
       },
       {
-        tag: "surgical",
-        domain: "Clinical & Hospital Builds",
-        title: "From Operating Rooms to COVID-19 Wards",
-        text: "Shipped production surgical software and earlier built and deployed MedBot in a live hospital ward."
+        tag: "aic",
+        domain: "Real-World Challenge · Google (Intrinsic) · 2026",
+        title: "External AI Policies on Physical Workcells",
+        text: "Enabled finalist teams worldwide to deploy policies developed in simulation directly onto physical industrial hardware."
       }
     ]
   }
 ];
 
-/* Balanced Core Pillars: Safety-Critical Highlight + Balanced AIC + Fleets */
+/* Balanced Core Pillars: Chronological Progression with Safety-Critical Highlight */
 export const CORE_PILLARS = [
   {
-    kicker: "Primary Focus",
+    kicker: "Control & Scale · 2019-22",
+    highlight: false,
+    title: "Control Systems & Multi-Robot Autonomy",
+    copy: "Building practical control and autonomy layers that scale cleanly across real hardware, from model-free control, visual SLAM, and multi-agent planning across IISc and Dubai Future Labs to dynamic torque identification and fleet health monitoring across mobile manipulators at Google X (Everyday Robots).",
+    image: "assets/images/papers/dynaorb.webp",
+    imageCaption: "DynaORB-SLAM3 dynamic scene segmentation and keypoint filtering on TUM RGB-D.",
+    meta: "IISc · DFL · Google X (Everyday Robots)",
+    linkLabel: "Explore papers & projects →",
+    linkAction: "papers"
+  },
+  {
+    kicker: "Primary Focus · 2021-26",
     highlight: true,
     title: "Safety-Critical Surgical Robotics",
     copy: "Designing and shipping robotics software where clinical safety and reliability come first. Across Carnegie Mellon's ARTHuR capstone, Smith+Nephew, and Noah Medical, I have architected surgical autonomy subsystems, deterministic state machines, intraoperative registration workflows, ergonomic continuum teleoperation, and a US patent-pending impingement visualization algorithm.",
@@ -171,7 +182,7 @@ export const CORE_PILLARS = [
     linkAction: "surgical"
   },
   {
-    kicker: "Physical AI & Simulation",
+    kicker: "Physical AI & Simulation · 2026",
     highlight: false,
     title: "AI for Industry Challenge",
     copy: "At Google (Intrinsic), I work on industrial physical AI, physics simulation, and developer workflows, including serving as a core contributor to the global AI for Industry Challenge. My focus spans MuJoCo and Gazebo simulation parity, compliant cable manipulation, and Flowstate digital twins.",
@@ -180,17 +191,6 @@ export const CORE_PILLARS = [
     meta: "Google (Intrinsic) · Open Robotics",
     linkLabel: "AIC Toolkit ↗",
     externalUrl: "https://github.com/intrinsic-dev/aic"
-  },
-  {
-    kicker: "Control & Scale",
-    highlight: false,
-    title: "Control Systems & Multi-Robot Autonomy",
-    copy: "Building practical control and autonomy layers that scale cleanly across real hardware, from model-free control, visual SLAM, and multi-agent planning across IISc and Dubai Future Labs to dynamic torque identification and fleet health monitoring across mobile manipulators at Google X (Everyday Robots).",
-    image: "assets/images/papers/dynaorb.webp",
-    imageCaption: "DynaORB-SLAM3 dynamic scene segmentation and keypoint filtering on TUM RGB-D.",
-    meta: "IISc · DFL · Google X (Everyday Robots)",
-    linkLabel: "Explore papers & projects →",
-    linkAction: "papers"
   }
 ];
 
