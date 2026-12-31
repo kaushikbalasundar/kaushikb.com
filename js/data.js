@@ -505,26 +505,6 @@ export const PROJECTS = [
     links: []
   },
   {
-    id: "spherical-drone",
-    title: "Single-Propeller All-Terrain Spherical Drone",
-    venue: "IEEE UVCE 1st Place Best Paper",
-    year: "2019",
-    categories: ["control"],
-    hasPdf: false,
-    image: "https://img.youtube.com/vi/XI_H75D0l0w/hqdefault.jpg",
-    extraImages: [],
-    youtubeId: "XI_H75D0l0w",
-    summary:
-      "Multi-terrain surveillance drone combining a thrust-vectoring single propeller, torque-counteracting guide vanes, and a protective spherical shell to fly and roll through tight spaces.",
-    authors: "Kaushik Balasundar, Aby Joe, Edwin & Team",
-    role: "Design, Modelling & Prototyping",
-    highlights: [
-      "Won 1st Place Best Paper at IEEE UVCE National Technical Paper Presentation and Best Project at BMSIT.",
-      "Prototyped and flight-tested vertical thrust-vectoring stability inside an outer rolling cage."
-    ],
-    links: []
-  },
-  {
     id: "stoch-crazyswarm",
     title: "Crazyflie 5-Drone Swarm & Stoch Quadruped Drivers",
     venue: "Dubai Future Labs · IISc Stochlab",
