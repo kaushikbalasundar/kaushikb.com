@@ -1,5 +1,5 @@
 /* ==========================================================================
-   kaushikb.com — Interactive Fretboard Project Explorer
+   kaushikb.com | Interactive Fretboard Project Explorer
    All 13 projects & 9 Overleaf papers mapped to playable, in-key guitar frets
    (E minor / G major tuning) with Karplus-Strong synthesis & Spec Modal launch
    ========================================================================== */

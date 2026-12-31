@@ -1,6 +1,6 @@
-# kaushikb.com — Kaushik Balasundar
+# kaushikb.com | Kaushik Balasundar
 
-Minimalist personal website for Kaushik Balasundar — Robotics Systems Architect at Google (Intrinsic).
+Personal website for Kaushik Balasundar, Robotics Systems Architect at Google (Intrinsic).
 
 ## Highlights
 - **Systems Architecture Explorer**: Interactive 4-stage navigator mapping Requirements & Safety → Systems & Control → Simulation & Verification → Field & Fleet Scale across safety-critical surgical robotics, industrial physical AI, and robot fleets.

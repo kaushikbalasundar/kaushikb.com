@@ -1,5 +1,5 @@
 /* ==========================================================================
-   kaushikb.com — Warm Precision Theme + Refined Minimal Content
+   kaushikb.com | Warm Precision Theme + Refined Minimal Content
    ========================================================================== */
 
 *,
@@ -363,7 +363,7 @@ textarea {
 }
 
 /* --------------------------------------------------------------------------
-   Hero — Warm Precision Bench + Large Editorial Portrait
+   Hero: Warm Precision Bench + Large Editorial Portrait
    -------------------------------------------------------------------------- */
 .hero {
   padding: calc(var(--nav-height) + 52px) 0 68px;
@@ -552,6 +552,13 @@ textarea {
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+
+.affil-period {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 500;
+  color: var(--ink-muted);
 }
 
 /* --------------------------------------------------------------------------

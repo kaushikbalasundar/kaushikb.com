@@ -1,5 +1,5 @@
 /* ==========================================================================
-   kaushikb.com — Structured Content & Portfolio Data
+   kaushikb.com | Structured Content & Portfolio Data
    ========================================================================== */
 
 export const PROFILE = {
@@ -10,19 +10,19 @@ export const PROFILE = {
   linkedin: "https://www.linkedin.com/in/kaushik-balasundar/",
   twitter: "https://twitter.com/kaushik_5498",
   shortBio:
-    "Kaushik Balasundar is a robotics systems architect at Google (Intrinsic) focused on building systems that scale for safety-critical and physical AI applications. Previously, he worked on surgical robotics at Smith+Nephew and Noah Medical, fleet-scale modeling at Google X (Everyday Robots), and earned his M.S. in Robotic Systems Development from Carnegie Mellon University.",
+    "Kaushik Balasundar is a robotics systems architect focused on building systems that scale for safety-critical and physical AI applications. After earning his M.S. in Robotic Systems Development from Carnegie Mellon University and working on fleet-scale modeling at Google X (Everyday Robots), he built surgical robotics software at Smith+Nephew and Noah Medical, and now works on physical AI and simulation at Google (Intrinsic).",
   fullBio:
-    "Kaushik Balasundar is a robotics systems architect working at the intersection of safety-critical systems, control, simulation, and physical AI. At Google (Intrinsic), he builds industrial robotics software, digital twins, and simulation workflows—and was a core contributor to the global AI for Industry Challenge. Previously, he worked on safety-critical surgical robotics at Noah Medical and Smith+Nephew (leading a surgical autonomy team and co-inventing a US patent-pending bone-implant impingement visualization algorithm). Earlier, he scaled dynamic torque modeling across a mobile manipulator fleet at Google X (Everyday Robots) and completed his M.S. in Robotic Systems Development at Carnegie Mellon University. He also co-founded the Alphabot Robotics Community, hosting founder conversations and workshops for aspiring roboticists."
+    "Kaushik Balasundar is a robotics systems architect working at the intersection of safety-critical systems, control, simulation, and physical AI. Earlier in his career, he conducted robotics research at IISc Bengaluru and Dubai Future Labs, earned his M.S. in Robotic Systems Development at Carnegie Mellon University, and scaled dynamic torque modeling across a mobile manipulator fleet at Google X (Everyday Robots). He then focused on safety-critical surgical robotics at Smith+Nephew (leading a surgical autonomy team and co-inventing a US patent-pending bone-implant impingement visualization algorithm) and Noah Medical. Today at Google (Intrinsic), he builds industrial robotics software, digital twins, and simulation workflows, and was a core contributor to the global AI for Industry Challenge. He also co-founded the Alphabot Robotics Community, hosting founder conversations and workshops for aspiring roboticists."
 };
 
 export const AFFILIATIONS = [
-  { name: "Google (Intrinsic)", logo: "assets/images/logos/google_g.png", url: "https://www.intrinsic.ai/" },
-  { name: "Noah Medical", logo: "assets/images/logos/noah_medical.png", url: "https://www.noahmed.com/" },
-  { name: "Smith+Nephew Robotics", logo: "assets/images/logos/smith_nephew.png", url: "https://www.smith-nephew.com/" },
-  { name: "Google X (Everyday Robots)", logo: "assets/images/logos/google_x.png", url: "https://x.company/" },
-  { name: "Carnegie Mellon University", logo: "assets/images/logos/cmu.png", url: "https://www.ri.cmu.edu/" },
-  { name: "Dubai Future Labs", logo: "assets/images/logos/dubai_future.png", url: "https://www.dubaifuture.ae/dubai-future-labs/" },
-  { name: "IISc Bengaluru", logo: "assets/images/logos/iisc.png", url: "https://iisc.ac.in/" }
+  { name: "IISc Bengaluru", period: "2019-21", logo: "assets/images/logos/iisc.png", url: "https://iisc.ac.in/" },
+  { name: "Dubai Future Labs", period: "2021-22", logo: "assets/images/logos/dubai_future.png", url: "https://www.dubaifuture.ae/dubai-future-labs/" },
+  { name: "Carnegie Mellon University", period: "2021-23", logo: "assets/images/logos/cmu.png", url: "https://www.ri.cmu.edu/" },
+  { name: "Google X (Everyday Robots)", period: "2022", logo: "assets/images/logos/google_x.png", url: "https://x.company/" },
+  { name: "Smith+Nephew Robotics", period: "2023-25", logo: "assets/images/logos/smith_nephew.png", url: "https://www.smith-nephew.com/" },
+  { name: "Noah Medical", period: "2025-26", logo: "assets/images/logos/noah_medical.png", url: "https://www.noahmed.com/" },
+  { name: "Google (Intrinsic)", period: "2026-Present", logo: "assets/images/logos/google_g.png", url: "https://www.intrinsic.ai/" }
 ];
 
 /* Functional Interactive Systems Architecture Explorer */
@@ -32,7 +32,7 @@ export const ARCHITECTURE_STAGES = [
     num: "01",
     name: "Requirements & Safety",
     heading: "Start from hazards, clinical workflows, and operational constraints.",
-    desc: "Scaling real-world robotics begins long before writing a control loop—defining clear system requirements, fault boundaries, and human-in-the-loop safety envelopes that hold up under real uncertainty.",
+    desc: "Scaling real-world robotics begins long before writing a control loop, starting with clear system requirements, fault boundaries, and human-in-the-loop safety envelopes that hold up under real uncertainty.",
     principles: [
       "Derive measurable safety margins and failure recovery criteria from clinical or factory workflows.",
       "Design transparent human-robot interaction so operators retain trust and low cognitive load.",
@@ -128,7 +128,7 @@ export const ARCHITECTURE_STAGES = [
     num: "04",
     name: "Field & Fleet Scale",
     heading: "Close the loop across real operating rooms, factories, and fleets.",
-    desc: "A robotics architecture only proves itself when it scales beyond a single lab bench—maintaining accuracy, health diagnostics, and repeatability across real users and fleets.",
+    desc: "A robotics architecture only proves itself when it scales beyond a single lab bench, maintaining accuracy, health diagnostics, and repeatability across real users and fleets.",
     principles: [
       "Automate calibration and fleet health monitoring to catch hardware drift before performance degrades.",
       "Bridge simulation workflows smoothly onto physical workcells with minimal operator friction.",
@@ -157,16 +157,16 @@ export const ARCHITECTURE_STAGES = [
   }
 ];
 
-/* Balanced Core Pillars — Safety-Critical Highlight + Balanced AIC + Fleets */
+/* Balanced Core Pillars: Safety-Critical Highlight + Balanced AIC + Fleets */
 export const CORE_PILLARS = [
   {
     kicker: "Primary Focus",
     highlight: true,
     title: "Safety-Critical Surgical Robotics",
-    copy: "Designing and shipping robotics software where clinical safety and reliability come first. Across Smith+Nephew, Noah Medical, and Carnegie Mellon's ARTHuR capstone, I've architected surgical autonomy subsystems, deterministic state machines, intraoperative registration workflows, ergonomic continuum teleoperation, and a US patent-pending impingement visualization algorithm.",
+    copy: "Designing and shipping robotics software where clinical safety and reliability come first. Across Carnegie Mellon's ARTHuR capstone, Smith+Nephew, and Noah Medical, I have architected surgical autonomy subsystems, deterministic state machines, intraoperative registration workflows, ergonomic continuum teleoperation, and a US patent-pending impingement visualization algorithm.",
     image: "assets/images/papers/arthur_scene.webp",
-    imageCaption: "ARTHuR — Autonomous acetabular reaming surgical robotics architecture (CMU MRSD).",
-    meta: "Smith+Nephew · Noah Medical · CMU",
+    imageCaption: "ARTHuR: Autonomous acetabular reaming surgical robotics architecture (CMU MRSD).",
+    meta: "CMU · Smith+Nephew · Noah Medical",
     linkLabel: "View surgical projects →",
     linkAction: "surgical"
   },
@@ -174,9 +174,9 @@ export const CORE_PILLARS = [
     kicker: "Physical AI & Simulation",
     highlight: false,
     title: "AI for Industry Challenge",
-    copy: "At Google (Intrinsic), I work on industrial physical AI, physics simulation, and developer workflows—including serving as a core contributor to the global AI for Industry Challenge. My focus spans MuJoCo and Gazebo simulation parity, compliant cable manipulation, and Flowstate digital twins.",
+    copy: "At Google (Intrinsic), I work on industrial physical AI, physics simulation, and developer workflows, including serving as a core contributor to the global AI for Industry Challenge. My focus spans MuJoCo and Gazebo simulation parity, compliant cable manipulation, and Flowstate digital twins.",
     image: "assets/images/aic/aic_banner.webp",
-    imageCaption: "AI for Industry Challenge physical workcell — contact-rich fiber-optic cable assembly.",
+    imageCaption: "AI for Industry Challenge physical workcell for contact-rich fiber-optic cable assembly.",
     meta: "Google (Intrinsic) · Open Robotics",
     linkLabel: "AIC Toolkit ↗",
     externalUrl: "https://github.com/intrinsic-dev/aic"
@@ -185,10 +185,10 @@ export const CORE_PILLARS = [
     kicker: "Control & Scale",
     highlight: false,
     title: "Control Systems & Multi-Robot Autonomy",
-    copy: "Building practical control and autonomy layers that scale cleanly across real hardware—from dynamic torque identification and fleet health monitoring across mobile manipulators at Google X (Everyday Robots) to model-free control, visual SLAM, and multi-agent planning.",
+    copy: "Building practical control and autonomy layers that scale cleanly across real hardware, from model-free control, visual SLAM, and multi-agent planning across IISc and Dubai Future Labs to dynamic torque identification and fleet health monitoring across mobile manipulators at Google X (Everyday Robots).",
     image: "assets/images/papers/dynaorb.webp",
     imageCaption: "DynaORB-SLAM3 dynamic scene segmentation and keypoint filtering on TUM RGB-D.",
-    meta: "Google X (Everyday Robots) · DFL · IISc",
+    meta: "IISc · DFL · Google X (Everyday Robots)",
     linkLabel: "Explore papers & projects →",
     linkAction: "papers"
   }
@@ -241,7 +241,7 @@ export const PROJECTS = [
     image: "assets/images/papers/dynaorb.webp",
     extraImages: ["assets/images/papers/dynaorb_kitti.webp"],
     summary:
-      "Extended ORB-SLAM3 with Mask R-CNN segmentation, optical flow, and multi-view geometry filtering to reject dynamic obstacles—cutting absolute translation RMSE by 47.1% on TUM RGB-D with OAK-D stereo support.",
+      "Extended ORB-SLAM3 with Mask R-CNN segmentation, optical flow, and multi-view geometry filtering to reject dynamic obstacles, cutting absolute translation RMSE by 47.1% on TUM RGB-D with OAK-D stereo support.",
     authors: "Kaushik Balasundar, Mohith Sakthivel, Shivani Sivakumar",
     role: "CMU 16-833 Robot Localization & Mapping",
     highlights: [
@@ -439,7 +439,7 @@ export const PROJECTS = [
     image: "assets/images/projects/ocrtoc_scene.webp",
     extraImages: ["assets/images/projects/ocrtoc_diagram.webp", "assets/images/projects/haf_grasping.webp"],
     summary:
-      "Fault-tolerant table organization pipeline combining synthetic-trained segmentation, HAF grasping, and TRRT/IKFast planning—transferring from UR-5 simulation to real Yaskawa MotoMini hardware.",
+      "Fault-tolerant table organization pipeline combining synthetic-trained segmentation, HAF grasping, and TRRT/IKFast planning, transferring from UR-5 simulation to real Yaskawa MotoMini hardware.",
     authors: "Gaurav Sethia, Siddharth Ghodasara, Kaushik Balasundar, Jishnu Keshavan",
     role: "IISc Bengaluru",
     highlights: [
@@ -465,7 +465,7 @@ export const PROJECTS = [
     extraImages: [],
     youtubeId: "JxeCGW-0VvY",
     summary:
-      "Hydraulically actuated patient-lifting humanoid rated for 175 kg with safe-posture computer vision (97% accuracy) and voice control—Smart India Hackathon Hardware Finalist (Top 0.6%).",
+      "Hydraulically actuated patient-lifting humanoid rated for 175 kg with safe-posture computer vision (97% accuracy) and voice control. Smart India Hackathon Hardware Finalist (Top 0.6%).",
     authors: "Kaushik Balasundar, Aby Joe, Akash Nambiar & Team",
     role: "Systems, Controls & Mechanical Design",
     highlights: [
@@ -487,7 +487,7 @@ export const PROJECTS = [
     extraImages: [],
     youtubeId: "gu2gvptP4io",
     summary:
-      "Waterproof carangiform biomimetic robotic fish built from scratch—custom mechanical actuation, waterproofed hull, custom PCBs, RF controller, and servo caudal fin control loop.",
+      "Waterproof carangiform biomimetic robotic fish built from scratch, including custom mechanical actuation, waterproofed hull, custom PCBs, RF controller, and servo caudal fin control loop.",
     authors: "Kaushik Balasundar, Aby Joe",
     role: "Mechanical, PCB & Control Systems",
     highlights: [
@@ -561,7 +561,7 @@ export const TALK_TOPICS = [
     meta: "Technical Talk / Workshop · ROSCon, Simulation & Physical AI Events",
     audience: "Physical AI researchers, simulation engineers, and ROS 2 builders",
     abstract:
-      "Lessons from building simulation workflows, digital twins, and compliant manipulation stacks for the global AI for Industry Challenge—focusing on cross-simulator parity (MuJoCo and Gazebo), reproducible evaluation, and running external learned policies safely on real industrial workcells.",
+      "Lessons from building simulation workflows, digital twins, and compliant manipulation stacks for the global AI for Industry Challenge, focusing on cross-simulator parity (MuJoCo and Gazebo), reproducible evaluation, and running external learned policies safely on real industrial workcells.",
     takeaways: [
       "Why sim-to-sim parity accelerates contact-rich manipulation policy development.",
       "Structuring ROS 2 skills and digital twins for repeatable real-world deployment.",
@@ -620,7 +620,7 @@ export const PRESS_FEATURES = [
     outlet: "Google (Intrinsic)",
     kind: "Official Blog",
     year: "2026",
-    title: "Robotics is hard — it's much easier when 5,000 developers get involved",
+    title: "Robotics is hard, and it's much easier when 5,000 developers get involved",
     summary:
       "Highlights the global AI for Industry Challenge and the open-source simulation and Flowstate toolkit.",
     url: "https://www.intrinsic.ai/blog/posts/ai-for-industry-challenge"
@@ -629,7 +629,7 @@ export const PRESS_FEATURES = [
     outlet: "Open Robotics Discourse",
     kind: "Community Spotlight",
     year: "2026",
-    title: "AI for Industry Challenge — Official Competition Hub",
+    title: "AI for Industry Challenge: Official Competition Hub",
     summary:
       "Co-hosted by Intrinsic and Open Robotics for thousands of ROS 2 and simulation developers tackling dexterous cable assembly.",
     url: "https://discourse.openrobotics.org/c/competitions/ai-for-industry-challenge/129"
@@ -651,14 +651,14 @@ export const MEDIA_VIDEOS = [
   {
     group: "hosted",
     tag: "Hosted · Meet the Founders Ep. 03",
-    title: "How We Began ANSCER Robotics — with Ebin Sunny & Raghu V.",
+    title: "How We Began ANSCER Robotics (with Ebin Sunny & Raghu V.)",
     desc: "Hosted conversation with ANSCER Robotics co-founders on modular AMR architecture, scaling hardware startups, and robotics software stacks.",
     youtubeId: "I85afaVLVWM"
   },
   {
     group: "hosted",
     tag: "Hosted · Fireside Chat Ep. 04",
-    title: "How to Start a Robotics Company? — with Pranshu Tople (RigBetel Labs)",
+    title: "How to Start a Robotics Company? (with Pranshu Tople, RigBetel Labs)",
     desc: "Hosted fireside chat with RigBetel Labs co-founder Pranshu Tople covering student competitions, building early products, and launching a robotics startup.",
     youtubeId: "yOxmU3B71Cs"
   },
@@ -672,14 +672,14 @@ export const MEDIA_VIDEOS = [
   {
     group: "hosted",
     tag: "Hosted · Fireside Chat Ep. 01",
-    title: "Landing International Research Internships — with Sai Siddartha Maram",
+    title: "Landing International Research Internships (with Sai Siddartha Maram)",
     desc: "Hosted session exploring cold outreach, research lab fit, and funding for undergraduate robotics research internships.",
     youtubeId: "hI_ChqToP9w"
   },
   {
     group: "hosted",
     tag: "Co-Hosted · Fireside Chat Ep. 02",
-    title: "Academic vs. Industry Robotics Internships — with Vishwas N.S.",
+    title: "Academic vs. Industry Robotics Internships (with Vishwas N.S.)",
     desc: "Co-hosted Q&A comparing research lab experience (IISc, e-Yantra) with industry robotics engineering roles.",
     youtubeId: "263xZzY_MHU"
   },
@@ -701,21 +701,21 @@ export const MEDIA_VIDEOS = [
   {
     group: "featured",
     tag: "MOOC Lecture · Cisco ThingQbator",
-    title: "ROS Part 1 — Architecture & Communication Tools",
+    title: "ROS Part 1: Architecture & Communication Tools",
     desc: "Published ROS instructional lecture created for NASSCOM Foundation's Cisco ThingQbator platform.",
     youtubeId: "OQx2QaNU5bI"
   },
   {
     group: "featured",
     tag: "Capstone Feature · CMU MRSD",
-    title: "ARTHuR (Team C — Hipster): Autonomous Hip Replacement Reaming",
+    title: "ARTHuR (Team C, Hipster): Autonomous Hip Replacement Reaming",
     desc: "Carnegie Mellon Robotics Institute showcase of autonomous surgical reaming with live pelvis tracking.",
     youtubeId: "LRdVuEbDkSQ"
   },
   {
     group: "featured",
     tag: "Hardware Feature · BMSIT Media",
-    title: "Hydraulically Actuated Autonomous Nurse (HyAN) — SIH Finalist",
+    title: "Hydraulically Actuated Autonomous Nurse (HyAN), SIH Finalist",
     desc: "Institutional feature highlighting HyAN's hydraulic patient-lifting architecture for Smart India Hackathon.",
     youtubeId: "pqWX-DJ06Ls"
   }

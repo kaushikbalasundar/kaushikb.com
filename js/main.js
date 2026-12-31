@@ -1,5 +1,5 @@
 /* ==========================================================================
-   kaushikb.com — Interactive Controller (Warm Precision Theme)
+   kaushikb.com | Interactive Controller (Warm Precision Theme)
    ========================================================================== */
 
 import {
@@ -52,6 +52,7 @@ function renderAffiliations() {
       <a class="affil-pill" href="${a.url}" target="_blank" rel="noopener">
         <span class="affil-logo-wrap"><img src="${a.logo}" alt="${a.name} logo" loading="lazy" /></span>
         <span>${a.name}</span>
+        <span class="affil-period">${a.period}</span>
       </a>
     `
   ).join("");
