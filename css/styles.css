@@ -143,7 +143,7 @@ textarea {
 
 .led-dot.signal {
   background: var(--signal-bright);
-  box-shadow: 0 0 0 3px rgba(38, 194, 142, 0.24);
+  box-shadow: 0 0 0 3px rgba(255, 91, 46, 0.22);
 }
 
 .nav-links {
@@ -232,11 +232,11 @@ textarea {
 .btn-primary {
   background: var(--signal);
   color: #fff;
-  box-shadow: 0 2px 0 rgba(7, 56, 41, 0.45), 0 8px 18px -8px rgba(14, 107, 78, 0.52);
+  box-shadow: 0 2px 0 rgba(122, 31, 8, 0.42), 0 8px 18px -8px rgba(232, 76, 34, 0.55);
 }
 
 .btn-primary:hover {
-  background: #12805e;
+  background: var(--signal-bright);
 }
 
 .btn-dark {
@@ -294,8 +294,8 @@ textarea {
   background: var(--bg-console);
   color: var(--ink-on-dark);
   background-image:
-    radial-gradient(circle at 12% 14%, rgba(38, 194, 142, 0.13), transparent 44%),
-    radial-gradient(circle at 88% 85%, rgba(96, 165, 250, 0.11), transparent 44%),
+    radial-gradient(circle at 12% 14%, rgba(232, 76, 34, 0.13), transparent 42%),
+    radial-gradient(circle at 88% 85%, rgba(0, 155, 141, 0.11), transparent 44%),
     linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
   background-size: auto, auto, 32px 32px, 32px 32px;
@@ -321,7 +321,7 @@ textarea {
   padding: 4px 10px;
   border-radius: var(--radius-pill);
   background: var(--signal-soft);
-  border: 1px solid rgba(14, 107, 78, 0.25);
+  border: 1px solid rgba(232, 76, 34, 0.25);
   white-space: nowrap;
 }
 
@@ -330,8 +330,8 @@ textarea {
 }
 
 .section-dark .eyebrow-badge {
-  background: rgba(38, 194, 142, 0.14);
-  border-color: rgba(38, 194, 142, 0.32);
+  background: rgba(255, 91, 46, 0.14);
+  border-color: rgba(255, 91, 46, 0.3);
 }
 
 .section-header {
@@ -653,8 +653,8 @@ textarea {
 }
 
 .arch-node.active rect {
-  fill: rgba(38, 194, 142, 0.15);
-  stroke: #26c28e;
+  fill: rgba(232, 76, 34, 0.16);
+  stroke: #ff5b2e;
   stroke-width: 2;
 }
 
@@ -666,7 +666,7 @@ textarea {
 }
 
 .arch-node.active .node-num {
-  fill: #5eead4;
+  fill: #ff7a52;
 }
 
 .arch-node .node-label {
@@ -689,7 +689,7 @@ textarea {
 }
 
 .arch-flow-pulse {
-  stroke: #60a5fa;
+  stroke: #22d3be;
   stroke-width: 2;
   stroke-dasharray: 6 10;
   fill: none;
@@ -697,7 +697,7 @@ textarea {
 }
 
 .arch-feedback-line {
-  stroke: rgba(38, 194, 142, 0.48);
+  stroke: rgba(255, 91, 46, 0.45);
   stroke-width: 1.5;
   stroke-dasharray: 5 6;
   fill: none;
@@ -770,8 +770,8 @@ textarea {
 }
 
 .arch-map-card.highlighted {
-  border-color: rgba(96, 165, 250, 0.45);
-  background: rgba(96, 165, 250, 0.08);
+  border-color: rgba(34, 211, 190, 0.45);
+  background: rgba(34, 211, 190, 0.07);
 }
 
 .arch-map-domain {
@@ -822,8 +822,8 @@ textarea {
 }
 
 .pillar-card.primary-highlight {
-  border-color: rgba(38, 194, 142, 0.42);
-  background: linear-gradient(180deg, rgba(38, 194, 142, 0.09), var(--bg-console-elev) 42%);
+  border-color: rgba(255, 91, 46, 0.42);
+  background: linear-gradient(180deg, rgba(232, 76, 34, 0.08), var(--bg-console-elev) 40%);
 }
 
 .pillar-kicker {
@@ -1096,8 +1096,8 @@ textarea {
 
 .mini-btn.pdf {
   background: var(--signal-soft);
-  border-color: rgba(14, 107, 78, 0.3);
-  color: #0b573f;
+  border-color: rgba(232, 76, 34, 0.3);
+  color: #b83310;
 }
 
 .mini-btn.pdf:hover {
@@ -1107,8 +1107,8 @@ textarea {
 
 .mini-btn.video {
   background: var(--teal-soft);
-  border-color: rgba(36, 86, 212, 0.3);
-  color: #1d44a8;
+  border-color: rgba(0, 155, 141, 0.3);
+  color: #006b61;
 }
 
 .mini-btn.video:hover {
@@ -1454,6 +1454,105 @@ textarea {
 }
 
 /* --------------------------------------------------------------------------
+   Subtle Playful Guitar Fretboard Strip ("Off the Clock")
+   -------------------------------------------------------------------------- */
+.guitar-band {
+  padding: 34px 0 46px;
+  border-top: 1px solid var(--border-light);
+  background: rgba(236, 231, 220, 0.38);
+}
+
+.guitar-card {
+  border-radius: var(--radius-lg);
+  background: var(--bg-paper);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.guitar-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--border-light);
+  background: rgba(244, 241, 234, 0.72);
+}
+
+.guitar-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.guitar-pick-icon {
+  width: 15px;
+  height: 15px;
+  color: var(--signal);
+  flex-shrink: 0;
+}
+
+.guitar-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.chord-btn {
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: all 0.16s;
+}
+
+.chord-btn:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.chord-btn.active {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: #fff;
+}
+
+.guitar-stage {
+  position: relative;
+  background: linear-gradient(180deg, #1b1714 0%, #151210 100%);
+  cursor: pointer;
+}
+
+#guitar-canvas {
+  display: block;
+  width: 100%;
+  height: 148px;
+  touch-action: none;
+}
+
+.guitar-hint {
+  position: absolute;
+  right: 14px;
+  bottom: 8px;
+  pointer-events: none;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: rgba(244, 241, 234, 0.52);
+}
+
+/* --------------------------------------------------------------------------
    Footer
    -------------------------------------------------------------------------- */
 .site-footer {
@@ -1701,7 +1800,7 @@ dialog.cmd-dialog {
 
 .cmd-item:hover,
 .cmd-item.selected {
-  background: rgba(38, 194, 142, 0.18);
+  background: rgba(232, 76, 34, 0.18);
 }
 
 .cmd-item small {
@@ -1719,7 +1818,7 @@ dialog.cmd-dialog {
   border-radius: var(--radius-md);
   background: var(--bg-console);
   color: #fff;
-  border: 1px solid rgba(38, 194, 142, 0.45);
+  border: 1px solid rgba(34, 211, 190, 0.45);
   box-shadow: var(--shadow-lift);
   font-family: var(--font-mono);
   font-size: 0.76rem;

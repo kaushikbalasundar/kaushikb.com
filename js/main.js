@@ -12,6 +12,7 @@ import {
   PRESS_FEATURES,
   MEDIA_VIDEOS
 } from "./data.js";
+import { initGuitarStrings } from "./guitar-strings.js";
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -660,6 +661,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initProjectFilters();
   renderTalksSection();
   renderMediaSection();
+  initGuitarStrings();
   initCommandPalette();
   bindLightboxTriggers(document);
   initModals();

@@ -372,6 +372,35 @@
         </div>
       </div>
     </section>
+
+    <!-- ====================================================================
+         Subtle Playful Guitar Interlude ("Off the Clock")
+         ==================================================================== -->
+    <section class="guitar-band" aria-label="Interactive guitar strings">
+      <div class="container">
+        <div class="guitar-card reveal">
+          <div class="guitar-bar">
+            <div class="guitar-title">
+              <svg class="guitar-pick-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C7.4 2 4 4.7 4 8.5c0 4.9 5.5 11.4 7.3 13.1a1 1 0 0 0 1.4 0C14.5 19.9 20 13.4 20 8.5 20 4.7 16.6 2 12 2z" />
+              </svg>
+              <span>OFF THE CLOCK // SWIPE OR STRUM THE STRINGS</span>
+            </div>
+            <div class="guitar-controls">
+              <button type="button" class="chord-btn active" data-chord="em9">Em9</button>
+              <button type="button" class="chord-btn" data-chord="cmaj7">Cmaj7</button>
+              <button type="button" class="chord-btn" data-chord="dadd9">Dadd9</button>
+              <button type="button" class="chord-btn" data-chord="open">Open E</button>
+              <button type="button" class="chord-btn active" id="guitar-mute-btn">Sound: On</button>
+            </div>
+          </div>
+          <div class="guitar-stage">
+            <canvas id="guitar-canvas"></canvas>
+            <div class="guitar-hint">Hover across strings or click a chord to strum</div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- ======================================================================
@@ -383,7 +412,7 @@
         <div>
           <h2 class="footer-heading">Always happy to talk <span class="serif-italic" style="color:var(--signal-bright);">robotics.</span></h2>
           <p class="footer-sub">
-            Safety-critical systems, surgical robotics, physical AI simulation, or open robotics communities—feel free to say hello.
+            Safety-critical systems, surgical robotics, physical AI simulation, or open robotics communities—and when I'm off the clock, probably picking up a guitar.
           </p>
         </div>
 
