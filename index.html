@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kaushik Balasundar — Robotics Software Engineer · Physical AI, Simulation &amp; Control</title>
+  <meta
+    name="description"
+    content="Kaushik Balasundar is a Robotics Software Engineer at Intrinsic (Google), core contributor to the AI for Industry Challenge, and CMU MRSD alum specializing in physical AI, admittance control, MuJoCo/Gazebo simulation, and ROS 2."
+  />
+  <meta property="og:title" content="Kaushik Balasundar — Robotics Software Engineer · Physical AI, Simulation &amp; Control" />
+  <meta
+    property="og:description"
+    content="Interactive robotics workbench, AI for Industry Challenge (AIC) engineering highlights, CMU graduate papers, and speaking &amp; community hub."
+  />
+  <meta property="og:site_name" content="Kaushik Balasundar — Robotics, Simulation &amp; Physical AI" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kaushikb.com" />
+  <meta property="og:image" content="https://kaushikb.com/assets/images/aic/aic_banner.webp" />
+  <meta name="theme-color" content="#11151b" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- ======================================================================
+       Fixed Instrument Top Bar
+       ====================================================================== -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top" aria-label="Kaushik Balasundar home">
+        <span class="brand-mark">KB // 01</span>
+        <span class="brand-frame">
+          <span class="led-dot" aria-hidden="true"></span>
+          <span id="tf-frame-label">TF: /base_link</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#aic">AIC</a>
+        <a href="#trajectory">Trajectory</a>
+        <a href="#projects">Projects &amp; Papers</a>
+        <a href="#speaking">Speaking</a>
+        <a href="#notes">Notes</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="cmd-btn" id="open-cmd-btn" aria-label="Open command palette">
+          <span>ros2</span>
+          <kbd>⌘K</kbd>
+        </button>
+        <a class="btn btn-primary btn-sm" href="#speaking">Invite to Speak</a>
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobile-menu-btn"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+    <a href="#aic">AI for Industry Challenge (AIC)</a>
+    <a href="#trajectory">Career Trajectory</a>
+    <a href="#projects">Projects &amp; Overleaf Papers</a>
+    <a href="#speaking">Speaking &amp; Community</a>
+    <a href="#notes">Field Notes</a>
+  </nav>
+
+  <main id="top">
+    <!-- ====================================================================
+         Section 1: HERO — "THE CONTROL BENCH"
+         ==================================================================== -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <!-- Left Column: Identity, Positioning & Speaking CTAs -->
+          <div>
+            <div class="hero-status">
+              <span class="led-dot signal" aria-hidden="true"></span>
+              <span>INTRINSIC (GOOGLE) · BAY AREA · OPEN FOR TALKS &amp; PODCASTS</span>
+            </div>
+
+            <h1 class="hero-title">
+              Making robots handle <span class="serif-italic">messy real-world contact.</span>
+            </h1>
+
+            <p class="hero-bio">
+              I build the <strong>admittance controllers, physics simulations, and ROS 2 systems</strong> that bridge simulation to physical hardware—from surgical operating rooms to industrial manufacturing floors.
+            </p>
+
+            <div class="hero-identity-card">
+              <div class="portrait-frame">
+                <img src="assets/images/profile/headshot_cutout.png" alt="Kaushik Balasundar portrait" />
+                <div class="tf-badge" aria-hidden="true">
+                  <span class="tf-x">X</span><span class="tf-y">Y</span><span class="tf-z">Z</span>
+                </div>
+              </div>
+              <div class="identity-meta">
+                <div class="identity-name">
+                  <span>Kaushik Balasundar</span>
+                  <span class="tag-chip">He/Him</span>
+                </div>
+                <div class="identity-role">Robotics Software Engineer @ Intrinsic (Google)</div>
+                <div class="identity-prev">Prev: Noah Medical · Smith+Nephew · Everyday Robots (X) · CMU MRSD</div>
+              </div>
+            </div>
+
+            <div class="hero-cta-row">
+              <a class="btn btn-primary" href="#speaking">Invite Me to Speak →</a>
+              <a class="btn btn-dark" href="#aic">Explore AIC Workcell</a>
+              <a class="btn btn-outline" href="#projects">Papers &amp; Projects (9 PDFs)</a>
+            </div>
+
+            <div class="hero-socials">
+              <a class="social-pill" href="https://github.com/kaushikbalasundar" target="_blank" rel="noopener">↗ GitHub</a>
+              <a class="social-pill" href="https://www.linkedin.com/in/kaushik-balasundar/" target="_blank" rel="noopener">↗ LinkedIn</a>
+              <a class="social-pill" href="https://twitter.com/kaushik_5498" target="_blank" rel="noopener">↗ X / Twitter</a>
+              <a class="social-pill" href="mailto:kaushik5498@gmail.com">✉ kaushik5498@gmail.com</a>
+            </div>
+          </div>
+
+          <!-- Right Column: Live Interactive Admittance Cable-Insertion Sandbox -->
+          <div class="bench-console" aria-label="Interactive Admittance Control Cable-Insertion Sandbox">
+            <div class="console-header">
+              <div class="console-title">
+                <span class="led-dot" aria-hidden="true"></span>
+                <span>BENCH-01 // ADMITTANCE CABLE SANDBOX</span>
+              </div>
+              <div class="console-badges">
+                <span class="console-tag live">LIVE 60 FPS</span>
+              </div>
+            </div>
+
+            <div class="sim-stage-wrap">
+              <canvas id="admittance-canvas"></canvas>
+              <div class="sim-hud-bar">
+                <div class="sim-hint">Drag reticle into SC_PORT_01</div>
+                <div class="sim-lock-pill" id="sim-lock-pill">ADMITTANCE READY</div>
+              </div>
+            </div>
+
+            <div class="console-telemetry">
+              <canvas id="scope-canvas"></canvas>
+              <div class="telemetry-readouts">
+                <div class="t-cell"><span class="t-k">q₁</span><span class="t-v" id="ro-q1">-40°</span></div>
+                <div class="t-cell"><span class="t-k">q₂</span><span class="t-v" id="ro-q2">68°</span></div>
+                <div class="t-cell"><span class="t-k">‖F‖</span><span class="t-v" id="ro-force">0.0 N</span></div>
+                <div class="t-cell"><span class="t-k">Δe</span><span class="t-v" id="ro-err">24.0 mm</span></div>
+              </div>
+            </div>
+
+            <div class="console-controls">
+              <div class="control-row">
+                <div class="seg-group" role="group" aria-label="Controller Mode">
+                  <button type="button" class="seg-btn active" data-sim-mode="admittance">ADMITTANCE</button>
+                  <button type="button" class="seg-btn" data-sim-mode="stiff">STIFF PD</button>
+                </div>
+
+                <div class="seg-group" role="group" aria-label="Simulator Parity Skin">
+                  <button type="button" class="seg-btn teal active" data-sim-skin="mujoco">MuJoCo</button>
+                  <button type="button" class="seg-btn teal" data-sim-skin="gazebo">Gazebo</button>
+                </div>
+
+                <div class="sim-action-btns">
+                  <button type="button" class="sim-action-btn primary" id="sim-auto-btn">▶ Auto-Insert</button>
+                  <button type="button" class="sim-action-btn" id="sim-reset-btn">Reset</button>
+                </div>
+              </div>
+
+              <div class="slider-grid">
+                <label class="slider-field">
+                  <span class="slider-head"><span>Virtual Stiffness (Kₚ)</span><strong id="kp-val">180 N/m</strong></span>
+                  <input type="range" id="kp-slider" min="60" max="420" value="180" />
+                </label>
+                <label class="slider-field">
+                  <span class="slider-head"><span>Virtual Damping (B_d)</span><strong id="bd-val">26 Ns/m</strong></span>
+                  <input type="range" id="bd-slider" min="10" max="60" value="26" />
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- High-Signal Impact Metrics Strip -->
+        <div class="hero-metrics-bar reveal">
+          <div class="metric-chip">
+            <div class="metric-value">5,000+</div>
+            <div class="metric-label">Developers on Intrinsic's AI for Industry Challenge (28 PRs merged)</div>
+          </div>
+          <div class="metric-chip teal">
+            <div class="metric-value">-30% TLX</div>
+            <div class="metric-label">Surgeon workload reduction via redesigned continuum teleoperation</div>
+          </div>
+          <div class="metric-chip cobalt">
+            <div class="metric-value">70+ Fleet</div>
+            <div class="metric-label">Robots calibrated 33% faster (+42% torque accuracy) at Everyday Robots</div>
+          </div>
+          <div class="metric-chip amber">
+            <div class="metric-value">10,000+</div>
+            <div class="metric-label">Students trained in ROS, vision &amp; robotics workshops across India</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Section 2: AI FOR INDUSTRY CHALLENGE (AIC) FLAGSHIP SPOTLIGHT
+         ==================================================================== -->
+    <section id="aic" class="section section-dark">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-badge">CORE CONTRIBUTOR · 2026</span>
+              <span>INTRINSIC (GOOGLE) &amp; OPEN ROBOTICS</span>
+            </div>
+            <h2 class="section-title">AI for Industry Challenge <span class="serif-italic" style="color:var(--signal-bright);">(AIC)</span></h2>
+            <p class="section-lead">
+              An open global physical AI competition tackling dexterous fiber-optic cable management and connector insertion—bridging open-source simulation (MuJoCo, Gazebo, Isaac Lab) directly onto physical UR5e workcells at Intrinsic HQ.
+            </p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <a class="btn btn-primary" href="https://github.com/intrinsic-dev/aic" target="_blank" rel="noopener">↗ intrinsic-dev/aic</a>
+            <a class="btn btn-ghost-dark" href="https://www.intrinsic.ai/events/ai-for-industry-challenge" target="_blank" rel="noopener">Challenge Portal</a>
+          </div>
+        </div>
+
+        <div class="aic-stats-strip reveal">
+          <div class="aic-stat">
+            <div class="aic-stat-val">5,000<span>+</span></div>
+            <div class="aic-stat-lbl">Registered Developers</div>
+          </div>
+          <div class="aic-stat">
+            <div class="aic-stat-val">160</div>
+            <div class="aic-stat-lbl">Competing Teams · 115 Countries</div>
+          </div>
+          <div class="aic-stat">
+            <div class="aic-stat-val">$180<span>K</span></div>
+            <div class="aic-stat-lbl">Global Prize Pool</div>
+          </div>
+          <div class="aic-stat">
+            <div class="aic-stat-val">28</div>
+            <div class="aic-stat-lbl">PRs Shipped by Kaushik</div>
+          </div>
+          <div class="aic-stat">
+            <div class="aic-stat-val">500 <span>Hz</span></div>
+            <div class="aic-stat-lbl">MuJoCo &amp; Gazebo Admittance</div>
+          </div>
+        </div>
+
+        <!-- Interactive Workcell Photo + Summary Card -->
+        <div class="aic-hero-grid reveal">
+          <div class="aic-visual-stage">
+            <img
+              src="assets/images/aic/aic_banner.webp"
+              alt="AI for Industry Challenge physical UR5e workcell inserting orange fiber-optic cable"
+              data-lightbox="assets/images/aic/aic_banner.webp"
+              data-caption="AI for Industry Challenge — UR5e + Robotiq Hand-E + Axia80-M20 F/T sensor inserting SC fiber-optic connectors into the modular server taskboard."
+            />
+            <div id="aic-pins"></div>
+            <div class="aic-pin-caption" id="aic-pin-caption"></div>
+          </div>
+
+          <div class="aic-summary-card">
+            <div>
+              <div class="mono" style="font-size:0.72rem;color:var(--teal-bright);margin-bottom:8px;">MY CORE OWNERSHIP</div>
+              <h3>Sim-to-Sim Parity, MuJoCo Admittance &amp; Hardware-Faithful Twins</h3>
+              <p>
+                Real-world cable insertion breaks brittle position-only policies. I focused on making the open-source simulation and evaluation stack physically faithful, compliant, and reproducible from qualification all the way to the Phase 2 hardware finals.
+              </p>
+              <ul class="aic-bullet-list">
+                <li><strong>MuJoCo Admittance Control:</strong> Integrated <code>aic_controller</code> into MuJoCo and restored SC plug-to-port contact collisions.</li>
+                <li><strong>Automated SDF → MJCF Pipeline:</strong> Kept Gazebo and MuJoCo workcells, wrist flanges, and cable models automatically synchronized.</li>
+                <li><strong>Flowstate &amp; ROS 2 Skills:</strong> Built lifecycle node transitions, taskboard state queries, and sideloaded participant policy execution skills.</li>
+                <li><strong>Upstream Gazebo Fixes:</strong> Fixed nested collision mesh removal in <code>gz-physics</code> and exposed FT sensor tool transforms in <code>intrinsic-ai/sdk-ros</code>.</li>
+              </ul>
+            </div>
+
+            <div class="aic-mini-gallery">
+              <button
+                type="button"
+                class="aic-mini-thumb"
+                data-lightbox="assets/images/aic/aic_overview.webp"
+                data-caption="AIC Three-Phase Progression: Qualification (Gazebo) → Phase 1 (Flowstate Sim) → Phase 2 (Physical Workcell at Intrinsic HQ)."
+              >
+                <img src="assets/images/aic/aic_overview.webp" alt="AIC three-phase roadmap" loading="lazy" />
+                <span>3-Phase Roadmap ↗</span>
+              </button>
+              <button
+                type="button"
+                class="aic-mini-thumb"
+                data-lightbox="assets/images/aic/aic_competition_components.webp"
+                data-caption="AIC Toolkit Architecture: Evaluator Container &amp; Participant ROS 2 Policy Node communicating over Zenoh."
+              >
+                <img src="assets/images/aic/aic_competition_components.webp" alt="AIC architecture diagram" loading="lazy" />
+                <span>ROS 2 + Zenoh Split ↗</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive 5-Stage Engineering Pipeline Explorer -->
+        <div class="aic-pipeline reveal">
+          <div class="aic-pipeline-tabs" id="aic-pipeline-tabs" role="tablist" aria-label="AIC engineering contributions"></div>
+          <div class="aic-pipeline-body" id="aic-pipeline-body"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Section 3: CAPABILITIES & CAREER TRAJECTORY
+         ==================================================================== -->
+    <section id="trajectory" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-badge">FIELD LOG</span>
+              <span>SURGICAL · FLEET · INDUSTRIAL PHYSICAL AI</span>
+            </div>
+            <h2 class="section-title">From operating rooms to <span class="serif-italic">factory floors.</span></h2>
+            <p class="section-lead">
+              A multidisciplinary robotics career spanning mechanical engineering roots, CMU MRSD graduate research, safety-critical surgical autonomy, 70+ robot fleet calibration, and open-source physical AI tooling.
+            </p>
+          </div>
+        </div>
+
+        <div class="capability-grid reveal" id="capability-grid"></div>
+
+        <div class="timeline-shell reveal">
+          <div class="timeline-list" id="timeline-list" role="tablist" aria-label="Career roles"></div>
+          <div class="timeline-detail" id="timeline-detail" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Section 4: PROJECTS & OVERLEAF PAPERS LAB
+         ==================================================================== -->
+    <section id="projects" class="section" style="padding-top:32px;">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-badge">LAB ARCHIVE</span>
+              <span>ALL CMU FINAL COURSE PROJECTS · RESEARCH PAPERS · HARDWARE</span>
+            </div>
+            <h2 class="section-title">Projects &amp; <span class="serif-italic">Exported Papers</span></h2>
+            <p class="section-lead">
+              Every CMU graduate final course project, MRSD capstone report, and research manuscript exported directly from Overleaf—alongside real-world hospital, quadruped, and competition hardware builds. Click any card to inspect figures, videos, and BibTeX.
+            </p>
+          </div>
+          <div class="mono" id="project-count" style="font-size:0.78rem;color:var(--ink-muted);"></div>
+        </div>
+
+        <div class="filter-toolbar reveal">
+          <div class="filter-pills" role="group" aria-label="Filter projects by domain">
+            <button type="button" class="filter-pill active" data-filter="all">All Works</button>
+            <button type="button" class="filter-pill" data-filter="course">CMU Final Course Projects (6)</button>
+            <button type="button" class="filter-pill" data-filter="papers">Papers &amp; Reports (9)</button>
+            <button type="button" class="filter-pill" data-filter="control">Control &amp; Manipulation</button>
+            <button type="button" class="filter-pill" data-filter="vision">3D Vision &amp; SLAM</button>
+            <button type="button" class="filter-pill" data-filter="planning">Planning &amp; Swarms</button>
+            <button type="button" class="filter-pill" data-filter="surgical">Surgical &amp; Hardware</button>
+          </div>
+
+          <button type="button" class="pdf-toggle" id="pdf-only-toggle" aria-pressed="false">
+            <span>📄 Exported PDFs Only (9)</span>
+          </button>
+        </div>
+
+        <div class="projects-grid reveal" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Section 5: SPEAKING, WORKSHOPS & ROBOTICS COMMUNITY
+         ==================================================================== -->
+    <section id="speaking" class="section" style="background:rgba(236, 231, 220, 0.55);border-top:1px solid var(--border-light);border-bottom:1px solid var(--border-light);">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-badge">SPEAKING &amp; COMMUNITY</span>
+              <span>CONFERENCES · PODCASTS · WORKSHOPS · OPEN SOURCE</span>
+            </div>
+            <h2 class="section-title">Let's talk <span class="serif-italic">robotics on stage.</span></h2>
+            <p class="section-lead">
+              I love sharing candid engineering lessons with the robotics community—from MuJoCo/Gazebo sim-to-sim parity and compliant force control to building open-source benchmarks and mentoring new roboticists. Pick a talk below or send a custom invite.
+            </p>
+          </div>
+        </div>
+
+        <!-- Talk Topic Selector + Interactive Invite Composer & Speaker Kit -->
+        <div class="speaking-grid reveal">
+          <div class="talk-menu-card">
+            <div class="mono" style="font-size:0.73rem;font-weight:700;color:var(--signal);margin-bottom:12px;">
+              READY-TO-BOOK TALK TOPICS (SELECT TO INSPECT)
+            </div>
+            <div class="talk-tabs" id="talk-tabs"></div>
+            <div class="talk-detail-panel" id="talk-detail-panel"></div>
+          </div>
+
+          <div class="invite-composer-card">
+            <div class="mono" style="font-size:0.73rem;font-weight:700;color:var(--teal);margin-bottom:12px;">
+              INVITE COMPOSER · DIRECT TO KAUSHIK
+            </div>
+            <form class="composer-form" onsubmit="return false;">
+              <div>
+                <label class="form-label" for="invite-event">Event Format</label>
+                <select class="form-select" id="invite-event">
+                  <option value="Conference Technical Talk">Conference Technical Talk (ROSCon / ICRA / IROS / Meetup)</option>
+                  <option value="Robotics Podcast Guest">Robotics Podcast / Fireside Chat</option>
+                  <option value="University Robotics Seminar">University Robotics Seminar / Guest Lecture</option>
+                  <option value="Hands-On Workshop / Panel">Hands-On Simulation / ROS 2 Workshop or Panel</option>
+                  <option value="Open-Source Collaboration">Open-Source Collaboration / Community Event</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="form-label" for="invite-topic">Topic</label>
+                <select class="form-select" id="invite-topic"></select>
+              </div>
+
+              <div>
+                <label class="form-label" for="invite-org">Event / Podcast / University Name</label>
+                <input class="form-input" id="invite-org" type="text" placeholder="e.g., ROSCon, Bay Area Robotics Meetup, CMU..." />
+              </div>
+
+              <div>
+                <label class="form-label" for="invite-draft">Auto-Drafted Note</label>
+                <textarea class="form-textarea" id="invite-draft"></textarea>
+              </div>
+
+              <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                <a class="btn btn-primary btn-sm" id="invite-mailto" href="mailto:kaushik5498@gmail.com">✉ Open in Email</a>
+                <button type="button" class="btn btn-outline btn-sm" id="invite-copy">Copy Draft</button>
+              </div>
+            </form>
+
+            <div class="speaker-kit-box">
+              <div class="mono" style="font-size:0.71rem;font-weight:700;color:var(--ink-secondary);">
+                ONE-CLICK ORGANIZER SPEAKER KIT
+              </div>
+              <div class="speaker-kit-actions">
+                <button type="button" class="mini-btn" id="copy-short-bio">Copy 65-Word Bio</button>
+                <button type="button" class="mini-btn" id="copy-full-bio">Copy Full Bio</button>
+                <a class="mini-btn" href="assets/images/profile/kaushik-headshot.jpg" download="Kaushik_Balasundar_Headshot.jpg">↓ Headshot JPG</a>
+                <a class="mini-btn" href="assets/images/profile/cmu_portrait.webp" download="Kaushik_Balasundar_Portrait.webp">↓ Action Portrait</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Past Talks, Podcasts & Workshops -->
+        <div class="reveal" style="margin-bottom:36px;">
+          <div class="mono" style="font-size:0.75rem;font-weight:700;color:var(--ink-secondary);margin-bottom:14px;">
+            PAST PODCASTS, FIRESIDE CHATS &amp; ROS WORKSHOPS (CLICK TO WATCH INLINE)
+          </div>
+          <div class="media-grid" id="media-grid"></div>
+        </div>
+
+        <!-- Honors & Recognition -->
+        <div class="reveal">
+          <div class="mono" style="font-size:0.75rem;font-weight:700;color:var(--ink-secondary);margin-bottom:14px;">
+            HONORS, PATENTS &amp; COMPETITION MILESTONES
+          </div>
+          <div class="honors-grid" id="honors-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Section 6: TECHNICAL FIELD NOTES
+         ==================================================================== -->
+    <section id="notes" class="section" style="padding:64px 0 80px;">
+      <div class="container">
+        <div class="section-header reveal" style="margin-bottom:26px;">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-badge">TECHNICAL WRITING</span>
+              <span>DEEP LEARNING · RL · PERCEPTION EXPLAINERS</span>
+            </div>
+            <h2 class="section-title" style="font-size:clamp(1.6rem, 2.8vw, 2.2rem);">Field Notes &amp; Primers</h2>
+          </div>
+        </div>
+        <div class="notes-grid reveal" id="notes-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       Footer
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <div class="eyebrow" style="margin-bottom:10px;">
+            <span class="eyebrow-badge">OPEN FREQUENCY</span>
+            <span>BAY AREA &amp; GLOBAL ROBOTICS COMMUNITY</span>
+          </div>
+          <h2 class="footer-heading">Building physical AI or hosting a robotics talk? <span class="serif-italic" style="color:var(--signal-bright);">Let's connect.</span></h2>
+          <p class="footer-sub">
+            Always happy to speak at conferences, join robotics podcasts, collaborate on open-source simulation &amp; ROS 2 tooling, or chat manipulation and controls.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <a class="btn btn-primary" href="mailto:kaushik5498@gmail.com">✉ kaushik5498@gmail.com</a>
+          <a class="btn btn-ghost-dark" href="https://github.com/kaushikbalasundar" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-ghost-dark" href="https://www.linkedin.com/in/kaushik-balasundar/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn btn-ghost-dark" href="https://twitter.com/kaushik_5498" target="_blank" rel="noopener">X</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Kaushik Balasundar · Robotics Software, Simulation &amp; Control</span>
+        <button type="button" class="sim-action-btn" id="footer-cmd-btn">Open ROS 2 Command Palette (⌘K)</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       Modals: Project Spec Drawer, Video Player, Image Lightbox, Command Palette
+       ====================================================================== -->
+  <dialog class="modal-dialog" id="spec-modal" aria-labelledby="spec-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="mono" id="spec-modal-sub" style="font-size:0.72rem;color:var(--signal);font-weight:700;"></div>
+          <h3 id="spec-modal-title" style="margin:4px 0 0;font-size:1.25rem;line-height:1.25;"></h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close">×</button>
+      </div>
+      <div class="modal-body" id="spec-modal-body"></div>
+    </div>
+  </dialog>
+
+  <dialog class="modal-dialog" id="video-modal" aria-labelledby="video-modal-title">
+    <div class="modal-card dark">
+      <div class="modal-head">
+        <h3 id="video-modal-title" style="margin:0;font-size:1.05rem;">Video</h3>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close">×</button>
+      </div>
+      <div class="modal-body" id="video-modal-frame"></div>
+    </div>
+  </dialog>
+
+  <dialog class="modal-dialog" id="lightbox-modal" aria-label="Image viewer">
+    <div class="modal-card dark">
+      <div class="modal-head">
+        <span class="mono" id="lightbox-caption" style="font-size:0.76rem;color:var(--ink-on-dark-muted);"></span>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close">×</button>
+      </div>
+      <div class="modal-body" style="padding:14px;background:#090c10;text-align:center;">
+        <img id="lightbox-img" src="" alt="" style="max-height:74vh;margin:0 auto;border-radius:8px;" />
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="modal-dialog cmd-dialog" id="cmd-modal" aria-label="ROS 2 Command Palette">
+    <div class="modal-card dark">
+      <div class="cmd-input-wrap">
+        <span>$ ros2</span>
+        <input type="text" class="cmd-input" id="cmd-input" placeholder="Search papers, talks, AIC, or actions..." autocomplete="off" />
+        <button type="button" class="modal-close" data-close-modal aria-label="Close" style="width:28px;height:28px;font-size:0.95rem;">×</button>
+      </div>
+      <ul class="cmd-list" id="cmd-list"></ul>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
