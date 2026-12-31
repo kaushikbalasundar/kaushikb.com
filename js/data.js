@@ -173,7 +173,7 @@ export const CORE_PILLARS = [
   {
     kicker: "Physical AI & Simulation",
     highlight: false,
-    title: "AI for Industry Challenge & Digital Twins",
+    title: "AI for Industry Challenge",
     copy: "At Google (Intrinsic), I work on industrial physical AI, physics simulation, and developer workflows—including serving as a core contributor to the global AI for Industry Challenge. My focus spans MuJoCo and Gazebo simulation parity, compliant cable manipulation, and Flowstate digital twins.",
     image: "assets/images/aic/aic_banner.webp",
     imageCaption: "AI for Industry Challenge physical workcell — contact-rich fiber-optic cable assembly.",
