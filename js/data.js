@@ -62,8 +62,44 @@ export const CORE_PILLARS = [
   }
 ];
 
-/* Complete Projects & Exported Overleaf Papers (Most Recent First: 2023 -> 2020) */
+/* Complete Projects & Exported Overleaf Papers (Most Recent First: 2026 -> 2020) */
 export const PROJECTS = [
+  {
+    id: "magicreach",
+    title: "MagicReach: 3D Robotic Workspace Analyzer & ROS 2 Studio",
+    venue: "Open Source · C++20 & ROS 2 Lyrical",
+    year: "2026",
+    categories: ["surgical", "control", "vision"],
+    hasPdf: false,
+    pdfUrl: "",
+    pdfLabel: "",
+    image: "assets/images/magicreach/base_placement_irm.webp",
+    extraImages: [
+      "assets/images/magicreach/so3_cuboid.webp",
+      "assets/images/magicreach/slice_singularities.webp",
+      "assets/images/magicreach/studio_overview.webp",
+      "assets/images/magicreach/kuka_med_solved.webp"
+    ],
+    summary:
+      "C++20 workspace analysis engine (Pinocchio, TRAC-IK, Coal), ROS 2 Lyrical node over Zenoh, CLI, and interactive 3D studio for evaluating feasible reach, singularities, signed collision clearance, SO(3) usable volumes, and RM4D base placement across 12 industrial, medical, and hobbyist arms.",
+    authors: "Kaushik Balasundar",
+    role: "Creator & Systems Architect",
+    highlights: [
+      "Separates raw datasheet reach from true feasible workspace by enforcing approach cones, continuous Tool-Z spin, rated payload gravity torque, velocity polytopes, signed Coal clearance margins, 6-DOF SVD singularity checks, and 1-Branch joint continuity.",
+      "Computes RM4D Inverse Reachability Maps (IRM) for base placement, workpiece surface reachability on custom STL/OBJ meshes, and largest arbitrarily oriented SO(3) spheres, ellipsoids, cylinders, and cuboids.",
+      "Built as a unified Pixi + ROS 2 Lyrical workspace with live RViz2 sync over rmw_zenoh_cpp, a Next.js 15 3D studio, and a JSON CLI manifest designed for both engineers and AI agents."
+    ],
+    links: [
+      { label: "GitHub Repo", url: "https://github.com/kaushikbalasundar/magicreach" },
+      { label: "Read Essay: Why Kinematic Analysis Matters", url: "blog/why-kinematic-analysis-matters.html", internal: true }
+    ],
+    bibtex: `@software{balasundar2026magicreach,
+  title={MagicReach: C++20 Robotic Workspace Analyzer and ROS 2 3D Reachability Studio},
+  author={Balasundar, Kaushik},
+  year={2026},
+  url={https://github.com/kaushikbalasundar/magicreach}
+}`
+  },
   {
     id: "dynaorb-slam3",
     title: "DynaORB-SLAM3: Robust Visual SLAM in Dynamic Environments",
@@ -586,5 +622,21 @@ export const MEDIA_VIDEOS = [
     title: "Hydraulically Actuated Autonomous Nurse (HyAN), SIH Finalist",
     desc: "Institutional feature highlighting HyAN's hydraulic patient-lifting architecture for Smart India Hackathon.",
     youtubeId: "pqWX-DJ06Ls"
+  }
+];
+
+/* Technical Writing & Engineering Notes (Most Recent First) */
+export const BLOG_POSTS = [
+  {
+    slug: "why-kinematic-analysis-matters",
+    url: "blog/why-kinematic-analysis-matters.html",
+    date: "Jan 2027",
+    readTime: "7 min read",
+    tags: ["Kinematics", "Systems Architecture", "MagicReach"],
+    title: "Why Kinematic Analysis Comes Before You Bolt Down the Robot",
+    summary:
+      "Spec sheets sell maximum reach. Real deployments fail inside the gap between where an arm can barely touch and where it can actually work with margin. Notes from surgical and industrial cells, and why I built MagicReach.",
+    image: "assets/images/magicreach/slice_singularities.webp",
+    imageAlt: "MagicReach cross-section slice showing feasible workspace and SVD singularity markers"
   }
 ];

@@ -29,6 +29,7 @@ export const PROJECT_FRETS = [
   // Row 2 (G3): Planning & Multi-Agent
   { projectId: "temporal-mg-tapf", row: 2, fret: 2, short: "MG-TAPF", noteName: "A3" },
   { projectId: "ackermann-coverage", row: 2, fret: 4, short: "Coverage", noteName: "B3" },
+  { projectId: "magicreach", row: 2, fret: 7, short: "MagicReach", noteName: "D4" },
   // Row 3 (D3): Manipulation & Grasping
   { projectId: "pushing-grasping-drl", row: 3, fret: 2, short: "Push-Grasp", noteName: "E3" },
   { projectId: "pose-aware-grasping", row: 3, fret: 5, short: "SE(3) NDF", noteName: "G3" },

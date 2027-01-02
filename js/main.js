@@ -7,6 +7,7 @@ import {
   AFFILIATIONS,
   CORE_PILLARS,
   PROJECTS,
+  BLOG_POSTS,
   TALK_TOPICS,
   PRESS_FEATURES,
   MEDIA_VIDEOS
@@ -228,8 +229,10 @@ function openProjectModal(id) {
           : ""
       }
       ${(proj.links || [])
-        .map(
-          (l) => `<a class="btn btn-outline btn-sm" href="${l.url}" target="_blank" rel="noopener">↗ ${l.label}</a>`
+        .map((l) =>
+          l.internal
+            ? `<a class="btn btn-dark btn-sm" href="${l.url}">${l.label} →</a>`
+            : `<a class="btn btn-outline btn-sm" href="${l.url}" target="_blank" rel="noopener">↗ ${l.label}</a>`
         )
         .join("")}
       ${
@@ -249,6 +252,36 @@ function openProjectModal(id) {
 
   bindLightboxTriggers($("#spec-modal-body"));
   dlg.showModal();
+}
+
+// --------------------------------------------------------------------------
+// 4b. Technical Writing & Blog Notes
+// --------------------------------------------------------------------------
+function renderWritingSection() {
+  const grid = $("#writing-grid");
+  if (!grid || !BLOG_POSTS.length) return;
+
+  grid.innerHTML = BLOG_POSTS.map(
+    (post) => `
+      <article class="post-card">
+        <a class="post-thumb" href="${post.url}">
+          <img src="${post.image}" alt="${post.imageAlt}" loading="lazy" />
+          <span class="venue-pill">${post.date} · ${post.readTime}</span>
+        </a>
+        <div class="post-body">
+          <div class="post-tags">
+            ${post.tags.map((t) => `<span class="post-tag">${t}</span>`).join("")}
+          </div>
+          <h3 class="post-title"><a href="${post.url}">${post.title}</a></h3>
+          <p class="post-summary">${post.summary}</p>
+          <div class="post-foot">
+            <a class="btn btn-primary btn-sm" href="${post.url}">Read essay →</a>
+            <a class="btn btn-outline btn-sm" href="https://github.com/kaushikbalasundar/magicreach" target="_blank" rel="noopener">↗ MagicReach on GitHub</a>
+          </div>
+        </div>
+      </article>
+    `
+  ).join("");
 }
 
 // --------------------------------------------------------------------------
@@ -411,8 +444,19 @@ function initCommandPalette() {
     },
     { label: "Jump to Core Focus", hint: "SECTION", run: () => (location.hash = "#focus") },
     { label: "Jump to Projects & Overleaf Papers", hint: "SECTION", run: () => (location.hash = "#projects") },
+    { label: "Jump to Writing & Engineering Notes", hint: "SECTION", run: () => (location.hash = "#writing") },
     { label: "Jump to Talks & Conversations", hint: "SECTION", run: () => (location.hash = "#talks") },
     { label: "Jump to Media & Hosted Talks", hint: "SECTION", run: () => (location.hash = "#media") },
+    {
+      label: "Inspect Project: MagicReach (3D Workspace Analyzer)",
+      hint: "PROJECT",
+      run: () => openProjectModal("magicreach")
+    },
+    ...BLOG_POSTS.map((p) => ({
+      label: `Read Essay: ${p.title}`,
+      hint: "BLOG",
+      run: () => (location.href = p.url)
+    })),
     {
       label: "Filter: Safety-Critical & Surgical Projects",
       hint: "FILTER",
@@ -549,6 +593,7 @@ function initChrome() {
     { id: "top", frame: "/overview" },
     { id: "focus", frame: "/focus" },
     { id: "projects", frame: "/projects" },
+    { id: "writing", frame: "/writing" },
     { id: "talks", frame: "/talks" },
     { id: "media", frame: "/media" }
   ];
@@ -597,6 +642,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderAffiliations();
   renderCorePillars();
   initProjectFilters();
+  renderWritingSection();
   renderTalksSection();
   renderMediaSection();
   fretboardApi = initFretboardExplorer({

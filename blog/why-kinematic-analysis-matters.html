@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Why Kinematic Analysis Comes Before You Bolt Down the Robot | Kaushik Balasundar</title>
+  <meta
+    name="description"
+    content="Spec sheets sell maximum reach. Real robotic deployments fail inside the gap between where an arm can barely touch and where it can actually work reliably. Engineering notes on workspace analysis and why I built MagicReach."
+  />
+  <meta property="og:title" content="Why Kinematic Analysis Comes Before You Bolt Down the Robot" />
+  <meta
+    property="og:description"
+    content="Why max reach is misleading, the four hidden failure modes inside reachable space, and how MagicReach turns workspace analysis into an upfront engineering step."
+  />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://kaushikb.com/blog/why-kinematic-analysis-matters.html" />
+  <meta property="og:image" content="https://kaushikb.com/assets/images/magicreach/base_placement_irm.webp" />
+  <meta name="theme-color" content="#11151b" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../" aria-label="Kaushik Balasundar home">
+        <span class="brand-mark">KB</span>
+        <span class="brand-frame">
+          <span class="led-dot" aria-hidden="true"></span>
+          <span>/writing/kinematics</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../#focus">Focus</a>
+        <a href="../#projects">Projects &amp; Papers</a>
+        <a href="../#writing" class="active">Writing</a>
+        <a href="../#talks">Talks</a>
+        <a href="../resume.html">Resume</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-outline btn-sm" href="https://github.com/kaushikbalasundar/magicreach" target="_blank" rel="noopener">↗ MagicReach</a>
+      </div>
+    </div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <main class="article-shell">
+    <a class="article-back" href="../#writing">← Back to kaushikb.com</a>
+
+    <div class="article-meta">
+      <span>Jan 2027</span>
+      <span>·</span>
+      <span>7 min read</span>
+      <span>·</span>
+      <span>Kinematics · Systems Architecture · MagicReach</span>
+    </div>
+
+    <h1 class="article-title">
+      Why <span class="serif-italic" style="color:var(--signal);">Kinematic Analysis</span> Comes Before You Bolt Down the Robot
+    </h1>
+
+    <p class="article-dek">
+      Robot spec sheets sell maximum reach. Real deployments fail inside the gap between where a manipulator can barely touch and where it can actually work with safety, payload, and dexterity margin.
+    </p>
+
+    <figure class="article-hero-figure">
+      <img
+        src="../assets/images/magicreach/base_placement_irm.webp"
+        alt="MagicReach 3D workspace analysis of a 7-DoF KUKA LBR Med 7 arm showing feasible iso-surface, max reach shell, singularities, and RM4D base placement heatmap"
+        data-lightbox="../assets/images/magicreach/base_placement_irm.webp"
+        data-caption="MagicReach solving feasible workspace (green), raw max reach (amber), SVD singularities (red), and RM4D base placement heatmap on a 7-DoF KUKA LBR Med 7."
+      />
+      <figcaption>
+        7-DoF KUKA LBR Med 7 analyzed in MagicReach: feasible workspace (green) vs. raw max reach (amber), SVD singularities (red), and RM4D optimal base-placement map on the floor.
+      </figcaption>
+    </figure>
+
+    <article class="article-prose">
+      <p>
+        I have seen the same expensive scene play out on both surgical robotics benches and industrial workcells. A team picks a robot arm from a datasheet ("850 mm reach, 5 kg payload, plenty of headroom"), designs a custom pedestal around CAD aesthetics, machines the mounting plates, and bolts the arm down. Two months later, during integration, the motion planner starts failing on routine trajectories.
+      </p>
+
+      <p>
+        Nothing is broken in the planner. The inverse kinematics solver is not "flaky." The workcell geometry itself was never kinematically feasible once real constraints entered the room: tool orientation, wrist rotation, gravity torque, joint limits, and collision clearance around fixtures or patient anatomy.
+      </p>
+
+      <p>
+        By the time you discover that on physical hardware, the only levers left are ugly ones: slowing trajectories down to crawl speed, hacking around wrist singularities with awkward re-grasp motions, or paying for a mechanical redesign. Doing proper kinematic analysis up front takes minutes and prevents months of downstream pain.
+      </p>
+
+      <h2>1. The Spec-Sheet Trap: Max Reach vs. Feasible Workspace</h2>
+
+      <p>
+        Stretch your own arm straight out across a desk. Your fingertips can <em>touch</em> that far edge. That is your <strong>maximum reach</strong>. Now try pouring a glass of water at that exact spot without tipping your wrist awkwardly or hitting your elbow on the table. Suddenly your usable workspace shrinks dramatically.
+      </p>
+
+      <p>
+        A manipulator is no different. When a brochure quotes <code>850 mm</code> reach, it measures the outer boundary where the flange can barely kiss a point with the elbow fully extended and zero constraints on approach angle. In practice, every real task stacks constraints on top of raw reach:
+      </p>
+
+      <ul>
+        <li><strong>Approach cone:</strong> Can the tool actually arrive top-down (<code>-Z</code>), horizontally, or within a tight clinical entry corridor, not just at whatever orientation happens to solve IK?</li>
+        <li><strong>Axial tool spin:</strong> Can the wrist rotate continuously around the tool axis (for tightening, reaming, ultrasound scanning, or cable insertion) without slamming into a joint limit?</li>
+        <li><strong>Payload and gravity torque:</strong> Can the shoulder and elbow motors actually hold the tool and payload at that lever arm under rated torque margins?</li>
+        <li><strong>Collision clearance:</strong> Not just "collision-free by 0.1 mm," but guaranteed signed clearance around tables, fixtures, cables, and human anatomy.</li>
+      </ul>
+
+      <div class="article-callout">
+        <div class="article-callout-title">Practical Rule of Thumb</div>
+        <p>
+          Across most 6-DoF and 7-DoF serial arms, the healthy working sweet spot sits around <strong>50% to 65% of datasheet max reach</strong>: far enough from the overhead shoulder column to avoid base-spin singularities, yet comfortably inside the outer boundary where manipulability collapses.
+        </p>
+      </div>
+
+      <h2>2. Four Failure Modes Hidden Inside "Reachable" Space</h2>
+
+      <p>
+        Even when a single pose solves IK cleanly, four physical failure modes regularly ambush teams during integration and safety verification.
+      </p>
+
+      <div class="article-grid-2">
+        <div class="article-mini-card">
+          <h4>1. Singularities &amp; Collapsed Dexterity</h4>
+          <p>
+            Near an overhead shoulder, straight elbow, or aligned wrist axes, the Jacobian loses rank. A tiny 2 mm Cartesian nudge can command massive joint velocity spikes, tripping safety stops or degrading force control.
+          </p>
+        </div>
+
+        <div class="article-mini-card">
+          <h4>2. Branch Discontinuities</h4>
+          <p>
+            Two neighboring points 15 mm apart might both be "reachable," yet require opposite elbow or redundant-arm configurations. On hardware, jumping branches mid-task causes violent reconfigurations.
+          </p>
+        </div>
+
+        <div class="article-mini-card">
+          <h4>3. Lever-Arm Torque Saturation</h4>
+          <p>
+            Gravity torque scales with horizontal lever arm (<code>tau = J^T F</code>). A 2 kg instrument that feels effortless near the base can push shoulder joints past continuous limits at full extension.
+          </p>
+        </div>
+
+        <div class="article-mini-card">
+          <h4>4. Zero-Margin Clearance</h4>
+          <p>
+            Binary collision checks say "valid" at 0.5 mm clearance. Real sensors, patient motion, and mounting tolerances demand signed distance margins (10 to 150 mm) across the entire link chain.
+          </p>
+        </div>
+      </div>
+
+      <figure class="article-figure">
+        <img
+          src="../assets/images/magicreach/slice_singularities.webp"
+          alt="Cross-section slice of UR5e feasible workspace with crimson 6-DOF SVD singularity markers"
+          data-lightbox="../assets/images/magicreach/slice_singularities.webp"
+          data-caption="XZ cross-section slice in MagicReach exposing the true interior feasible cavity (green) and 6-DOF SVD low-isotropy singularity zones (red)."
+        />
+        <figcaption>
+          Cross-sectioning the workspace exposes pockets where an arm looks "in range" from the outside but loses conditioning due to internal SVD singularities (red markers) or joint limits.
+        </figcaption>
+      </figure>
+
+      <p>
+        In safety-critical surgical robotics, <strong>branch continuity</strong> and <strong>redundancy resolution</strong> matter even more than raw volume. A surgeon teleoperating or supervising an autonomous step cannot have a 7-DoF KUKA LBR Med suddenly swing its elbow across the sterile field just because the solver picked a different IK branch for an adjacent waypoint. Checking 6-connected continuous reachability (<code>1-Branch</code> flood-fill) before committing to a layout catches these cliffs immediately.
+      </p>
+
+      <h2>3. Inverting the Question: Where Should the Robot Base Go?</h2>
+
+      <p>
+        Most workcell design flows start backwards: someone places the robot base first, then tests whether the workpiece fits inside its reach.
+      </p>
+
+      <p>
+        The cleaner engineering question is the inverse: <strong>given the workpiece geometry, approach directions, and obstacles, where should the robot base be mounted (table, pedestal, wall, ceiling, or tilted)?</strong>
+      </p>
+
+      <p>
+        Using an <strong>Inverse Reachability Map (IRM)</strong> via RM4D symmetry, you can flip the precomputed capability map onto your target poses and score every candidate base position on the floor or mount plane. Pair that with fitting the largest arbitrarily oriented <strong>SO(3) inscribed volume</strong> (a freely rotated sphere, ellipsoid, cylinder, or cuboid strictly inside the feasible iso-surface), and you get an honest, quantitative number for how much usable space your layout actually buys you.
+      </p>
+
+      <figure class="article-figure">
+        <img
+          src="../assets/images/magicreach/so3_cuboid.webp"
+          alt="Arbitrarily oriented SO(3) inscribed cuboid inside a UR5e feasible workspace with 3D manipulability ellipsoid"
+          data-lightbox="../assets/images/magicreach/so3_cuboid.webp"
+          data-caption="Fitting the largest arbitrarily oriented SO(3) inscribed cuboid (345.9 L) strictly inside the feasible iso-surface of a UR5e, alongside the live 3D manipulability ellipsoid at the tool tip."
+        />
+        <figcaption>
+          Rather than eyeballing a cluttered cloud, fitting the largest arbitrarily oriented SO(3) cuboid or cylinder directly quantifies usable workspace for real fixtures and trays.
+        </figcaption>
+      </figure>
+
+      <h2>4. Why I Built MagicReach</h2>
+
+      <p>
+        Every time I moved to a new robot cell or evaluated a new arm, I ended up writing the same brittle one-off Python scripts to sample IK, check collisions, inspect singularities, and compare mounts. Worse, those scripts rarely agreed with the C++ kinematics and collision stack running in production, and sharing results with mechanical engineers meant pasting static screenshots into slides.
+      </p>
+
+      <p>
+        I built <a href="https://github.com/kaushikbalasundar/magicreach" target="_blank" rel="noopener"><strong>MagicReach</strong></a> to make rigorous kinematic analysis fast, repeatable, and visual before anyone orders hardware:
+      </p>
+
+      <ul>
+        <li><strong>Production C++20 math core:</strong> Backed by <strong>Pinocchio 4.1</strong> (exact FK, Jacobians, static gravity torque), <strong>TRAC-IK 2.2</strong> (multi-start IK), and <strong>Coal 3.0</strong> (signed link-to-obstacle clearance distances).</li>
+        <li><strong>Native ROS 2 Lyrical + Zenoh:</strong> Streams capability maps, TF frames, and markers over <code>rmw_zenoh_cpp</code> to both a browser-based 3D studio (<code>zenoh-ros-web</code>) and RViz2 simultaneously, packaged in a single Pixi workspace with no Docker hoops.</li>
+        <li><strong>12 built-in arms + custom URDFs:</strong> Compare industrial (UR5e, UR10e, ABB IRB 120, FANUC LR Mate), medical (KUKA LBR Med 7 &amp; 14), and hobbyist/embodied-AI arms (Franka Panda, xArm 6, Seeed reBot, LeRobot SO-101) or drop in your own URDF bundle.</li>
+        <li><strong>Built for both humans and AI agents:</strong> Includes a self-describing JSON CLI so kinematic feasibility checks can run inside CI pipelines or agent workflows.</li>
+      </ul>
+
+      <pre class="article-code"><span class="cmd-accent">$</span> pixi run cli analyze --arm ur5e --approach top-down --payload 2.0 --brief
+
+<span class="cmd-ok">[GO]</span> Ready to deploy: Universal Robots UR5e yields 2843.9 L feasible workspace (80.3% of max reach).
+Why:    Workspace satisfies reach, approach, collision, gravity torque, velocity, and dexterity constraints.
+Action: Proceed with current mount configuration or run Optimize to compare mounts and arms.
+Stats:  Useful=2843.9 L | v_max=0.61 m/s | w_max=126 deg/s | Torque=49.1%</pre>
+
+      <p>
+        Good robotics systems architecture is mostly about moving expensive surprises earlier in the lifecycle. Kinematic analysis is one of the highest-leverage checks you can run: an afternoon spent testing approach cones, singularities, branch continuity, and base placement in software routinely saves weeks of fighting physics on the hardware bench.
+      </p>
+    </article>
+
+    <section class="article-footer-cta">
+      <h3>Try MagicReach on your own arm or URDF</h3>
+      <p>
+        MagicReach is open source under a unified Pixi + ROS 2 Lyrical workspace, with step-by-step tutorials for desktop pick-and-place, KUKA LBR Med 7 medical ultrasound scanning, custom URDFs, and RM4D base placement.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        <a class="btn btn-primary btn-sm" href="https://github.com/kaushikbalasundar/magicreach" target="_blank" rel="noopener">↗ Explore MagicReach on GitHub</a>
+        <a class="btn btn-ghost-dark btn-sm" href="../#projects">← View All Projects</a>
+        <button type="button" class="btn btn-ghost-dark btn-sm" id="copy-post-link">Copy Article Link</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:0;padding-top:0;">
+        <span>© 2027 Kaushik Balasundar · Robotics Systems Architect</span>
+        <a class="btn btn-ghost-dark btn-sm" href="../">← Back to kaushikb.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="modal-dialog" id="lightbox-modal" aria-label="Image viewer">
+    <div class="modal-card dark">
+      <div class="modal-head">
+        <span class="mono" id="lightbox-caption" style="font-size:0.74rem;color:var(--ink-on-dark-muted);"></span>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close">×</button>
+      </div>
+      <div class="modal-body" style="padding:14px;background:#090c10;text-align:center;">
+        <img id="lightbox-img" src="" alt="" style="max-height:78vh;margin:0 auto;border-radius:8px;" />
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const progress = document.getElementById("scroll-progress");
+      function onScroll() {
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        if (progress) progress.style.transform = `scaleX(${h > 0 ? Math.min(1, Math.max(0, window.scrollY / h)) : 0})`;
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      const dlg = document.getElementById("lightbox-modal");
+      document.querySelectorAll("[data-lightbox]").forEach((el) => {
+        el.addEventListener("click", () => {
+          document.getElementById("lightbox-img").src = el.dataset.lightbox;
+          document.getElementById("lightbox-caption").textContent = el.dataset.caption || "";
+          dlg.showModal();
+        });
+      });
+      dlg?.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+      dlg?.querySelectorAll("[data-close-modal]").forEach((b) => b.addEventListener("click", () => dlg.close()));
+
+      const copyBtn = document.getElementById("copy-post-link");
+      const toast = document.getElementById("toast");
+      copyBtn?.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+        } catch {}
+        if (toast) {
+          toast.textContent = "Article link copied";
+          toast.classList.add("show");
+          setTimeout(() => toast.classList.remove("show"), 2200);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
